@@ -1,0 +1,18 @@
+import directory from "./directory.json" with { type: "json" };
+import type { Conversation } from "./draft";
+
+export function route(state: Conversation, today = new Date().toISOString().slice(0,10)) {
+  if (state.phase !== "confirmed") return;
+  const {category, service, authority, district, location, description} = state.draft;
+  const current = directory.entries.filter(entry => entry.status === "verified" &&
+    entry.checkedAt <= today && today < entry.reviewDueAt);
+  const inPilot = /^(chennai|சென்னை)$/i.test(district) &&
+    /^(gcc|(?:greater )?chennai corporation|(?:பெருநகர )?சென்னை மாநகராட்சி)$/i.test(authority);
+  const conflict = /\b(?:not (?:in |under )?(?:gcc|chennai|greater chennai corporation)|highway|nh\s*\d+|private|railway|state highways?)\b|மாநகராட்சி அல்ல|நெடுஞ்சாலை|தனியார்/i.test(location+" "+description);
+  if (inPilot && !conflict && location.trim() && description.trim()) {
+    const match = current.find(entry => entry.jurisdiction === "Chennai GCC" &&
+      entry.routes.some(key => key === category + ":" + service));
+    if (match) return match;
+  }
+  return current.find(entry => entry.id === "general");
+}

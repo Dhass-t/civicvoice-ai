@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { categories, missingFields, type Draft, type Language } from "../lib/draft";
+import { type Field, type Language } from "../lib/draft";
 import { messages } from "../lib/messages";
 import { recognitionProvider, type RecognitionEvent } from "../lib/speech";
 import { SpeechPlayback } from "./speech-playback";
@@ -14,11 +14,13 @@ export function Microphone() {
   return <span aria-hidden="true" className="mic-icon"><span /></span>;
 }
 
-export function Capture({ language, draft, update, onReview }: {
+export function Capture({ language, field, prompt, value, update, answer }: {
   language: Language;
-  draft: Draft;
-  update: (field: keyof Draft, value: string) => void;
-  onReview: () => void;
+  field: Field;
+  prompt: string;
+  value: string;
+  update: (value: string) => void;
+  answer: (value: string) => void;
 }) {
   const t = messages[language];
   const session = useRef<Session | null>(null);
@@ -27,7 +29,7 @@ export function Capture({ language, draft, update, onReview }: {
   const [error, setError] = useState<AudioError>();
   const [playbackBusy, setPlaybackBusy] = useState(false);
   const [validated, setValidated] = useState(false);
-  const missing = validated ? missingFields(draft) : [];
+  const required = field === "description" || field === "location";
   const active = audio === "waiting" || audio === "recording" || audio === "processing";
   const form = useRef<HTMLFormElement>(null);
 
@@ -58,7 +60,7 @@ export function Capture({ language, draft, update, onReview }: {
         completed = true;
         session.current = null;
         if (event.type === "error") return fail(event.reason);
-        update("description", event.text.slice(0, 3000));
+        update(event.text);
         setAudio("ready");
       });
       if (!completed) session.current = current;
@@ -79,21 +81,6 @@ export function Capture({ language, draft, update, onReview }: {
     setAudio("cancelled");
   }
 
-  function fieldProps(field: keyof Draft) {
-    return {
-      id: field,
-      name: field,
-      required: true,
-      value: draft[field],
-      "aria-invalid": missing.includes(field) || undefined,
-      "aria-describedby": missing.includes(field) ? `${field}-error` : undefined,
-    };
-  }
-
-  function fieldError(field: keyof Draft) {
-    return missing.includes(field) && <p className="error" id={`${field}-error`}>{t.fieldRequired}</p>;
-  }
-
   return (
     <div className="workspace">
       <div className="voice-panel">
@@ -110,43 +97,28 @@ export function Capture({ language, draft, update, onReview }: {
         <p role="status">{audio ? t[audio] : available === false ? t.unavailable : ""}</p>
         {error && <p role="alert" className="error">{t[error]}</p>}
         <SpeechPlayback language={language} disabled={active} onBusy={setPlaybackBusy} readings={[
-          { id: "instructions", label: t.listenInstructions, text: t.captureHint },
-          { id: "transcript", label: t.listenTranscript, text: draft.description },
+          { id: "instructions", label: t.listenInstructions, text: prompt },
+          { id: "transcript", label: t.listenTranscript, text: value },
         ]} />
       </div>
       <form ref={form} className="fields" noValidate onSubmit={(event) => {
         event.preventDefault();
         if (active) return;
-        const first = missingFields(draft)[0];
-        if (first) {
+        if (!value.trim()) {
           setValidated(true);
-          form.current?.querySelector<HTMLElement>(`#${first}`)?.focus();
-        } else {
-          onReview();
-        }
+          form.current?.querySelector("textarea")?.focus();
+        } else answer(value);
       }}>
-        {missing.length > 0 && <p role="alert" className="error">{t.required}</p>}
         <div>
-          <label htmlFor="description">{t.description}</label>
-          <textarea {...fieldProps("description")} readOnly={active} maxLength={3000} rows={4}
-            onChange={(event) => update("description", event.target.value)} />
-          {fieldError("description")}
-        </div>
-        <div>
-          <label htmlFor="location">{t.location}</label>
-          <input {...fieldProps("location")} maxLength={240}
-            onChange={(event) => update("location", event.target.value)} />
-          {fieldError("location")}
-        </div>
-        <div>
-          <label htmlFor="category">{t.category}</label>
-          <select {...fieldProps("category")} onChange={(event) => update("category", event.target.value)}>
-            <option value="">{t.select}</option>
-            {categories.map((category, index) => <option key={category} value={category}>{t.issues[index]}</option>)}
-          </select>
-          {fieldError("category")}
+          <label htmlFor={field}>{t[field]}</label>
+          <textarea id={field} value={value} required={required} readOnly={active} maxLength={3000}
+            aria-invalid={validated && !value.trim()} rows={field === "description" ? 4 : 2}
+            onChange={event => update(event.target.value)} />
+          {validated && !value.trim() && <p role="alert" className="error">{t.fieldRequired}</p>}
         </div>
         <button className="button primary" disabled={active}>{t.next}</button>
+        {!required && <button type="button" className="button secondary" disabled={active}
+          onClick={() => answer("")}>{t.unknown}</button>}
       </form>
     </div>
   );

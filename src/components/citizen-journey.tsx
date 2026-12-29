@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { categories, emptyDraft, fields, type Draft, type Language } from "../lib/draft";
+import { advance, categories, classify, initial, services, fields, type Conversation, type Event, type Field, type Language } from "../lib/draft";
+import { route } from "../lib/routing";
 import { messages } from "../lib/messages";
 import { Capture, Microphone } from "./capture";
 import { SpeechPlayback } from "./speech-playback";
@@ -15,7 +16,12 @@ export function CitizenJourney() {
   const [languageReturn, setLanguageReturn] = useState<Screen>("capture");
   const [resume, setResume] = useState<Screen>("capture");
   const [started, setStarted] = useState(false);
-  const [draft, setDraft] = useState(emptyDraft);
+  const [conversation, setConversation] = useState<Conversation>(initial);
+  const [history, setHistory] = useState<{conversation: Conversation; value: string}[]>([]);
+  const [value, setValue] = useState("");
+  const { draft } = conversation;
+  const field = conversation.phase === "ask" ? conversation.field : "description";
+  const destination = route(conversation);
   const heading = useRef<HTMLHeadingElement>(null);
   const shouldFocus = useRef(false);
   const t = messages[language];
@@ -23,7 +29,7 @@ export function CitizenJourney() {
   useEffect(() => {
     document.documentElement.lang = language;
     if (shouldFocus.current) heading.current?.focus();
-  }, [screen, language]);
+  }, [screen, language, field]);
 
   function go(next: Screen) {
     shouldFocus.current = true;
@@ -41,11 +47,32 @@ export function CitizenJourney() {
     go("home");
   }
 
-  function update(field: keyof Draft, value: string) {
-    setDraft((previous) => ({ ...previous, [field]: value }));
+  function show(next: Conversation) {
+    setConversation(next);
+    setValue(next.phase === "ask" ? next.draft[next.field] : "");
+    go(next.phase === "ask" ? "capture" : next.phase);
   }
-
-  const title = screen === "home" ? t.hero : screen === "language" ? t.choose : t[screen];
+  function dispatch(event: Event) {
+    const next = advance(conversation, event);
+    if (next === conversation) return;
+    setHistory(event.type === "confirm" ? [] : [...history, {conversation, value}]);
+    show(next);
+  }
+  function answer(value: string) {
+    dispatch({type: "answer", value});
+  }
+  function display(key: Field, input: string) {
+    if (!input) return t.blank;
+    if (key === "category") return t.issues[categories.indexOf(input)];
+    if (key === "service") return t.operators[input];
+    return input;
+  }
+  const options = field === "category" ? categories : field === "service" ? services(draft.category) : [];
+  const matches = classify(draft.description).matches;
+  const hint = field === "description" ? (draft.description ? t.resetHint : t.captureHint)
+    : field === "category" ? (matches.length > 1 ? t.ambiguous : matches.length ? "" : t.unsupported) : "";
+  const visible = fields.filter(key => key !== "service" || services(draft.category).length);
+  const title = screen === "capture" && field !== "description" ? t[field] : screen === "home" ? t.hero : screen === "language" ? t.choose : t[screen];
 
   return (
     <>
@@ -90,9 +117,12 @@ export function CitizenJourney() {
           <div className="journey">
             <button type="button" className="back" onClick={() => {
               if (screen === "language") go(started || languageReturn === "home" ? languageReturn : "home");
-              else if (screen === "capture") home();
-              else if (screen === "review") go("capture");
-              else go("review");
+              else if (screen === "confirmed") show({ ...conversation, phase: "review" });
+              else if (history.length) {
+                const previous = history[history.length-1]; show(previous.conversation); setValue(previous.value);
+                setHistory(history.slice(0,-1));
+              } else if (screen === "review") dispatch({type:"edit", field:"description"});
+              else home();
             }}>← {t.back}</button>
             <h1 tabIndex={-1} ref={heading}>{title}</h1>
             {screen === "language" && (
@@ -117,32 +147,42 @@ export function CitizenJourney() {
             )}
             {screen === "capture" && (
               <>
-                <p className="lead">{t.captureHint}</p>
-                <Capture key={language} language={language} draft={draft} update={update} onReview={() => go("review")} />
+                {hint && <p className="lead">{hint}</p>}
+                {options.length ? <div className="fields">
+                  {options.map(option => <button className="button secondary" key={option}
+                    onClick={() => answer(option)}>{display(field, option)}</button>)}
+                  {field === "service" && <button className="button secondary" onClick={() => answer("")}>{t.unknown}</button>}
+                  <SpeechPlayback key={field + language} language={language} readings={[{id:"question",label:t.listenInstructions,
+                    text:[title,hint,...options.map(option => display(field,option))].join(". ")}]} />
+                </div> : <Capture key={field + language} language={language} field={field}
+                  prompt={title + ". " + hint} value={value} update={setValue} answer={answer} />}
               </>
             )}
             {screen === "review" && <p className="lead">{t.reviewHint}</p>}
             {screen === "confirmed" && <p className="lead">{t.confirmedHint}</p>}
             {(screen === "review" || screen === "confirmed") && (
               <div className="review-card">
-                <dl>{fields.map((field) => (
-                  <div key={field}><dt>{t[field]}</dt><dd>{
-                    field === "category" ? t.issues[categories.findIndex((category) => category === draft.category)] : draft[field]
-                  }</dd></div>
+                {screen === "confirmed" && <section className="voice-panel">
+                  {destination ? <>
+                    <p>{destination.id === "general" ? t.general : t.contact}</p>
+                    <strong>{language === "ta-IN" ? destination.ta : destination.name} · {destination.phone}</strong>
+                    <p><a className="button secondary" href={destination.source} target="_blank" rel="noreferrer">{t.source}</a></p>
+                  </> : <p>{t.expired}</p>}
+                </section>}
+                <dl>{visible.map(key => (
+                  <div key={key}><dt>{t[key]}</dt><dd>{display(key,draft[key])}</dd>
+                    <button className="back" aria-label={t.edit + " · " + t[key]}
+                      onClick={() => dispatch({type:"edit", field:key})}>{t.edit}</button>
+                  </div>
                 ))}</dl>
                 <SpeechPlayback key={`${screen}-${language}`} language={language} readings={[{
                   id: "review",
                   label: t.listenComplaint,
-                  text: fields.map((field) => {
-                    const value = field === "category"
-                      ? t.issues[categories.findIndex((category) => category === draft.category)]
-                      : draft[field];
-                    return `${t[field]}. ${value}.`;
-                  }).join(" "),
+                  text: visible.map(key => t[key] + ". " + display(key,draft[key])).join(". "),
                 }]} />
                 <div className="actions">
-                  {screen === "review" && <button className="button primary" onClick={() => go("confirmed")}>{t.confirm}</button>}
-                  <button className="button secondary" onClick={() => go("capture")}>{t.edit}</button>
+                  {screen === "review" && <button className="button primary" onClick={() => dispatch({type:"confirm"})}>{t.confirm}</button>}
+
                 </div>
               </div>
             )}
