@@ -1,6 +1,6 @@
 # Project state
 
-- **Current stage** · 06 Review (engineering and release readiness)
+- **Current stage** · 07 Deploy (prepared locally, awaiting authorization)
 
 The production App Router application supports Tamil and English intake, confirmation and editable A4 petitions. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified channels for the Greater Chennai pilot. Rules matched 41 of 42 synthetic labels. Approved petitions show verified portal guidance, an email draft where available, and print instructions. Residents can explicitly save the petition on-device, record a submission they made, enter an acknowledgement number, track progress, set in-app follow-up reminders, and delete local records. A separate demonstration uses fictional data. Real-world classification, asset ownership, speech accuracy and assistive technology checks remain pending. [Submission and history evidence](codex-evidence/04-build/submission-history.md), [Petition evidence](codex-evidence/04-build/petition-generation.md), [Browser speech](codex-evidence/04-build/browser-speech.md)
 - **Discovery date** · 2026-12-29
@@ -23,6 +23,8 @@ Greater Chennai Corporation limits. The owner has expanded the MVP to drinking w
 - Capture the session's displayed model and reasoning setting in the [model ledger](codex-evidence/model-usage.md).
 
 ## Next milestone
+
+The Vercel configuration, GitHub checks and standalone bilingual judge route are prepared. The judge route is `/demo/` and uses a fictional complaint and simulated receipt. [Deployment runbook](docs/deployment.md) · [Production readiness evidence](codex-evidence/07-deploy/record.md)
 
 The [engineering review](docs/engineering-review.md) documents stale handoff prevention, retention cleanup, bilingual storage notices and additional intake checks. [Review evidence](codex-evidence/06-review/record.md) records the local regression runs. Public release still needs device, language, hosting and directory checks.
 

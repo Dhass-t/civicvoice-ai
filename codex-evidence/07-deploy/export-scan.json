@@ -1,0 +1,22 @@
+{
+  "trackedFiles": 101,
+  "textFilesScanned": 99,
+  "trackedCredentialSignatureHits": 0,
+  "exportCredentialSignatureHits": 0,
+  "trackedEnvOrPersonalArtifactPaths": [],
+  "exportFiles": 31,
+  "exportBytes": 874587,
+  "exportCanaryOccurrences": 0,
+  "exportSourceMaps": 0,
+  "exportModelOrExecutableWasmFiles": [],
+  "exportWhisperReferences": 0,
+  "tamilWoff2Files": [
+    "noto-sans-tamil-tamil-400-normal.3c1l-ljusg1x0.woff2",
+    "noto-sans-tamil-tamil-600-normal.0cdt6i0c27vcz.woff2"
+  ],
+  "routesPresent": {
+    "index.html": true,
+    "demo/index.html": true,
+    "404.html": true
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "browser": "msedge 159.0.4402.78",
+  "passed": 13,
+  "total": 13,
+  "checks": [
+    {
+      "name": "judge_demo",
+      "passed": true,
+      "elapsedMs": 1815.0
+    },
+    {
+      "name": "insecure_microphone_fallback",
+      "passed": true,
+      "elapsedMs": 860.7
+    },
+    {
+      "name": "revised_petition",
+      "passed": true,
+      "elapsedMs": 1273.9
+    },
+    {
+      "name": "expired_history",
+      "passed": true,
+      "elapsedMs": 699.2
+    },
+    {
+      "name": "english_pdf",
+      "passed": true,
+      "elapsedMs": 1735.1
+    },
+    {
+      "name": "tamil_pdf",
+      "passed": true,
+      "elapsedMs": 1819.7
+    },
+    {
+      "name": "submission_and_history",
+      "passed": true,
+      "elapsedMs": 7195.8
+    },
+    {
+      "name": "missing_location",
+      "passed": true,
+      "elapsedMs": 619.1
+    },
+    {
+      "name": "conflicting_operator",
+      "passed": true,
+      "elapsedMs": 933.1
+    },
+    {
+      "name": "microphone_permission_denied",
+      "passed": true,
+      "elapsedMs": 696.5
+    },
+    {
+      "name": "storage_denied",
+      "passed": true,
+      "elapsedMs": 442.2
+    },
+    {
+      "name": "accessibility",
+      "passed": true,
+      "elapsedMs": 3071.1
+    },
+    {
+      "name": "mock_submission",
+      "passed": true,
+      "elapsedMs": 3286.0
+    }
+  ]
+}
