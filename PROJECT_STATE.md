@@ -5,7 +5,7 @@
 - **Workshop date and deadline** · Pending owner confirmation
 - **Lifecycle labels** · Understand, Plan, Design, Build, Test, Review, Deploy, Automate. The labels are provisional until the workshop names are supplied.
 
-Public-source research, a competitor comparison, an interview guide, and the evidence pack baseline are in place. No citizen interviews or hands-on service comparisons have been conducted.
+The desk-research milestone is complete. The [research](docs/problem-research.md) and [competitor review](docs/competitor-analysis.md) document public workflows and their evidence limits. The [persona hypotheses](docs/user-personas.md), [10 interview questions](docs/user-interview-questions.md), and [success metrics](docs/success-metrics.md) are ready for field validation. Citizen interviews, hands-on comparisons and measurement are pending.
 
 ## Proposed pilot
 
@@ -20,4 +20,4 @@ Greater Chennai Corporation limits. Begin with streetlight outages and garbage c
 
 ## Next milestone
 
-Use the [interview guide](docs/citizen-interview.md) with consenting participants. Carry validated needs and open questions into Stage 2, then define acceptance criteria, pilot boundaries, and the runnable release path.
+Use the interview guide with consenting participants. Start by learning when residents or helpers choose 1913, 1100, Namma Chennai or a paper route and whether a retained petition would help. Confirm accepted paper formats and references with the receiving office. Carry observations and proposed measures into Stage 2 acceptance criteria.

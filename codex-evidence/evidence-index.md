@@ -4,7 +4,7 @@ Stages and names are provisional until the workshop details are supplied.
 
 | Stage | Status | Evidence |
 | --- | --- | --- |
-| 01 Understand | Desk research and repository baseline | [Stage 01 record](01-understand/record.md), [problem research](../docs/problem-research.md), [competitor analysis](../docs/competitor-analysis.md), [interview guide](../docs/citizen-interview.md) |
+| 01 Understand | Desk-research milestone complete. Field validation pending. | [Stage 01 record](01-understand/record.md), [problem research](../docs/problem-research.md), [competitor analysis](../docs/competitor-analysis.md), [personas](../docs/user-personas.md), [interview guide](../docs/user-interview-questions.md), [success metrics](../docs/success-metrics.md) |
 | 02 Plan | Pending | |
 | 03 Design | Pending | |
 | 04 Build | Pending | |

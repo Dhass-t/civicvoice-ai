@@ -10,6 +10,8 @@ This repository currently contains discovery materials. The proposed pilot cover
 
 - [Problem research and MVP scope](docs/problem-research.md)
 - [Competitor analysis](docs/competitor-analysis.md)
-- [Citizen interview questionnaire](docs/citizen-interview.md)
+- [Proposed user personas](docs/user-personas.md)
+- [Citizen interview questions](docs/user-interview-questions.md)
+- [Proposed success metrics](docs/success-metrics.md)
 - [Project state](PROJECT_STATE.md)
 - [Codex Evidence Pack](codex-evidence/README.md)
