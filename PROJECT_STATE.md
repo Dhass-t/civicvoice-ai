@@ -1,6 +1,6 @@
 # Project state
 
-- **Current stage** · 04 Build and 05 Test (feasibility prototype)
+- **Current stage** · 03 Design (citizen experience specified), following the 04 Build and 05 Test feasibility prototype
 - **Discovery date** · 2026-12-29
 - **Workshop date and deadline** · Pending owner confirmation
 - **Lifecycle labels** · Understand, Plan, Design, Build, Test, Review, Deploy, Automate. The labels are provisional until the workshop names are supplied.
@@ -20,7 +20,11 @@ Greater Chennai Corporation limits. The owner has expanded the MVP to drinking w
 
 ## Next milestone
 
-Use the interview guide with consenting participants. Start by learning when residents or helpers choose 1913, 1100, Namma Chennai or a paper route and whether a retained petition would help. Confirm accepted paper formats and references with the receiving office. Carry observations and proposed measures into Stage 2 acceptance criteria.
+Validate the proposed screen flows with consenting participants. Start by learning when residents or helpers choose 1913, 1100, Namma Chennai or a paper route and whether a retained petition would help. Confirm accepted paper formats and references with the receiving office. Use the accessibility criteria when implementing and testing the core flow.
+
+## Citizen experience design
+
+The [design system](docs/design-system.md), [twelve screen flows](docs/user-flows.md) and [accessibility criteria](docs/accessibility.md) specify an interface for the voice-to-petition journey with a text path. Government reply explanation is designed for a later release. Component implementation, Tamil copy review and end-to-end accessibility checks remain pending.
 
 ## Architecture milestone
 
