@@ -8,7 +8,7 @@ Stages and names are provisional until the workshop details are supplied.
 | 02 Plan | Pending | |
 | 03 Design | Architecture and citizen experience specified | [Design record](03-design/record.md), [architecture](../docs/architecture.md), [citizen experience evidence](03-design/citizen-experience.md) |
 | 04 Build | Production intake, browser speech, bilingual petitions, submission assistance and local history | [Feasibility record](04-build/feasibility.md), [citizen interface](04-build/citizen-interface.md), [browser speech](04-build/browser-speech.md), [complaint intelligence](04-build/complaint-intelligence.md), [petition generation](04-build/petition-generation.md), [submission and history](04-build/submission-history.md) |
-| 05 Test | Prototype checks complete, device checks pending | [Feasibility report](../docs/feasibility-report.md) |
+| 05 Test | Synthetic evaluation and production-export QA complete. Human and device validation pending. | [QA evidence](05-test/record.md), [test report](../docs/test-report.md), [complaint intelligence evaluation](../docs/ai-evaluation.md) |
 | 06 Review | Pending | |
 | 07 Deploy | Pending | |
 | 08 Automate | Pending | |

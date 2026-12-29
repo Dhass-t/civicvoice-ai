@@ -1,0 +1,62 @@
+{
+  "browser": "chrome 159.0.8154.113",
+  "passed": 5,
+  "total": 10,
+  "checks": [
+    {
+      "name": "english_pdf",
+      "passed": true,
+      "elapsedMs": 4914.8
+    },
+    {
+      "name": "tamil_pdf",
+      "passed": true,
+      "elapsedMs": 4324.2
+    },
+    {
+      "name": "submission_and_history",
+      "passed": true,
+      "elapsedMs": 8064.2
+    },
+    {
+      "name": "reply_validation_and_follow_up",
+      "passed": true,
+      "elapsedMs": 3001.0
+    },
+    {
+      "name": "missing_location",
+      "passed": false,
+      "failure": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 1500ms\n  - waiting for get_by_role(\"textbox\", name=\"Street or nearby landmark\")\n",
+      "elapsedMs": 2513.8
+    },
+    {
+      "name": "conflicting_operator",
+      "passed": false,
+      "failure": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 1500ms\n  - waiting for get_by_text(\"Department unresolved.\")\n",
+      "elapsedMs": 3023.9
+    },
+    {
+      "name": "microphone_permission_denied",
+      "passed": false,
+      "failure": "Locator expected to contain text 'Microphone access was blocked'\nActual value: None\nError: strict mode violation: get_by_role(\"alert\") resolved to 2 elements:\n    1) <p role=\"alert\" class=\"error\">Microphone access was blocked. Check your browser…</p> aka get_by_text(\"Microphone access was blocked\")\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator(\"[id=\\\"__next-route-announcer__\\\"]\")\n \nCall log:\n  - Expect \"to_contain_text\" with timeout 5000ms\n  - waiting for get_by_role(\"alert\")\n    - locator resolved to <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div>\n    - unexpected value \"\"\n",
+      "elapsedMs": 992.3
+    },
+    {
+      "name": "storage_denied",
+      "passed": false,
+      "failure": "Locator expected to be visible\nActual value: None\nError: strict mode violation: get_by_role(\"alert\") resolved to 2 elements:\n    1) <div role=\"alert\">…</div> aka get_by_text(\"Local history could not be updated. Check browser storage and try again.Reload\")\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator(\"[id=\\\"__next-route-announcer__\\\"]\")\n \nCall log:\n  - Expect \"to_be_visible\" with timeout 5000ms\n  - waiting for get_by_role(\"alert\")\n",
+      "elapsedMs": 796.3
+    },
+    {
+      "name": "accessibility",
+      "passed": false,
+      "failure": "{\"required error association\": \"Focused field has no description referencing its visible error.\"}",
+      "elapsedMs": 5065.7
+    },
+    {
+      "name": "mock_submission",
+      "passed": true,
+      "elapsedMs": 3536.0
+    }
+  ]
+}

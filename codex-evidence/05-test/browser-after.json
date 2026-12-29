@@ -1,0 +1,57 @@
+{
+  "browser": "chrome 159.0.8154.113",
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "name": "english_pdf",
+      "passed": true,
+      "elapsedMs": 2155.1
+    },
+    {
+      "name": "tamil_pdf",
+      "passed": true,
+      "elapsedMs": 1703.9
+    },
+    {
+      "name": "submission_and_history",
+      "passed": true,
+      "elapsedMs": 7178.1
+    },
+    {
+      "name": "missing_location",
+      "passed": true,
+      "elapsedMs": 590.7
+    },
+    {
+      "name": "conflicting_operator",
+      "passed": true,
+      "elapsedMs": 911.3
+    },
+    {
+      "name": "microphone_permission_denied",
+      "passed": true,
+      "elapsedMs": 643.1
+    },
+    {
+      "name": "storage_denied",
+      "passed": true,
+      "elapsedMs": 355.5
+    },
+    {
+      "name": "accessibility",
+      "passed": true,
+      "elapsedMs": 1125.4
+    },
+    {
+      "name": "mock_submission",
+      "passed": true,
+      "elapsedMs": 3279.2
+    },
+    {
+      "name": "reply_validation_and_follow_up",
+      "passed": true,
+      "elapsedMs": 1525.5
+    }
+  ]
+}

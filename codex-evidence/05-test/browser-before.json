@@ -1,0 +1,60 @@
+{
+  "browser": "chrome 159.0.8154.113",
+  "passed": 7,
+  "total": 10,
+  "checks": [
+    {
+      "name": "english_pdf",
+      "passed": true,
+      "elapsedMs": 4509.7
+    },
+    {
+      "name": "tamil_pdf",
+      "passed": true,
+      "elapsedMs": 3529.5
+    },
+    {
+      "name": "submission_and_history",
+      "passed": true,
+      "elapsedMs": 8174.5
+    },
+    {
+      "name": "missing_location",
+      "passed": false,
+      "failure": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 1500ms\n  - waiting for get_by_role(\"textbox\", name=\"Street or nearby landmark\")\n",
+      "elapsedMs": 2538.2
+    },
+    {
+      "name": "conflicting_operator",
+      "passed": false,
+      "failure": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 1500ms\n  - waiting for get_by_text(\"Department unresolved.\")\n",
+      "elapsedMs": 3231.2
+    },
+    {
+      "name": "microphone_permission_denied",
+      "passed": true,
+      "elapsedMs": 583.5
+    },
+    {
+      "name": "storage_denied",
+      "passed": true,
+      "elapsedMs": 327.6
+    },
+    {
+      "name": "accessibility",
+      "passed": false,
+      "failure": "{\"required error association\": \"Focused field has no description referencing its visible error.\"}",
+      "elapsedMs": 1262.8
+    },
+    {
+      "name": "mock_submission",
+      "passed": true,
+      "elapsedMs": 3381.1
+    },
+    {
+      "name": "reply_validation_and_follow_up",
+      "passed": true,
+      "elapsedMs": 1606.2
+    }
+  ]
+}

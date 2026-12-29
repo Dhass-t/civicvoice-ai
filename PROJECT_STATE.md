@@ -1,11 +1,13 @@
 # Project state
 
-- **Current stage** · 04 Build (submission assistance and on-device history)
+- **Current stage** · 05 Test (synthetic QA and browser regression)
 
 The production App Router application supports Tamil and English intake, confirmation and editable A4 petitions. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified channels for the Greater Chennai pilot. Rules matched 41 of 42 synthetic labels. Approved petitions show verified portal guidance, an email draft where available, and print instructions. Residents can explicitly save the petition on-device, record a submission they made, enter an acknowledgement number, track progress, set in-app follow-up reminders, and delete local records. A separate demonstration uses fictional data. Real-world classification, asset ownership, speech accuracy and assistive technology checks remain pending. [Submission and history evidence](codex-evidence/04-build/submission-history.md), [Petition evidence](codex-evidence/04-build/petition-generation.md), [Browser speech](codex-evidence/04-build/browser-speech.md)
 - **Discovery date** · 2026-12-29
 - **Workshop date and deadline** · Pending owner confirmation
 - **Lifecycle labels** · Understand, Plan, Design, Build, Test, Review, Deploy, Automate. The labels are provisional until the workshop names are supplied.
+
+The QA milestone exercised the production export and a separate 100-complaint synthetic evaluation. After fixes, 97 of 100 classification labels matched, 20 of 20 missing locations were detected and all 89 eligible scripted handoffs matched. Review with participants, live Tamil speech, assistive technology and physical printing remain pending. [Test report](docs/test-report.md), [Complaint intelligence evaluation](docs/ai-evaluation.md)
 
 The desk-research milestone is complete. The [research](docs/problem-research.md) and [competitor review](docs/competitor-analysis.md) document public workflows and their evidence limits. The [persona hypotheses](docs/user-personas.md), [10 interview questions](docs/user-interview-questions.md), and [success metrics](docs/success-metrics.md) are ready for field validation. Citizen interviews, hands-on comparisons and measurement are pending.
 
