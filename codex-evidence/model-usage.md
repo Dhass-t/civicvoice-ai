@@ -12,3 +12,7 @@ The displayed model and reasoning effort for each session are pending owner conf
 ## Application AI
 
 Provider and model selection are pending. Stage 1 involved no application API calls.
+
+## Architecture session ? 2026-12-29
+
+Recommended high reasoning on an architecture-capable Codex model for browser privacy, multilingual feasibility and cost tradeoffs. Actual model is gpt-6-astra, supplied by the session environment. Actual reasoning effort is unverified. Official documentation was consulted and design files checked. Application model execution and performance measurements remain pending.

@@ -9,7 +9,7 @@ The desk-research milestone is complete. The [research](docs/problem-research.md
 
 ## Proposed pilot
 
-Greater Chennai Corporation limits. Begin with streetlight outages and garbage collection. Target a spoken Tamil or English intake and fact review, Tamil and English printable petitions, an official-channel handoff, and a citizen-maintained follow-up record. Test mixed speech before committing to support. Track the remaining categories and advanced features as described in the [MVP scope](docs/problem-research.md#one-month-mvp-proposal).
+Greater Chennai Corporation limits. The owner has expanded the MVP to drinking water, streetlights, road maintenance, garbage collection and drainage. Target a spoken Tamil or English intake and fact review, Tamil and English printable petitions, an official-channel handoff, and a citizen-maintained follow-up record. Test mixed speech before committing to support. Track the remaining categories and advanced features as described in the [MVP scope](docs/problem-research.md#one-month-mvp-proposal).
 
 ## Outstanding decisions
 
@@ -21,3 +21,7 @@ Greater Chennai Corporation limits. Begin with streetlight outages and garbage c
 ## Next milestone
 
 Use the interview guide with consenting participants. Start by learning when residents or helpers choose 1913, 1100, Namma Chennai or a paper route and whether a retained petition would help. Confirm accepted paper formats and references with the receiving office. Carry observations and proposed measures into Stage 2 acceptance criteria.
+
+## Architecture milestone
+
+Proposed static Next.js architecture, optional IndexedDB, browser speech with consent and capability checks, deterministic templates and verified JSON routing are documented in [architecture](docs/architecture.md). Local Whisper is experimental. Tamil speech, PDF export and all five category routes require feasibility verification. See [requirements](docs/requirements.md), [data model](docs/data-model.md), [cost analysis](docs/cost-analysis.md), [risks](docs/technical-risks.md) and [roadmap](docs/development-roadmap.md).
