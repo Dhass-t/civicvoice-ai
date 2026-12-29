@@ -2,7 +2,7 @@
 
 - **Current stage** · 04 Build (citizen complaint intake and confirmation)
 
-The production App Router application supports Tamil and English navigation, complaint capture, editing, and confirmation. Drafts stay in memory for the current tab. The petition and verified routing stages are pending. Browser smoke checks used simulated microphone denial. Physical microphone and assistive technology checks remain pending. [Implementation evidence](codex-evidence/04-build/citizen-interface.md)
+The production App Router application supports Tamil and English navigation, complaint capture, editing, and confirmation. Matching browser voices can read instructions and complaint text aloud, including corrected text on replay. Drafts stay in memory for the current tab. The petition and verified routing stages are pending. Real speech accuracy and assistive technology checks remain pending. [Implementation evidence](codex-evidence/04-build/citizen-interface.md), [Browser speech evidence](codex-evidence/04-build/browser-speech.md)
 - **Discovery date** · 2026-12-29
 - **Workshop date and deadline** · Pending owner confirmation
 - **Lifecycle labels** · Understand, Plan, Design, Build, Test, Review, Deploy, Automate. The labels are provisional until the workshop names are supplied.

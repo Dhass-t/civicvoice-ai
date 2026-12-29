@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { categories, emptyDraft, fields, type Draft, type Language } from "../lib/draft";
 import { messages } from "../lib/messages";
 import { Capture, Microphone } from "./capture";
+import { SpeechPlayback } from "./speech-playback";
 
 type Screen = "home" | "language" | "capture" | "review" | "confirmed";
 
@@ -129,6 +130,16 @@ export function CitizenJourney() {
                     field === "category" ? t.issues[categories.findIndex((category) => category === draft.category)] : draft[field]
                   }</dd></div>
                 ))}</dl>
+                <SpeechPlayback key={`${screen}-${language}`} language={language} readings={[{
+                  id: "review",
+                  label: t.listenComplaint,
+                  text: fields.map((field) => {
+                    const value = field === "category"
+                      ? t.issues[categories.findIndex((category) => category === draft.category)]
+                      : draft[field];
+                    return `${t[field]}. ${value}.`;
+                  }).join(" "),
+                }]} />
                 <div className="actions">
                   {screen === "review" && <button className="button primary" onClick={() => go("confirmed")}>{t.confirm}</button>}
                   <button className="button secondary" onClick={() => go("capture")}>{t.edit}</button>

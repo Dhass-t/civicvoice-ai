@@ -79,6 +79,10 @@ input[type="radio"] { accent-color: var(--teal); width: 1.25rem; height: 1.25rem
 .review-card dl > div { padding-block: .75rem; border-bottom: 1px solid var(--line); }
 dd { white-space: pre-wrap; overflow-wrap: anywhere; }
 .actions { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.speech-playback { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .85rem; }
+.speech-playback p { font-size: 1rem; }
+.speech-playback .actions { margin-block: .5rem; }
+.speech-playback p:empty { margin: 0; }
 .site-footer { display: flex; gap: .75rem 2rem; flex-wrap: wrap; padding-block: 1.2rem 2rem; border-top: 1px solid var(--line); color: var(--slate); font-size: 1rem; }
 .site-footer > span { font-weight: 700; color: var(--navy); }
 @media (min-width: 760px) {

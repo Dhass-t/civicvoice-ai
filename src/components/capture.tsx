@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { categories, missingFields, type Draft, type Language } from "../lib/draft";
 import { messages } from "../lib/messages";
-import { getRecognition, type Recognition } from "../lib/speech";
+import { recognitionProvider, type RecognitionEvent } from "../lib/speech";
+import { SpeechPlayback } from "./speech-playback";
 
 type AudioState = "waiting" | "recording" | "processing" | "cancelled" | "ready";
-type AudioError = "unavailable" | "denied" | "noSpeech" | "failed";
+type AudioError = "unavailable" | Extract<RecognitionEvent, { type: "error" }>["reason"];
+type Session = ReturnType<NonNullable<ReturnType<typeof recognitionProvider>>["start"]>;
 
 export function Microphone() {
   return <span aria-hidden="true" className="mic-icon"><span /></span>;
@@ -19,80 +21,61 @@ export function Capture({ language, draft, update, onReview }: {
   onReview: () => void;
 }) {
   const t = messages[language];
-  const session = useRef<Recognition | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const session = useRef<Session | null>(null);
   const [available, setAvailable] = useState<boolean | null>(null);
   const [audio, setAudio] = useState<AudioState>();
   const [error, setError] = useState<AudioError>();
+  const [playbackBusy, setPlaybackBusy] = useState(false);
   const [validated, setValidated] = useState(false);
   const missing = validated ? missingFields(draft) : [];
   const active = audio === "waiting" || audio === "recording" || audio === "processing";
   const form = useRef<HTMLFormElement>(null);
 
-  function release(abort: boolean) {
-    if (timer.current) clearTimeout(timer.current);
-    const current = session.current;
-    session.current = null;
-    if (!current) return;
-    current.onstart = current.onresult = current.onerror = current.onend = null;
-    if (abort) current.abort();
-  }
-
   useEffect(() => {
-    const capability = window.setTimeout(() => setAvailable(Boolean(getRecognition())), 0);
+    const capability = window.setTimeout(() => setAvailable(Boolean(recognitionProvider())), 0);
     return () => {
       window.clearTimeout(capability);
-      release(true);
+      session.current?.cancel();
+      session.current = null;
     };
   }, []);
 
-  function fail(reason: AudioError, abort = false) {
-    release(abort);
+  function fail(reason: AudioError) {
     setAudio(undefined);
     setError(reason);
   }
 
   function start() {
-    const Constructor = getRecognition();
-    if (!Constructor) return fail("unavailable");
-    if (session.current) return;
+    const provider = recognitionProvider();
+    if (!provider) return fail("unavailable");
+    if (session.current || playbackBusy) return;
+    setError(undefined);
+    setAudio("waiting");
     try {
-      const current = new Constructor();
-      session.current = current;
-      current.lang = language;
-      current.onstart = () => setAudio("recording");
-      current.onresult = ({ results }) => {
-        const transcript = results[0]?.[0]?.transcript.trim();
-        if (!transcript) return fail("noSpeech");
-        update("description", [draft.description.trim(), transcript].filter(Boolean).join(" ").slice(0, 3000));
-        release(false);
+      let completed = false;
+      const current = provider.start(language, (event) => {
+        if (event.type === "recording") return setAudio("recording");
+        completed = true;
+        session.current = null;
+        if (event.type === "error") return fail(event.reason);
+        update("description", event.text.slice(0, 3000));
         setAudio("ready");
-      };
-      current.onerror = ({ error: code }) => {
-        if (code === "not-allowed" || code === "service-not-allowed") return fail("denied");
-        fail(code === "no-speech" ? "noSpeech" : "failed");
-      };
-      current.onend = () => fail("noSpeech");
-      setError(undefined);
-      setAudio("waiting");
-      current.start();
-      timer.current = setTimeout(() => fail("failed", true), 45000);
-    } catch {
-      fail("failed", true);
+      });
+      if (!completed) session.current = current;
+    } catch (failure) {
+      fail(failure instanceof DOMException && (failure.name === "NotAllowedError" || failure.name === "SecurityError")
+        ? "denied" : "failed");
     }
   }
 
   function stop() {
     setAudio("processing");
-    try {
-      session.current?.stop();
-    } catch {
-      fail("failed", true);
-    }
+    session.current?.stop();
   }
 
   function cancel() {
-    release(true);
+    session.current?.cancel();
+    session.current = null;
     setAudio("cancelled");
   }
 
@@ -117,18 +100,23 @@ export function Capture({ language, draft, update, onReview }: {
         <p id="microphone-disclosure">{t.permission}</p>
         <div className="mic-actions">
           <button className="mic-button" type="button" aria-describedby="microphone-disclosure"
-            disabled={available !== true || audio === "waiting" || audio === "processing"}
+            disabled={available !== true || playbackBusy || audio === "waiting" || audio === "processing"}
             onClick={audio === "recording" ? stop : start}>
             <span className="mic-disc"><Microphone /></span>
-            {audio === "recording" ? t.stop : t.mic}
+            {audio === "recording" ? t.stop : error || audio === "ready" ? t.retry : t.mic}
           </button>
           {active && <button type="button" className="button secondary" onClick={cancel}>{t.cancel}</button>}
         </div>
         <p role="status">{audio ? t[audio] : available === false ? t.unavailable : ""}</p>
         {error && <p role="alert" className="error">{t[error]}</p>}
+        <SpeechPlayback language={language} disabled={active} onBusy={setPlaybackBusy} readings={[
+          { id: "instructions", label: t.listenInstructions, text: t.captureHint },
+          { id: "transcript", label: t.listenTranscript, text: draft.description },
+        ]} />
       </div>
       <form ref={form} className="fields" noValidate onSubmit={(event) => {
         event.preventDefault();
+        if (active) return;
         const first = missingFields(draft)[0];
         if (first) {
           setValidated(true);

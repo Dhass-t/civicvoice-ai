@@ -27,3 +27,6 @@ Recommended medium reasoning for cross-screen interaction design and accessibili
 ## Citizen interface build · 2026-12-29
 
 Recommended medium reasoning for app setup, UI state and browser verification. The session reports gpt-6.2-sol. Actual reasoning effort remains unverified.
+## Browser speech implementation · 2026-12-29
+
+Recommended medium reasoning for provider lifecycle handling, privacy disclosure and mock verification. The session reports gpt-6.2-sol. Actual reasoning effort remains unverified.
