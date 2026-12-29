@@ -1,6 +1,8 @@
 # Project state
 
-- **Current stage** · 03 Design (citizen experience specified), following the 04 Build and 05 Test feasibility prototype
+- **Current stage** · 04 Build (citizen complaint intake and confirmation)
+
+The production App Router application supports Tamil and English navigation, complaint capture, editing, and confirmation. Drafts stay in memory for the current tab. The petition and verified routing stages are pending. Browser smoke checks used simulated microphone denial. Physical microphone and assistive technology checks remain pending. [Implementation evidence](codex-evidence/04-build/citizen-interface.md)
 - **Discovery date** · 2026-12-29
 - **Workshop date and deadline** · Pending owner confirmation
 - **Lifecycle labels** · Understand, Plan, Design, Build, Test, Review, Deploy, Automate. The labels are provisional until the workshop names are supplied.

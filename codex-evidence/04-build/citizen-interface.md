@@ -1,0 +1,7 @@
+# Citizen interface implementation evidence
+
+On 2026-12-29 the owner requested the production landing page, language selection, navigation, complaint capture and confirmation following the approved design. The root Next.js App Router application uses static export, strict TypeScript, Tailwind and locally served Noto Sans Tamil. Its bilingual interface uses a shared in-memory draft. Browser recognition begins on explicit activation and can be cancelled. The text path supports a full review and confirmation.
+
+The earlier interrupted initializer was relocated to the Windows temporary directory. The root setup resolved on Node 22.14 with Next.js 16.5.3 and ESLint 9. npm reports ESLint 9 as deprecated. The sandbox blocked production build worker creation with `spawn EPERM`. The authorized rerun succeeded and exported static HTML. [Next.js static export](https://nextjs.org/docs/app/guides/static-exports), [Tailwind setup](https://tailwindcss.com/docs/installation/framework-guides/nextjs)
+
+Lint, strict type checking, two draft tests and production build passed. Headless Chrome 159 checked 320 px and desktop widths, keyboard skip focus, Tamil selection and document language, simulated microphone denial, missing-field validation, draft retention during editing and final confirmation against the static export. Real microphone recognition, screen-reader output and Tamil copy review remain to be validated.
