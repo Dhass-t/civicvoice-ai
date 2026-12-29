@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f6f5; color: #162824; font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 54rem; margin: auto; padding: 1rem; }
+section { margin: 1rem 0; padding: 1rem; background: white; border: 1px solid #b7c8c1; border-radius: .5rem; }
+h2, h3 { margin-top: 0; }
+[lang="ta"] { font-family: "Nirmala UI", "Noto Sans Tamil", Latha, sans-serif; }
+button, textarea, select, input { font: inherit; }
+button, select { min-height: 44px; margin: .3rem .3rem .3rem 0; }
+textarea, input[type="file"] { display: block; width: 100%; }
+:focus-visible { outline: 3px solid #185c9a; outline-offset: 3px; }
+#specimen { border-inline-start: 4px solid #13664e; padding-inline-start: 1rem; }
+@media print {
+  body, section { background: white; color: black; }
+  main > :not(section:has(#specimen)), section > :not(#specimen) { display: none; }
+  section, #specimen { border: 0; padding: 0; }
+}

@@ -1,6 +1,6 @@
 # Project state
 
-- **Current stage** · 01 Understand
+- **Current stage** · 04 Build and 05 Test (feasibility prototype)
 - **Discovery date** · 2026-12-29
 - **Workshop date and deadline** · Pending owner confirmation
 - **Lifecycle labels** · Understand, Plan, Design, Build, Test, Review, Deploy, Automate. The labels are provisional until the workshop names are supplied.
@@ -25,3 +25,5 @@ Use the interview guide with consenting participants. Start by learning when res
 ## Architecture milestone
 
 Proposed static Next.js architecture, optional IndexedDB, browser speech with consent and capability checks, deterministic templates and verified JSON routing are documented in [architecture](docs/architecture.md). Local Whisper is experimental. Tamil speech, PDF export and all five category routes require feasibility verification. See [requirements](docs/requirements.md), [data model](docs/data-model.md), [cost analysis](docs/cost-analysis.md), [risks](docs/technical-risks.md) and [roadmap](docs/development-roadmap.md).
+
+The [feasibility report](docs/feasibility-report.md) records the standalone prototype and desktop checks. Chrome and Edge differed in Tamil voice availability. Both embedded Tamil fonts in a sample PDF, with logical text extraction still a concern. Microphone accuracy, audible playback, phone checks, physical printing and Whisper inference are pending.

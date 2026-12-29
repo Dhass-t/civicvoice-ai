@@ -13,6 +13,10 @@ The displayed model and reasoning effort for each session are pending owner conf
 
 Provider and model selection are pending. Stage 1 involved no application API calls.
 
-## Architecture session ? 2026-12-29
+## Architecture session · 2026-12-29
 
 Recommended high reasoning on an architecture-capable Codex model for browser privacy, multilingual feasibility and cost tradeoffs. Actual model is gpt-6-astra, supplied by the session environment. Actual reasoning effort is unverified. Official documentation was consulted and design files checked. Application model execution and performance measurements remain pending.
+
+## Feasibility session · 2026-12-29
+
+Recommended medium reasoning for provider implementation and browser diagnostics. Actual model was gpt-6.2-sol as reported by the session environment. Actual reasoning effort is unverified. Verified provider behaviour with Node and ran diagnostics in headless Chrome and Edge. Whisper inference was deferred to avoid transferring model files during baseline checks.

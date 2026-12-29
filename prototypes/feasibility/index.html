@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>CivicVoice feasibility diagnostics</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./diagnostics.mjs"></script>
+</head>
+<body>
+<main>
+  <h1>CivicVoice feasibility diagnostics</h1>
+  <p>Use fictional examples. Results stay on this page. Browser speech services may process audio or text remotely.</p>
+  <section>
+    <h2>Speech recognition</h2>
+    <p id="recognition">Checking browser…</p>
+    <p lang="ta">அண்ணா நகரில் தெருவிளக்கு எரியவில்லை.</p>
+    <p>The streetlight in Anna Nagar is out.</p>
+    <label><input type="checkbox" id="speech-consent"> Allow the browser speech service to process my sample</label>
+    <div>
+      <button id="recognize-ta" disabled>Listen in Tamil</button>
+      <button id="recognize-en" disabled>Listen in English</button>
+      <button id="cancel-recognition" disabled>Cancel recording</button>
+    </div>
+    <p id="result-ta" role="status">Tamil microphone test pending.</p>
+    <p id="result-en" role="status">English microphone test pending.</p>
+  </section>
+  <section>
+    <h2>Voice availability and playback</h2>
+    <p id="voices-ta">Checking Tamil voices…</p>
+    <p id="voices-en">Checking English voices…</p>
+    <button id="play-ta" disabled>Play Tamil sample</button>
+    <button id="play-en" disabled>Play English sample</button>
+    <button id="stop-playback" disabled>Stop playback</button>
+    <p id="playback" role="status">Playback test pending.</p>
+  </section>
+  <section>
+    <h2>Tamil rendering and print</h2>
+    <article id="specimen" lang="ta">
+      <h3>தெருவிளக்கு குறித்த மனு</h3>
+      <p id="tamil-sample">அண்ணா நகரில் தெருவிளக்கு எரியவில்லை.</p>
+      <p>விளக்கைச் சரிசெய்யுமாறு கேட்டுக்கொள்கிறேன்.</p>
+      <p>கி கீ கு கூ கெ கே கை கொ கோ கௌ க்</p>
+    </article>
+    <p id="unicode">Checking DOM text…</p>
+    <button id="print">Print sample / Save as PDF</button>
+    <p>Inspect the Tamil vowel signs and spacing in the preview and saved PDF.</p>
+  </section>
+  <section>
+    <h2>Local Whisper</h2>
+    <p id="runtime" role="status">Checking worker, WebAssembly and WebGPU…</p>
+    <p>The multilingual tiny model's quantized encoder and merged decoder are approximately 41 MB combined. Runtime and tokenizer files add to that transfer. This optional test contacts jsDelivr and Hugging Face for code and weights and processes the selected clip in your browser.</p>
+    <label for="clip">Short fictional audio clip (up to 30 seconds)</label>
+    <input id="clip" type="file" accept="audio/*">
+    <label for="clip-language">Clip language</label>
+    <select id="clip-language"><option value="ta">Tamil</option><option value="en">English</option></select>
+    <button id="run-whisper" disabled>Download assets and transcribe</button>
+    <button id="cancel-whisper" disabled>Cancel Whisper</button>
+    <p id="whisper-result" role="status">Inference pending. No model requested.</p>
+  </section>
+  <section>
+    <h2>Local complaint classification</h2>
+    <form id="classify">
+      <label for="complaint">Tamil, English or mixed sample</label>
+      <textarea id="complaint" rows="3">தெருவிளக்கு எரியவில்லை</textarea>
+      <button>Suggest category</button>
+    </form>
+    <p id="category" role="status">Classification pending.</p>
+  </section>
+</main>
+</body>
+</html>
