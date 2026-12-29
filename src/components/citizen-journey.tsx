@@ -4,10 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { advance, categories, classify, initial, services, fields, type Conversation, type Event, type Field, type Language } from "../lib/draft";
 import { route } from "../lib/routing";
 import { messages } from "../lib/messages";
+import { createPetition, petitionDate, type Petition } from "../lib/petition";
+import { petitionMessages } from "../lib/petition-messages";
 import { Capture, Microphone } from "./capture";
+import { PetitionPreview } from "./petition-preview";
 import { SpeechPlayback } from "./speech-playback";
 
-type Screen = "home" | "language" | "capture" | "review" | "confirmed";
+type Screen = "home" | "language" | "capture" | "review" | "confirmed" | "petition";
 
 export function CitizenJourney() {
   const [screen, setScreen] = useState<Screen>("home");
@@ -19,12 +22,15 @@ export function CitizenJourney() {
   const [conversation, setConversation] = useState<Conversation>(initial);
   const [history, setHistory] = useState<{conversation: Conversation; value: string}[]>([]);
   const [value, setValue] = useState("");
+  const [petitions, setPetitions] = useState<Partial<Record<Language, Petition>>>({});
   const { draft } = conversation;
   const field = conversation.phase === "ask" ? conversation.field : "description";
   const destination = route(conversation);
   const heading = useRef<HTMLHeadingElement>(null);
   const shouldFocus = useRef(false);
   const t = messages[language];
+  const petition = petitions[language];
+  const petitionText = petitionMessages[language];
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -48,9 +54,17 @@ export function CitizenJourney() {
   }
 
   function show(next: Conversation) {
+    setPetitions({});
     setConversation(next);
     setValue(next.phase === "ask" ? next.draft[next.field] : "");
     go(next.phase === "ask" ? "capture" : next.phase);
+  }
+  function preparePetition(locale: Language) {
+    if (!petitions[locale]) {
+      const prepared = createPetition(conversation, locale, petitionDate(new Date()));
+      if (prepared) setPetitions(current => ({ ...current, [locale]: prepared }));
+    }
+    go("petition");
   }
   function dispatch(event: Event) {
     const next = advance(conversation, event);
@@ -72,7 +86,8 @@ export function CitizenJourney() {
   const hint = field === "description" ? (draft.description ? t.resetHint : t.captureHint)
     : field === "category" ? (matches.length > 1 ? t.ambiguous : matches.length ? "" : t.unsupported) : "";
   const visible = fields.filter(key => key !== "service" || services(draft.category).length);
-  const title = screen === "capture" && field !== "description" ? t[field] : screen === "home" ? t.hero : screen === "language" ? t.choose : t[screen];
+  const title = screen === "capture" && field !== "description" ? t[field] : screen === "home" ? t.hero
+    : screen === "language" ? t.choose : screen === "petition" ? petitionText.title : t[screen];
 
   return (
     <>
@@ -98,7 +113,11 @@ export function CitizenJourney() {
                 <p className="eyebrow">{t.eyebrow}</p>
                 <h1 tabIndex={-1} ref={heading}>{title}</h1>
                 <p className="hero-intro">{t.intro}</p>
-                <button type="button" className="button primary" onClick={() => started ? go(resume) : chooseLanguage("capture")}>
+                <button type="button" className="button primary" onClick={() => {
+                  if (!started) chooseLanguage("capture");
+                  else if (resume === "petition") preparePetition(language);
+                  else go(resume);
+                }}>
                   {started ? t.resume : t.start} <span aria-hidden="true">↗</span>
                 </button>
               </div>
@@ -114,9 +133,10 @@ export function CitizenJourney() {
             </section>
           </>
         ) : (
-          <div className="journey">
+          <div className={screen === "petition" ? "journey petition-journey" : "journey"}>
             <button type="button" className="back" onClick={() => {
               if (screen === "language") go(started || languageReturn === "home" ? languageReturn : "home");
+              else if (screen === "petition") go("confirmed");
               else if (screen === "confirmed") show({ ...conversation, phase: "review" });
               else if (history.length) {
                 const previous = history[history.length-1]; show(previous.conversation); setValue(previous.value);
@@ -130,7 +150,8 @@ export function CitizenJourney() {
                 event.preventDefault();
                 setLanguage(selection);
                 if (languageReturn === "capture") setStarted(true);
-                go(languageReturn);
+                if (languageReturn === "petition") preparePetition(selection);
+                else go(languageReturn);
               }}>
                 <p>{t.languageHint}</p>
                 <fieldset>
@@ -160,6 +181,8 @@ export function CitizenJourney() {
             )}
             {screen === "review" && <p className="lead">{t.reviewHint}</p>}
             {screen === "confirmed" && <p className="lead">{t.confirmedHint}</p>}
+            {screen === "petition" && petition && <PetitionPreview key={language} language={language} petition={petition}
+              update={value => setPetitions(current => ({ ...current, [language]: value }))} />}
             {(screen === "review" || screen === "confirmed") && (
               <div className="review-card">
                 {screen === "confirmed" && <section className="voice-panel">
@@ -181,8 +204,9 @@ export function CitizenJourney() {
                   text: visible.map(key => t[key] + ". " + display(key,draft[key])).join(". "),
                 }]} />
                 <div className="actions">
-                  {screen === "review" && <button className="button primary" onClick={() => dispatch({type:"confirm"})}>{t.confirm}</button>}
-
+                  {screen === "review"
+                    ? <button className="button primary" onClick={() => dispatch({type:"confirm"})}>{t.confirm}</button>
+                    : <button className="button primary" onClick={() => preparePetition(language)}>{petitionText.create}</button>}
                 </div>
               </div>
             )}

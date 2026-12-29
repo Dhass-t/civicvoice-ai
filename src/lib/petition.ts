@@ -1,0 +1,66 @@
+import type { Conversation, Language } from "./draft";
+
+export const petitionFields = [
+  "sender", "recipient", "date", "subject", "description", "location", "district",
+  "duration", "action", "reference", "evidence",
+] as const;
+
+export type PetitionField = typeof petitionFields[number];
+export type Petition = Record<PetitionField, string>;
+
+const subjects: Record<Language, Record<string, string>> = {
+  "en-IN": {
+    water: "Petition regarding drinking water supply",
+    lights: "Petition regarding street lighting",
+    roads: "Petition regarding road maintenance",
+    garbage: "Petition regarding garbage collection",
+    drainage: "Petition regarding drainage",
+  },
+  "ta-IN": {
+    water: "குடிநீர் விநியோகம் தொடர்பான மனு",
+    lights: "தெருவிளக்குகள் தொடர்பான மனு",
+    roads: "சாலைப் பராமரிப்பு தொடர்பான மனு",
+    garbage: "குப்பை சேகரிப்பு தொடர்பான மனு",
+    drainage: "வடிகால் தொடர்பான மனு",
+  },
+};
+
+export function createPetition(conversation: Conversation, language: Language, date: string): Petition | undefined {
+  if (conversation.phase !== "confirmed") return;
+  const { authority, category, description, location, district, duration, action, reference } = conversation.draft;
+  return {
+    sender: "",
+    recipient: authority,
+    date,
+    subject: Object.hasOwn(subjects[language], category) ? subjects[language][category]
+      : language === "ta-IN" ? "பொதுச் சேவை தொடர்பான மனு" : "Petition regarding a civic service",
+    description,
+    location,
+    district,
+    duration,
+    action,
+    reference,
+    evidence: "",
+  };
+}
+
+export function petitionDate(today: Date) {
+  return [today.getFullYear(), today.getMonth() + 1, today.getDate()]
+    .map((value, index) => String(value).padStart(index === 0 ? 4 : 2, "0")).join("-");
+}
+
+export function formatPetitionDate(value: string, language: Language) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return "";
+  const date = new Date(value + "T00:00:00Z");
+  if (Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== value) return "";
+  return new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" }).format(date);
+}
+
+export function evidenceItems(text: string) {
+  return text.split(/\r?\n/).map(item => item.trim()).filter(Boolean);
+}
+
+export function canApprovePetition(petition: Petition, reviewed: boolean, playing: boolean) {
+  return reviewed && !playing && Boolean(petition.subject.trim() && petition.description.trim())
+    && (!petition.date || Boolean(formatPetitionDate(petition.date, "en-IN")));
+}

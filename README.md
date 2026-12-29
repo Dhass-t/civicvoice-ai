@@ -6,9 +6,9 @@ CivicVoice AI is an independent citizen assistance project for Tamil Nadu, India
 
 ## Run the citizen interface
 
-Run `npm ci` and `npm run dev`, then open `http://localhost:3000`. The interface supports language selection, spoken or typed complaint details, and review in the current tab. The petition step follows in a later milestone.
+Run `npm ci` and `npm run dev`, then open `http://localhost:3000`. Enter and confirm complaint details in Tamil or English, then choose **Prepare petition**. Edit the preview, listen when a matching browser voice is available, and approve the reviewed text. **Print or save as PDF** opens the browser print dialog. Choose A4, turn off browser headers and footers, and select **Save as PDF** for a digital copy. Drafts stay in the current tab.
 
-Use `npm run lint`, `npm run typecheck`, and `npm test` for local checks. `npm run build` writes the static production site to `out/`.
+Use `npm run lint`, `npm run typecheck`, and `npm test` for local checks. `npm run build` writes the static production site to `out/`. With Python, Playwright, pypdf and Chrome installed, run `npm run test:e2e` against that build. Set `CIVICVOICE_BROWSER=msedge` to use Edge. The test saves synthetic PDFs under the ignored `test-results/` folder.
 
 ## Stage 1 · Understand
 

@@ -103,6 +103,25 @@ type PlaybackBrowser = {
 
 export type PlaybackEvent = "playing" | "finished" | "failed";
 
+function speechChunks(text: string, locale: string) {
+  const limit = 200;
+  const chunks: string[] = [];
+  let chunk = "";
+  function append(part: string) {
+    if (chunk.length + part.length > limit && chunk) {
+      chunks.push(chunk);
+      chunk = "";
+    }
+    chunk += part;
+  }
+  for (const part of text.match(/\S+|\s+/gu) ?? []) {
+    if (part.length <= limit) append(part);
+    else for (const { segment } of new Intl.Segmenter(locale).segment(part)) append(segment);
+  }
+  if (chunk) chunks.push(chunk);
+  return chunks.filter(part => part.trim());
+}
+
 export function playbackProvider(browser: PlaybackBrowser) {
   const engine = browser.speechSynthesis;
   const Utterance = browser.SpeechSynthesisUtterance;
@@ -123,37 +142,48 @@ export function playbackProvider(browser: PlaybackBrowser) {
       return () => engine.removeEventListener("voiceschanged", callback);
     },
     play(text: string, voice: SpeechSynthesisVoice, notify: (event: PlaybackEvent) => void) {
-      const utterance = new Utterance(text);
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
+      const chunks = speechChunks(text, voice.lang.replace("_", "-"));
+      let index = 0;
       let closed = false;
-      const timer = setTimeout(() => {
-        stop();
-        notify("failed");
-      }, 90000);
-
-      function close() {
-        if (closed) return false;
-        closed = true;
-        clearTimeout(timer);
-        utterance.onstart = utterance.onend = utterance.onerror = null;
-        return true;
-      }
-
+      let cleanup = () => {};
       const stop = () => {
-        if (close()) engine.cancel();
+        if (closed) return;
+        closed = true;
+        cleanup();
+        engine.cancel();
       };
-
-      utterance.onstart = () => { if (!closed) notify("playing"); };
-      utterance.onend = () => { if (close()) notify("finished"); };
-      utterance.onerror = () => { if (close()) notify("failed"); };
-
-      try {
-        engine.speak(utterance);
-      } catch (error) {
-        stop();
-        throw error;
-      }
+      const speakNext = () => {
+        const utterance = new Utterance(chunks[index]);
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+        let active = true;
+        const timer = setTimeout(() => fail(), 90000);
+        cleanup = () => {
+          active = false;
+          clearTimeout(timer);
+          utterance.onstart = utterance.onend = utterance.onerror = null;
+        };
+        function fail() {
+          if (!active) return;
+          stop();
+          notify("failed");
+        }
+        utterance.onstart = () => { if (active && index === 0) notify("playing"); };
+        utterance.onend = () => {
+          if (!active) return;
+          cleanup();
+          index++;
+          if (index < chunks.length) speakNext();
+          else {
+            closed = true;
+            notify("finished");
+          }
+        };
+        utterance.onerror = fail;
+        try { engine.speak(utterance); } catch { fail(); }
+      };
+      if (chunks.length) speakNext();
+      else notify("finished");
       return stop;
     },
   };

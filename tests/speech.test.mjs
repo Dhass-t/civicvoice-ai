@@ -141,3 +141,27 @@ test("synthesis errors reach the caller", () => {
   mock.latest().onerror();
   assert.equal(status, "failed");
 });
+
+test("long readback preserves Tamil graphemes and finishes only after the final chunk", () => {
+  const voice = { lang: "ta-IN", localService: true };
+  const mock = speaker([voice]);
+  const text = "கோ".repeat(260) + " இறுதி";
+  const events = [];
+  mock.provider.play(text, voice, event => events.push(event));
+  mock.latest().onstart();
+  const chunks = [];
+  while (events.at(-1) !== "finished" && chunks.length < 10) {
+    const utterance = mock.latest();
+    chunks.push(utterance.text);
+    utterance.onend();
+  }
+  assert.ok(chunks.length > 1);
+  assert.equal(chunks.join(""), text);
+  const boundaries = new Set(Array.from(new Intl.Segmenter("ta").segment(text), part => part.index));
+  let offset = 0;
+  for (const chunk of chunks.slice(0, -1)) {
+    offset += chunk.length;
+    assert.ok(boundaries.has(offset));
+  }
+  assert.deepEqual(events, ["playing", "finished"]);
+});
