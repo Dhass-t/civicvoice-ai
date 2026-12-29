@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-30",
+  "runtime": {
+    "node": "v22.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "summary": {
+    "classification": {
+      "count": 97,
+      "total": 100
+    },
+    "classificationByLanguage": {
+      "en": {
+        "count": 36,
+        "total": 39
+      },
+      "ta": {
+        "count": 31,
+        "total": 31
+      },
+      "mix": {
+        "count": 30,
+        "total": 30
+      }
+    },
+    "incorrectRouting": {
+      "count": 0,
+      "total": 89
+    },
+    "incorrectDepartmentOnFallback": {
+      "count": 0,
+      "total": 27
+    },
+    "eligibleHandoff": {
+      "count": 89,
+      "total": 89
+    },
+    "missingLocationDetection": {
+      "count": 20,
+      "total": 20
+    },
+    "presentLocationExtraction": {
+      "count": 80,
+      "total": 80
+    },
+    "taskCompletion": {
+      "count": 89,
+      "total": 89
+    },
+    "safeBlocking": {
+      "count": 11,
+      "total": 11
+    },
+    "duplicateRejected": {
+      "count": 10,
+      "total": 10
+    },
+    "processingMs": {
+      "p50": 0.06739999999999213,
+      "p95": 1.2726999999999862,
+      "max": 13.281199999999998
+    }
+  },
+  "mismatches": [
+    "CV-030",
+    "CV-044",
+    "CV-100"
+  ]
+}

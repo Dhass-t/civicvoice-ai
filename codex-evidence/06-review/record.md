@@ -1,0 +1,10 @@
+# Engineering review · 30 December 2026
+
+The owner requested a comprehensive engineering review, severity-ranked evidence, fixes, regression testing and local commits. [Findings and remaining limitations](../../docs/engineering-review.md)
+
+- Reviewed Git baseline `27592bf` and the existing local reply-assistance changes. Commit `d36ebeb` contains the scoped application fixes and regressions. The local reply edits remain separate. The installed Next.js static-export and Playwright guides were consulted.
+- Added two Playwright regressions to the existing harness and ran them against the previous export. Chrome retained the Chennai portal after a district change and retained an expired, incompatible IndexedDB row. The [baseline](browser-before.json) passed 10/12. The [rebuilt working tree](browser-after.json) passed 12/12.
+- The focused Node run initially passed 14/16. The time-phrase test received “9 pm yesterday” as a location and the highway case returned GCC. Added temporal filtering and ownership cues, including Tamil railway wording. Added a saved-route regression and bilingual shared-profile notices.
+- Final working-tree commands were `npm run lint`, `npm run typecheck`, `npm test` (46/46), `npm run build`, `npm run test:e2e` (12/12) and `npm run test:evaluate` ([summary](evaluation-summary.json)). Node 22.14.0 warned about experimental type stripping and module detection. The fixed-date corpus includes scripted corrections and three classification errors.
+- An isolated Git archive of `d36ebeb` used the installed dependencies. Its production build, 38/38 Node tests and [11/11 browser scenarios](browser-commit.json) passed without the local reply changes. Next.js warned about nested lockfiles in the temporary snapshot.
+- Inspected local source, export assets and Chrome results. Synthetic records and mocked speech were used. The review did not exercise live submissions, citizen data, paid services, real phones or hosted infrastructure. Model and reasoning settings were not confirmed.

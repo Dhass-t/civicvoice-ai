@@ -1,6 +1,6 @@
 # Project state
 
-- **Current stage** · 05 Test (synthetic QA and browser regression)
+- **Current stage** · 06 Review (engineering and release readiness)
 
 The production App Router application supports Tamil and English intake, confirmation and editable A4 petitions. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified channels for the Greater Chennai pilot. Rules matched 41 of 42 synthetic labels. Approved petitions show verified portal guidance, an email draft where available, and print instructions. Residents can explicitly save the petition on-device, record a submission they made, enter an acknowledgement number, track progress, set in-app follow-up reminders, and delete local records. A separate demonstration uses fictional data. Real-world classification, asset ownership, speech accuracy and assistive technology checks remain pending. [Submission and history evidence](codex-evidence/04-build/submission-history.md), [Petition evidence](codex-evidence/04-build/petition-generation.md), [Browser speech](codex-evidence/04-build/browser-speech.md)
 - **Discovery date** · 2026-12-29
@@ -23,6 +23,8 @@ Greater Chennai Corporation limits. The owner has expanded the MVP to drinking w
 - Capture the session's displayed model and reasoning setting in the [model ledger](codex-evidence/model-usage.md).
 
 ## Next milestone
+
+The [engineering review](docs/engineering-review.md) documents stale handoff prevention, retention cleanup, bilingual storage notices and additional intake checks. [Review evidence](codex-evidence/06-review/record.md) records the local regression runs. Public release still needs device, language, hosting and directory checks.
 
 Validate the proposed screen flows with consenting participants. Start by learning when residents or helpers choose 1913, 1100, Namma Chennai or a paper route and whether a retained petition would help. Confirm accepted paper formats and references with the receiving office. Use the accessibility criteria when implementing and testing the core flow.
 

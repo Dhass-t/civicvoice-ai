@@ -1,0 +1,69 @@
+{
+  "browser": "chrome 159.0.8154.113",
+  "passed": 10,
+  "total": 12,
+  "checks": [
+    {
+      "name": "revised_petition",
+      "passed": false,
+      "failure": "Locator expected to have count '0'\nActual value: 1 \nCall log:\n  - Expect \"to_have_count\" with timeout 1000ms\n  - waiting for get_by_role(\"link\", name=\"Open official portal\")\n    5 × locator resolved to 1 element\n      - unexpected value \"1\"\n",
+      "elapsedMs": 5245.6
+    },
+    {
+      "name": "expired_history",
+      "passed": false,
+      "failure": "['legacy-1', 'legacy-91']",
+      "elapsedMs": 1474.7
+    },
+    {
+      "name": "english_pdf",
+      "passed": true,
+      "elapsedMs": 3644.2
+    },
+    {
+      "name": "tamil_pdf",
+      "passed": true,
+      "elapsedMs": 2750.6
+    },
+    {
+      "name": "submission_and_history",
+      "passed": true,
+      "elapsedMs": 7391.9
+    },
+    {
+      "name": "missing_location",
+      "passed": true,
+      "elapsedMs": 557.0
+    },
+    {
+      "name": "conflicting_operator",
+      "passed": true,
+      "elapsedMs": 893.8
+    },
+    {
+      "name": "microphone_permission_denied",
+      "passed": true,
+      "elapsedMs": 661.5
+    },
+    {
+      "name": "storage_denied",
+      "passed": true,
+      "elapsedMs": 308.9
+    },
+    {
+      "name": "accessibility",
+      "passed": true,
+      "elapsedMs": 1094.7
+    },
+    {
+      "name": "mock_submission",
+      "passed": true,
+      "elapsedMs": 3371.0
+    },
+    {
+      "name": "reply_validation_and_follow_up",
+      "passed": true,
+      "elapsedMs": 1641.2
+    }
+  ]
+}
