@@ -34,3 +34,7 @@ Recommended medium reasoning for provider lifecycle handling, privacy disclosure
 ## Complaint intelligence · 2026-12-29
 
 Recommended a coding model with high reasoning effort for multilingual extraction and jurisdiction gates. Actual model and effort unverified. Checked official sources, synthetic labels, state transitions, build and headless mobile flow. No learned complaint model or paid inference used. See [results](04-build/complaint-intelligence.md).
+
+## Petition generation · 2026-12-29
+
+Recommended a Codex coding model at medium reasoning effort, with focused tests and bilingual browser print verification. Actual model and effort are unverified. No application model or paid inference was used. See [petition evidence](04-build/petition-generation.md).
