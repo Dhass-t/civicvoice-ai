@@ -6,11 +6,14 @@ import { route } from "../lib/routing";
 import { messages } from "../lib/messages";
 import { createPetition, petitionDate, type Petition } from "../lib/petition";
 import { petitionMessages } from "../lib/petition-messages";
+import { saveNewComplaint } from "../lib/complaint-store";
+import { historyMessages } from "../lib/history-messages";
 import { Capture, Microphone } from "./capture";
+import { ComplaintHistory } from "./complaint-history";
 import { PetitionPreview } from "./petition-preview";
 import { SpeechPlayback } from "./speech-playback";
 
-type Screen = "home" | "language" | "capture" | "review" | "confirmed" | "petition";
+type Screen = "home" | "language" | "capture" | "review" | "confirmed" | "petition" | "history" | "demo";
 
 export function CitizenJourney() {
   const [screen, setScreen] = useState<Screen>("home");
@@ -23,6 +26,9 @@ export function CitizenJourney() {
   const [history, setHistory] = useState<{conversation: Conversation; value: string}[]>([]);
   const [value, setValue] = useState("");
   const [petitions, setPetitions] = useState<Partial<Record<Language, Petition>>>({});
+  const [savedId, setSavedId] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(false);
   const { draft } = conversation;
   const field = conversation.phase === "ask" ? conversation.field : "description";
   const destination = route(conversation);
@@ -31,6 +37,7 @@ export function CitizenJourney() {
   const t = messages[language];
   const petition = petitions[language];
   const petitionText = petitionMessages[language];
+  const tracking = historyMessages[language];
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -49,7 +56,7 @@ export function CitizenJourney() {
   }
 
   function home() {
-    if (screen !== "home" && screen !== "language") setResume(screen);
+    if (screen !== "home" && screen !== "language" && screen !== "history" && screen !== "demo") setResume(screen);
     go("home");
   }
 
@@ -65,6 +72,28 @@ export function CitizenJourney() {
       if (prepared) setPetitions(current => ({ ...current, [locale]: prepared }));
     }
     go("petition");
+  }
+  async function savePetition(approved: boolean) {
+    if (!petition || saving || conversation.phase !== "confirmed") return;
+    setSaveError(false);
+    setSaving(true);
+    try {
+      const record = await saveNewComplaint({
+        mode: "personal", language, routeId: destination?.id ?? "", petition,
+      }, approved);
+      setSavedId(record.id);
+      setConversation(initial);
+      setPetitions({});
+      setValue("");
+      setHistory([]);
+      setStarted(false);
+      setResume("capture");
+      go("history");
+    } catch {
+      setSaveError(true);
+    } finally {
+      setSaving(false);
+    }
   }
   function dispatch(event: Event) {
     const next = advance(conversation, event);
@@ -86,8 +115,10 @@ export function CitizenJourney() {
   const hint = field === "description" ? (draft.description ? t.resetHint : t.captureHint)
     : field === "category" ? (matches.length > 1 ? t.ambiguous : matches.length ? "" : t.unsupported) : "";
   const visible = fields.filter(key => key !== "service" || services(draft.category).length);
+  const historyScreen = screen === "history" || screen === "demo";
   const title = screen === "capture" && field !== "description" ? t[field] : screen === "home" ? t.hero
-    : screen === "language" ? t.choose : screen === "petition" ? petitionText.title : t[screen];
+    : screen === "language" ? t.choose : screen === "petition" ? petitionText.title
+    : historyScreen ? tracking[screen] : t[screen];
 
   return (
     <>
@@ -100,6 +131,12 @@ export function CitizenJourney() {
           </button>
           <nav aria-label={t.nav}>
             <button type="button" onClick={home} aria-current={screen === "home" ? "page" : undefined}>{t.home}</button>
+            <button type="button" onClick={() => {
+              if (["capture", "review", "confirmed", "petition"].includes(screen)) setResume(screen);
+              setSavedId("");
+              go("history");
+            }}
+              aria-current={screen === "history" ? "page" : undefined}>{tracking.history}</button>
             <button type="button" onClick={() => { if (screen !== "language") chooseLanguage(screen); }}
               aria-current={screen === "language" ? "page" : undefined}>{t.language}</button>
           </nav>
@@ -120,6 +157,7 @@ export function CitizenJourney() {
                 }}>
                   {started ? t.resume : t.start} <span aria-hidden="true">↗</span>
                 </button>
+                <button type="button" className="button secondary demo-entry" onClick={() => go("demo")}>{tracking.demo}</button>
               </div>
               <div className="hero-panel">
                 <span className="mic-disc"><Microphone /></span>
@@ -133,9 +171,10 @@ export function CitizenJourney() {
             </section>
           </>
         ) : (
-          <div className={screen === "petition" ? "journey petition-journey" : "journey"}>
+          <div className={screen === "petition" || historyScreen ? "journey petition-journey" : "journey"}>
             <button type="button" className="back" onClick={() => {
-              if (screen === "language") go(started || languageReturn === "home" ? languageReturn : "home");
+              if (screen === "language") go(started || languageReturn !== "capture" ? languageReturn : "home");
+              else if (historyScreen) home();
               else if (screen === "petition") go("confirmed");
               else if (screen === "confirmed") show({ ...conversation, phase: "review" });
               else if (history.length) {
@@ -145,6 +184,8 @@ export function CitizenJourney() {
               else home();
             }}>← {t.back}</button>
             <h1 tabIndex={-1} ref={heading}>{title}</h1>
+            {historyScreen && <ComplaintHistory key={`${screen}-${savedId}`} language={language}
+              mode={screen === "demo" ? "demo" : "personal"} initialId={screen === "history" ? savedId : ""} />}
             {screen === "language" && (
               <form className="language-card" onSubmit={(event) => {
                 event.preventDefault();
@@ -181,8 +222,12 @@ export function CitizenJourney() {
             )}
             {screen === "review" && <p className="lead">{t.reviewHint}</p>}
             {screen === "confirmed" && <p className="lead">{t.confirmedHint}</p>}
-            {screen === "petition" && petition && <PetitionPreview key={language} language={language} petition={petition}
-              update={value => setPetitions(current => ({ ...current, [language]: value }))} />}
+            {screen === "petition" && petition && <>
+              {saveError && <p role="alert" className="error">{tracking.saveFailed}</p>}
+              <PetitionPreview key={language} language={language} petition={petition} routeId={destination?.id ?? ""}
+                saving={saving} onSave={savePetition}
+                update={value => setPetitions(current => ({ ...current, [language]: value }))} />
+            </>}
             {(screen === "review" || screen === "confirmed") && (
               <div className="review-card">
                 {screen === "confirmed" && <section className="voice-panel">

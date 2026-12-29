@@ -90,7 +90,7 @@ dd { white-space: pre-wrap; overflow-wrap: anywhere; }
 .petition-edit > summary { cursor: pointer; min-height: 48px; align-content: center; font-weight: 650; color: var(--teal); }
 .petition-edit textarea { resize: vertical; }
 .petition-reviewed { display: flex; align-items: center; gap: .75rem; min-height: 48px; cursor: pointer; }
-.petition-reviewed input { appearance: auto; flex: none; width: 1.25rem; height: 1.25rem; accent-color: var(--teal); }
+.petition-reviewed input[type="checkbox"] { appearance: auto; flex: none; width: 1.25rem; height: 1.25rem; min-height: 0; padding: 0; accent-color: var(--teal); }
 .petition-controls [role="status"]:not(:empty) { margin-top: .75rem; }
 .petition-paper {
   padding: clamp(1rem, 5vw, 3rem);
@@ -110,13 +110,31 @@ dd { white-space: pre-wrap; overflow-wrap: anywhere; }
 .petition-facts > div + div { margin-top: .35em; }
 .petition-paper ol { list-style: decimal; padding-inline-start: 1.5em; }
 .signature-line { margin-top: 2em; padding-top: .25em; width: min(100%, 12em); border-top: 1px solid currentColor; }
+.demo-entry { margin-inline-start: .75rem; }
+.demo-banner { border: 1px solid currentColor; padding: .65rem .85rem; margin-block: .75rem; font-weight: 650; }
+.history-workspace, .handoff { overflow-wrap: anywhere; }
+.history-section, .handoff > section { margin-top: 1rem; }
+.history-controls summary { min-height: 48px; align-content: center; cursor: pointer; font-weight: 650; }
+.history-controls :is(h3, h2), .handoff h3 { font-weight: 650; }
+.history-controls label > :is(input:not([type="checkbox"]), select), .email-fields label > :is(input, textarea) {
+  display: block;
+  margin-top: .4rem;
+}
+.history-controls .fields .petition-reviewed { display: flex; }
+.history-controls .fields .petition-reviewed input { margin-inline-end: .25rem; }
+.history-controls .fields .actions { margin-top: 0; }
+.history-controls .history-section ol { list-style: decimal; padding-inline-start: 1.5rem; }
+.saved-list > li { border-bottom: 1px solid var(--line); padding-block: .8rem; }
+.handoff a:not(.button) { color: var(--teal); text-decoration: underline; }
+.email-fields { margin-top: .75rem; }
 
 @page { size: A4 portrait; margin: 20mm; }
 
 @media print {
   body:has(.petition-journey) { background: white; }
   body:has(.petition-journey) > :not(main),
-  .petition-journey > :not(.petition-workspace),
+  .petition-journey > :not(.petition-workspace, .history-workspace),
+  .history-controls,
   .petition-controls,
   .petition-paper:not([data-approved]) { display: none !important; }
   main:has(.petition-journey), .petition-journey {
@@ -144,6 +162,7 @@ dd { white-space: pre-wrap; overflow-wrap: anywhere; }
   .fields > .button { justify-self: start; }
 }
 @media (max-width: 479px) {
+  .demo-entry { margin-inline-start: 0; margin-top: .75rem; }
   .button { width: 100%; }
   .actions { display: grid; }
 }

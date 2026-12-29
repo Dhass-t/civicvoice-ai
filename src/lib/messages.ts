@@ -44,7 +44,7 @@ const en = {
   reviewHint: "Check that the issue, location and category match what you want to report.",
   edit: "Edit details", confirm: "These details are correct", confirmed: "Complaint details confirmed",
   confirmedHint: "Your reviewed details are ready for the petition step. They stay in this tab until it closes or reloads.",
-  privacy: "Your draft stays in this tab. Closing or reloading the tab clears it.",
+  privacy: "Drafts stay in this tab until you choose to save them in this browser.",
 };
 
 const ta: typeof en = {
@@ -91,7 +91,7 @@ const ta: typeof en = {
   reviewHint: "பிரச்சினை, இடம் மற்றும் வகை சரியாக உள்ளதா என்று சரிபாருங்கள்.",
   edit: "விவரங்களைத் திருத்தவும்", confirm: "இந்த விவரங்கள் சரியானவை", confirmed: "புகார் விவரங்கள் உறுதிசெய்யப்பட்டன",
   confirmedHint: "சரிபார்த்த விவரங்கள் மனு தயாரிப்புக்குத் தயார். இந்தத் தாவலை மூடும் வரை அல்லது மீளேற்றும் வரை அவை இங்கே இருக்கும்.",
-  privacy: "உங்கள் வரைவு இந்தத் தாவலில் இருக்கும். தாவலை மூடினால் அல்லது மீளேற்றினால் அழிக்கப்படும்.",
+  privacy: "வரைவைச் சேமிக்க நீங்கள் தேர்வு செய்யும் வரை அது இந்தத் தாவலில் மட்டுமே இருக்கும்.",
 };
 
 export const messages: Record<Language, typeof en> = { "en-IN": en, "ta-IN": ta };

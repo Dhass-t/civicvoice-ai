@@ -6,9 +6,11 @@ CivicVoice AI is an independent citizen assistance project for Tamil Nadu, India
 
 ## Run the citizen interface
 
-Run `npm ci` and `npm run dev`, then open `http://localhost:3000`. Enter and confirm complaint details in Tamil or English, then choose **Prepare petition**. Edit the preview, listen when a matching browser voice is available, and approve the reviewed text. **Print or save as PDF** opens the browser print dialog. Choose A4, turn off browser headers and footers, and select **Save as PDF** for a digital copy. Drafts stay in the current tab.
+Run `npm ci` and `npm run dev`, then open `http://localhost:3000`. Enter and confirm complaint details in Tamil or English, then choose **Prepare petition**. Edit the preview, listen when a matching browser voice is available, and approve the reviewed text. **Print or save as PDF** opens the browser print dialog. Choose A4, turn off browser headers and footers, and select **Save as PDF** for a digital copy.
 
-Use `npm run lint`, `npm run typecheck`, and `npm test` for local checks. `npm run build` writes the static production site to `out/`. With Python, Playwright, pypdf and Chrome installed, run `npm run test:e2e` against that build. Set `CIVICVOICE_BROWSER=msedge` to use Edge. The test saves synthetic PDFs under the ignored `test-results/` folder.
+An approved petition shows the verified handoff options. CivicVoice prepares an email draft and explains how to attach the PDF. Sending and portal submission happen outside the app. Use **Save draft** or **Save approved petition** to keep a local record. **Complaint history** records your submission report, acknowledgement number, progress and follow-up date. You can prepare a follow-up petition or delete the record. **Demonstration mode** uses fictional data and keeps its practice records separate.
+
+Use `npm run lint`, `npm run typecheck`, and `npm test` for local checks. `npm run build` writes the static production site to `out/`. With Python, Playwright, pypdf and Chrome installed, run `npm run test:e2e` against that build. Set `CIVICVOICE_BROWSER=msedge` to use Edge. The tests use fictional data and save synthetic PDFs under the ignored `test-results/` folder.
 
 ## Stage 1 · Understand
 

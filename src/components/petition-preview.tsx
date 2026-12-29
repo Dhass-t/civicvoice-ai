@@ -4,18 +4,27 @@ import { useRef, useState } from "react";
 import type { Language } from "../lib/draft";
 import { canApprovePetition, evidenceItems, formatPetitionDate, petitionFields, type Petition } from "../lib/petition";
 import { petitionMessages } from "../lib/petition-messages";
+import { historyMessages } from "../lib/history-messages";
 import { SpeechPlayback } from "./speech-playback";
+import { SubmissionHelp } from "./submission-help";
 
-export function PetitionPreview({ language, petition, update }: {
+export function PetitionPreview({ language, petition, update, onSave, saving, readOnly, initiallyApproved, demo, routeId }: {
   language: Language;
   petition: Petition;
-  update: (value: Petition) => void;
+  update?: (value: Petition) => void;
+  onSave?: (approved: boolean) => void;
+  saving?: boolean;
+  readOnly?: boolean;
+  initiallyApproved?: boolean;
+  demo?: boolean;
+  routeId?: string;
 }) {
   const [reviewed, setReviewed] = useState(false);
-  const [approved, setApproved] = useState(false);
+  const [approved, setApproved] = useState(Boolean(initiallyApproved));
   const [playing, setPlaying] = useState(false);
   const article = useRef<HTMLElement>(null);
   const t = petitionMessages[language];
+  const h = historyMessages[language];
   const evidence = evidenceItems(petition.evidence);
   const date = formatPetitionDate(petition.date, language);
   const details = (["location", "district", "duration"] as const).filter(field => petition[field].trim());
@@ -39,10 +48,10 @@ export function PetitionPreview({ language, petition, update }: {
 
   return (
     <div className="petition-workspace">
-      <p className="lead petition-controls">{t.hint}</p>
-      <details className="petition-edit petition-controls">
+      {!readOnly && <p className="lead petition-controls">{t.hint}</p>}
+      {!readOnly && <details className="petition-edit petition-controls">
         <summary>{t.edit}</summary>
-        <fieldset className="fields" disabled={playing}>
+        <fieldset className="fields" disabled={playing || saving}>
           <legend className="sr-only">{t.edit}</legend>
           {petitionFields.map(field => {
             const props = {
@@ -51,7 +60,7 @@ export function PetitionPreview({ language, petition, update }: {
               onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
                 setReviewed(false);
                 setApproved(false);
-                update({ ...petition, [field]: event.target.value });
+                update?.({ ...petition, [field]: event.target.value });
               },
             };
             return (
@@ -64,9 +73,10 @@ export function PetitionPreview({ language, petition, update }: {
             );
           })}
         </fieldset>
-      </details>
+      </details>}
       <article className="petition-paper" lang={language} aria-label={t.title} ref={article}
         data-approved={approved ? "" : undefined}>
+        {demo && <p className="demo-banner">{h.demoPrint}</p>}
         <div className="petition-address">
           <h2>{t.sender}</h2>
           <p>{petition.sender}</p>
@@ -98,20 +108,26 @@ export function PetitionPreview({ language, petition, update }: {
       <div className="petition-controls">
         <SpeechPlayback language={language} onBusy={setPlaying}
           readings={[{ id: "petition", label: t.listen, text: reading }]} />
-        <label className="petition-reviewed">
+        {!readOnly && <><label className="petition-reviewed">
           <input type="checkbox" checked={reviewed} disabled={playing}
             onChange={event => { setReviewed(event.target.checked); setApproved(false); }} />
           {t.reviewed}
         </label>
         {(!petition.subject.trim() || !petition.description.trim()) && <p className="error">{t.required}</p>}
-        {petition.date && !date && <p className="error">{t.invalidDate}</p>}
+        {petition.date && !date && <p className="error">{t.invalidDate}</p>}</>}
         <div className="actions">
-          <button type="button" className="button primary" disabled={approved || !canApprovePetition(petition, reviewed, playing)}
-            onClick={() => setApproved(true)}>{t.approve}</button>
+          {!readOnly && <button type="button" className="button primary"
+            disabled={approved || saving || !canApprovePetition(petition, reviewed, playing)}
+            onClick={() => setApproved(true)}>{t.approve}</button>}
           {approved && <button type="button" className="button secondary" disabled={playing} onClick={print}>{t.print}</button>}
+          {onSave && <button type="button" className="button secondary" disabled={playing || saving}
+            onClick={() => onSave(approved)}>{approved ? h.saveReady : h.saveDraft}</button>}
         </div>
-        <p role="status">{approved ? t.approved : ""}</p>
+        {onSave && <p>{h.saveHint}</p>}
+        {!readOnly && <p role="status">{approved ? t.approved : ""}</p>}
         {approved && <p>{t.printHint}</p>}
+        {approved && routeId !== undefined && <SubmissionHelp language={language} petition={petition} routeId={routeId}
+          demo={Boolean(demo)} print={print} />}
       </div>
     </div>
   );

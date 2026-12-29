@@ -9,6 +9,7 @@ from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 from pypdf import PdfReader
+from submission_history import verify_submission_history
 
 
 class StaticHandler(SimpleHTTPRequestHandler):
@@ -166,6 +167,7 @@ def main():
                 browser = playwright.chromium.launch(channel=channel)
                 for tamil in (False, True):
                     verify_petition(browser, f"http://127.0.0.1:{server.server_port}/", tamil, artifacts)
+                verify_submission_history(browser, f"http://127.0.0.1:{server.server_port}/")
                 browser.close()
         finally:
             server.shutdown()

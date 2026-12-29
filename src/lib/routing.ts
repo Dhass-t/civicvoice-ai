@@ -1,11 +1,27 @@
 import directory from "./directory.json" with { type: "json" };
 import type { Conversation } from "./draft";
 
+function currentDirectory(today: string) {
+  return directory.entries.filter(entry => entry.status === "verified" &&
+    entry.checkedAt <= today && today < entry.reviewDueAt);
+}
+
+export function handoff(routeId: string, today = new Date().toISOString().slice(0,10)) {
+  const entries = currentDirectory(today);
+  const department = entries.find(entry => entry.id === routeId);
+  const general = entries.find(entry => entry.id === "general");
+  if (!department) return;
+  const emailOffice = department.email ? department : general;
+  return {
+    department,
+    email: emailOffice?.email && { ...emailOffice.email, name: emailOffice.name, ta: emailOffice.ta },
+  };
+}
+
 export function route(state: Conversation, today = new Date().toISOString().slice(0,10)) {
   if (state.phase !== "confirmed") return;
   const {category, service, authority, district, location, description} = state.draft;
-  const current = directory.entries.filter(entry => entry.status === "verified" &&
-    entry.checkedAt <= today && today < entry.reviewDueAt);
+  const current = currentDirectory(today);
   const inPilot = /^(chennai|சென்னை)$/i.test(district) &&
     /^(gcc|(?:greater )?chennai corporation|(?:பெருநகர )?சென்னை மாநகராட்சி)$/i.test(authority);
   const conflict = /\b(?:not (?:in |under )?(?:gcc|chennai|greater chennai corporation)|highway|nh\s*\d+|private|railway|state highways?)\b|மாநகராட்சி அல்ல|நெடுஞ்சாலை|தனியார்/i.test(location+" "+description);

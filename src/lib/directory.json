@@ -1,11 +1,17 @@
 {
-  "version": "2026-12-29.1",
+  "version": "2026-12-29.2",
   "entries": [
     {
       "id": "gcc", "name": "Greater Chennai Corporation", "ta": "பெருநகர சென்னை மாநகராட்சி",
       "jurisdiction": "Chennai GCC", "routes": ["lights:gcc", "roads:gcc", "garbage:gcc", "drainage:storm"],
       "method": "phone", "phone": "1913",
       "source": "https://erp.chennaicorporation.gov.in/pgr/",
+      "portal": {"url": "https://erp.chennaicorporation.gov.in/pgr/", "source": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"},
+      "paper": {
+        "en": "The Commissioner, Greater Chennai Corporation, Ripon Building, EVR Salai, Chennai 600003",
+        "ta": "ஆணையர், பெருநகர சென்னை மாநகராட்சி, ரிப்பன் மாளிகை, ஈ.வெ.ரா. சாலை, சென்னை 600003",
+        "source": "https://erp.chennaicorporation.gov.in/pgr/"
+      },
       "scope": "https://chennaicorporation.gov.in/gcc/media/ESSA%20Chennai%20PforR%2010Mar2021%20CLEAN.pdf#page=126",
       "status": "verified", "checkedAt": "2026-12-29", "reviewDueAt": "2027-03-29"
     },
@@ -14,6 +20,7 @@
       "jurisdiction": "Chennai GCC", "routes": ["water:metro", "drainage:sewer"],
       "method": "phone", "phone": "044 45674567",
       "source": "https://www.cms-cmwssb.tn.gov.in/",
+      "portal": {"url": "https://www.cms-cmwssb.tn.gov.in/", "source": "https://www.cms-cmwssb.tn.gov.in/"},
       "scope": "https://mtcbus.tn.gov.in/asset/forms/EssaReport2021.pdf#page=41",
       "status": "verified", "checkedAt": "2026-12-29", "reviewDueAt": "2027-03-29"
     },
@@ -22,6 +29,8 @@
       "jurisdiction": "Tamil Nadu", "routes": [],
       "method": "phone", "phone": "1100",
       "source": "https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs",
+      "portal": {"url": "https://cmhelpline.tnega.org/portal/en/home", "source": "https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs"},
+      "email": {"address": "cmhelpline@tn.gov.in", "source": "https://cmhelpline.tnega.org/portal/en/kb/articles/about-us"},
       "status": "verified", "checkedAt": "2026-12-29", "reviewDueAt": "2027-03-29"
     }
   ]
