@@ -225,6 +225,54 @@ def expired_history(browser, url):
         page.close()
 
 
+def judge_demo(browser, url):
+    page = local_page(browser, url)
+    external = []
+    page.on("request", lambda request: external.append(request.url) if not request.url.startswith(url) else None)
+    try:
+        page.goto(url + "demo/")
+        for width in (320, 390, 1024):
+            page.set_viewport_size({"width": width, "height": 844})
+            expect(page.get_by_role("heading", name="Guided demonstration")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.set_viewport_size({"width": 320, "height": 844})
+        page.get_by_role("button", name="தமிழ்", exact=True).click()
+        expect(page.get_by_role("main")).to_have_attribute("lang", "ta-IN")
+        assert page.evaluate("""async () => {
+            await document.fonts.ready;
+            return [...document.fonts].some(font => font.family.includes('Noto Sans Tamil') && font.status === 'loaded');
+        }""")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        button(page, "English").click()
+        button(page, "Confirm sample details and prepare petition").click()
+        expect(page.get_by_role("article")).to_contain_text("DEMONSTRATION ONLY")
+        expect(button(page, "Print or save as PDF")).to_be_visible()
+        expect(page.locator("a[href], input, textarea, select, form")).to_have_count(0)
+        button(page, "Record simulated submission").click()
+        expect(page.get_by_role("heading", name="Simulated receipt · DEMO-LIGHT-001")).to_be_focused()
+        assert page.evaluate("indexedDB.databases().then(rows => rows.length === 0)")
+        assert not external, external
+        page.reload()
+        expect(button(page, "Confirm sample details and prepare petition")).to_be_visible()
+    finally:
+        page.close()
+
+
+def insecure_microphone_fallback(browser, url):
+    page = local_page(browser, url)
+    try:
+        page.add_init_script("""
+            Object.defineProperty(window, 'isSecureContext', { value: false });
+            window.SpeechRecognition = class {};
+        """)
+        start(page, url)
+        expect(button(page, "Start recording")).to_be_disabled()
+        enter(page, "description", "A streetlight is out.")
+        expect(page.get_by_role("textbox", name="Street or nearby landmark")).to_be_visible()
+    finally:
+        page.close()
+
+
 def main():
     build = Path("out").resolve()
     if not (build / "index.html").exists():
@@ -233,6 +281,8 @@ def main():
     artifacts = Path("test-results") / f"petition-{channel}"
     artifacts.mkdir(parents=True, exist_ok=True)
     checks = {
+        "judge_demo": judge_demo,
+        "insecure_microphone_fallback": insecure_microphone_fallback,
         "revised_petition": revised_petition,
         "expired_history": expired_history,
         "english_pdf": lambda browser, url: verify_petition(browser, url, False, artifacts),

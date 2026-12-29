@@ -34,7 +34,7 @@ export function Capture({ language, field, prompt, value, update, answer }: {
   const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    const capability = window.setTimeout(() => setAvailable(Boolean(recognitionProvider())), 0);
+    const capability = window.setTimeout(() => setAvailable(window.isSecureContext && Boolean(recognitionProvider())), 0);
     return () => {
       window.clearTimeout(capability);
       session.current?.cancel();
