@@ -1,10 +1,10 @@
 export type Language = "en-IN" | "ta-IN";
 const signals = {
-  water: /\b(?:drinking water|water supply|tap water|no water|water (?:varala|varla|illa)|kudineer|thanni(?:r)? (?:varala|illa)|thanneer)\b|குடி\s*நீர்|தண்ணீர்|தண்ணி வர|குழாய் நீர்/i,
-  lights: /\b(?:street[ -]?(?:lights?|lamps?)|theru vilakku|lamp post)\b|தெரு\s*விளக்|தெரு\s*லைட்/i,
-  roads: /\b(?:pot[ -]?holes?|(?:broken|damaged|bad|repair the) roads?|road (?:has cracks|is broken|repair|damage[d]?|broken|is damaged|mosam|la kuzhi)|salai pazhuthu)\b|சாலை.{0,18}(?:pothole|குழி|சேத|மோச|பழுது|சீரமை)|ரோடு.{0,15}(?:குண்டு|குழி|மோச)|குண்டும் குழியும்/i,
-  garbage: /\b(?:garbage|rubbish|trash|waste collection|dustbins?|kupp(?:ai|a|ei))\b|குப்பை|திடக்கழிவு/i,
-  drainage: /\b(?:drains?|drainage|sewage|sewer(?:age|s)?|sakkadai|saakkadai|kalivu neer)\b|வடிகால்|சாக்கடை|கழிவு\s*நீர்|மழைநீர்|டிரைனேஜ்/i,
+  water: /\b(?:drinking water|water supply|tap water|no water|(?:public|municipal) standpipes?|water (?:varala|varla|illa)|kudineer|thanni(?:r)? (?:varala|illa)|thanneer)\b|குடி\s*நீர்|தண்ணீர்|தண்ணி வர|குழாய் நீர்/i,
+  lights: /\b(?:street[ -]?(?:lights?|lamps?)|theru (?:vilakku|lights?)|lamp post)\b|தெரு\s*விளக்|தெரு\s*லைட்|விளக்குக் கம்பம்/i,
+  roads: /\b(?:pot[ -]?holes?|(?:broken|damaged|bad|repair the) roads?|road (?:has cracks|is broken|repair|damage[d]?|broken|is damaged|mosam|la kuzhi)|(?:asphalt|tarmac) (?:is (?:peeling|crumbling)|has (?:sunk|cracked))|salai pazhuthu)\b|சாலை.{0,18}(?:pothole|குழி|பள்ளம்|சேத|மோச|பழுது|சீரமை)|ரோடு.{0,15}(?:குண்டு|குழி|மோச)|குண்டும் குழியும்/i,
+  garbage: /\b(?:garbage|rubbish|trash|waste collection|dustbins?|kupp(?:ai|a|ei))\b|குப்பை|திடக்கழிவு|கழிவுத்?\s*தொட்டி/i,
+  drainage: /\b(?:drains?|drainage|sewage|sewer(?:age|s)?|(?:rainwater|runoff) channels?|wastewater manholes?|sakkadai|saakkadai|kalivu neer)\b|வடிகால்|சாக்கடை|கழிவு\s*நீர்|மழைநீர்|டிரைனேஜ்/i,
 };
 export const categories = [...Object.keys(signals), "unsure"];
 export const fields = ["description", "category", "location", "district", "authority", "service", "duration", "reference", "action"] as const;
@@ -29,16 +29,27 @@ function span(text: string, pattern: RegExp) {
   return values.size === 1 ? [...values][0] : "";
 }
 
+function locationFrom(text: string) {
+  if (/(?:\blocation|இடம்)\s*[:\-]/iu.test(text)) {
+    return span(text, /(?:\blocation|இடம்)\s*[:\-]\s*([^,.;!?\n]{2,100})(?=[,.;!?\n]|$)/giu);
+  }
+  const temporal = /^(?:(?:the |last |this |next )?(?:morning|afternoon|evening|night|noon|midnight|dawn|dusk|weekend|\p{N}+\s+(?:hours?|days?|weeks?))|(?:the )?last (?:hour|day|week|month)|(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\s+(?:morning|afternoon|evening|night))?|\d{1,2}(?::\d{2})?\s*(?:am|pm))$/iu;
+  const candidates = [...text.matchAll(/\b(?:at|near|on|in)\s+([^,.;!?\n]{2,100}?)(?=\s+(?:for|since|in|at|has|is|was|with|please|streetlights?|garbage|potholes?|drainage|no water)\b|[,.;!?\n]|$)/giu)]
+    .map(match => match[1].trim())
+    .filter(value => !temporal.test(value) && !/district|மாவட்ட|corporation/i.test(value));
+  const distinct = new Set(candidates);
+  if (distinct.size) return distinct.size === 1 ? candidates[0] : "";
+  return span(text, /([\p{L}\p{M}\d]+(?:\s+[\p{L}\p{M}\d]+)?\s+(?:நகரில்|(?:தெரு|நகர்|சாலை|ரோடு|road|street|nagar)(?=வில்|யில்|ல்|இல்| la\b| அருகில்)))/giu);
+}
+
 export function extract(raw: string): Draft {
   const text = raw.trim().normalize();
   const { matches } = classify(text);
-  const location = span(text, /(?:\b(?:at|near|on|in|location)\s*:?\s+|இடம்\s*[:\-]\s*)([^,.;!?\n]{2,100}?)(?=\s+(?:for|since|in|at|has|is|was|with|please|streetlights?|garbage|potholes?|drainage|no water)\b|[,.;!?\n]|$)/giu);
   const labelledDistrict = span(text, /(?:district|மாவட்டம்)\s*:\s*([\p{L}\p{M}]+)/giu);
   const district = span(text, /([\p{L}\p{M}]+)\s+(?:district\b|மாவட்ட)(?!\s*:|ம்\s*:)/giu);
   return {
     ...emptyDraft, description: raw.trim(), category: matches.length === 1 ? matches[0] : "",
-    location: /district|மாவட்ட|corporation|^the (?:morning|evening)|^\d+ days/i.test(location) ? "" : location ||
-      span(text, /([\p{L}\p{M}\d]+(?:\s+[\p{L}\p{M}\d]+)?\s+(?:நகரில்|(?:தெரு|நகர்|சாலை|ரோடு|road|street|nagar)(?=வில்|யில்|ல்|இல்| la\b| அருகில்)))/giu),
+    location: locationFrom(text),
     district: labelledDistrict && district && district !== labelledDistrict ? "" : labelledDistrict || district,
     authority: span(text, /(\bGreater Chennai Corporation\b|\bChennai Corporation\b|\bGCC\b|பெருநகர சென்னை மாநகராட்சி|[\p{L}\p{M}]+ மாநகராட்சி|[\p{L}\p{M}]+ (?:municipality|panchayat|corporation))/giu),
     duration: span(text, /((?:\d+|one|two|three|four|five|oru|rendu|moonu|ஒரு|இரண்டு|மூன்று|நான்கு|ஐந்து)\s*(?:days?\b|weeks?\b|months?\b|hours?\b|naal|நாட்களாக|நாட்கள்|நாள்|வாரமாக|மாதமாக)|since (?:yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|நேற்று முதல்)/giu),

@@ -1,0 +1,101 @@
+# language	category	location	scenario	complaint
+en	water	present	pilot	The taps have had no water since dawn.
+en	water	present	pilot	Our public standpipe is bone dry every morning.
+en	lights	present	pilot	Three street lamps stopped working last night.
+en	roads	present	pilot	The asphalt has sunk beside the crossing.
+en	roads	present	pilot	A pothole spans half the junction.
+en	drainage	present	storm	The storm drain backs up whenever it rains.
+en	drainage	present	sewer	Sewage bubbles out of a manhole.
+ta	water	present	pilot	குடிநீர் விநியோகம் மூன்று நாட்களாக இல்லை.
+ta	lights	present	pilot	இரவில் இரண்டு தெருவிளக்குகள் மின்னி அணைகின்றன.
+ta	lights	present	pilot	விளக்குக் கம்பம் உள்ளது ஆனால் இரவு முழுவதும் இருட்டாக இருக்கிறது.
+ta	roads	present	pilot	சாலையில் ஆழமான குழி உள்ளது.
+ta	garbage	present	pilot	குப்பை வாகனம் இந்த வாரம் வரவில்லை.
+ta	drainage	present	storm	மழைநீர் வடிகால் அடைத்துள்ளது.
+ta	drainage	present	sewer	சாக்கடை நீர் மூடியைத் தாண்டி வெளியேறுகிறது.
+mix	water	present	pilot	குடிநீர் tap la வரவில்லை.
+mix	lights	present	pilot	Theru vilakku night fulla off.
+mix	roads	present	pilot	Main road la kuzhi romba perusu.
+mix	roads	present	pilot	பள்ளம் இருக்கு; asphalt is peeling away.
+mix	garbage	present	pilot	Kuppai pickup வரவே இல்லை.
+mix	drainage	present	storm	மழைக்குப் பின் storm drain water backflow.
+en	ambiguous	present	fallback	The potholes and the blocked storm drain both need attention.
+en	ambiguous	present	fallback	The streetlights failed and trash has piled up beside them.
+en	ambiguous	present	fallback	No water at the taps and sewage is coming out of the cover.
+ta	ambiguous	present	fallback	குப்பை அகற்றப்படவில்லை, தெருவிளக்கும் எரியவில்லை.
+ta	ambiguous	present	fallback	சாலை சேதமும் மழைநீர் வடிகால் அடைப்பும் உள்ளது.
+ta	ambiguous	present	fallback	குடிநீர் வரவில்லை, சாக்கடை பொங்கி வருகிறது.
+mix	ambiguous	present	fallback	Streetlight off, kuppai pickup um illa.
+mix	ambiguous	present	fallback	குடிநீர் issue and potholes both need fixing.
+mix	ambiguous	present	fallback	Trash irukku and storm drain blocked.
+en	ambiguous	present	fallback	Something is broken again and nobody has checked it.
+en	water	missing	blocked	There is no water tonight.
+en	lights	missing	blocked	The streetlight has gone out in the last hour.
+en	roads	missing	blocked	There was a pothole in the morning.
+en	garbage	missing	blocked	They left garbage at noon.
+en	drainage	missing	blocked	The storm drain backs up at night.
+ta	water	missing	blocked	இரண்டு நாட்களாக குடிநீர் வரவில்லை.
+ta	garbage	missing	blocked	நேற்று முதல் குப்பை எடுக்கவில்லை.
+ta	drainage	missing	blocked	சாக்கடை இப்போது பொங்குகிறது.
+mix	lights	missing	blocked	Streetlight காலைல இருந்து வேலை செய்யல.
+mix	roads	missing	blocked	Pothole romba deep after rain.
+en	unsupported	present	fallback	My examination certificate has a spelling error.
+en	unsupported	present	fallback	The city bus has skipped the morning trip all week.
+en	unsupported	present	fallback	The food ration card address change is pending.
+en	unsupported	present	fallback	The bus passenger wants a refund because there is no water in the vending machine.
+ta	unsupported	present	fallback	என் பிறப்புச் சான்றிதழில் பெயர் தவறாக உள்ளது.
+ta	unsupported	present	fallback	பேருந்து கட்டணம் அதிகமாக வசூலிக்கப்பட்டது.
+ta	unsupported	present	fallback	ஓய்வூதிய விண்ணப்பம் நிலுவையில் உள்ளது.
+mix	unsupported	present	fallback	Ration card update இன்னும் pending.
+mix	unsupported	present	fallback	Bus pass renewal reject aayiduchu.
+mix	unsupported	present	fallback	Scholarship payment இந்த மாதம் வரல.
+en	roads	present	outside	A pothole has appeared on the municipal carriageway.
+ta	lights	present	outside	தெருவிளக்கு தொடர்ந்து மூன்று இரவுகளாக எரியவில்லை.
+mix	garbage	present	outside	Garbage collection இந்த வாரம் வரவில்லை.
+en	roads	present	conflict	The National Highways Authority maintains this road; its pothole has reopened.
+en	lights	present	conflict	The streetlight belongs to a gated apartment association and it has failed.
+ta	garbage	present	conflict	இது தனியார் வளாகம்; குப்பை அகற்றப்படவில்லை.
+mix	drainage	present	conflict	Storm drain அடைப்பு, railway property boundary.
+en	water	present	service	Please restore the tap water that stopped flowing overnight.
+ta	drainage	present	service	சாக்கடை மூடி வழியாக கழிவுநீர் கசிகிறது.
+mix	drainage	present	storm	மழைநீர் வடிகால் blocked since yesterday.
+en	water	present	long	Drinking water arrives briefly before sunrise and stops again.
+en	lights	present	long	The street lamps alternate between flickering and going dark.
+en	roads	present	long	An expanding pothole disrupts access to the entrance.
+en	garbage	present	long	The rubbish is still sitting beside the collection point.
+ta	drainage	present	long-sewer	சாக்கடை மூடியிலிருந்து கழிவுநீர் வெளியே வருகிறது.
+ta	lights	present	long	தெருவிளக்கு சில நிமிடங்கள் மட்டும் எரிகிறது.
+ta	garbage	present	long	குப்பை பல நாட்களாக அகற்றப்படவில்லை.
+mix	water	present	long	Drinking water வருது ஆனால் சில நிமிடங்கள் மட்டும்தான்.
+mix	roads	present	long	Pothole மூடச் சொன்னோம்; அது இன்னும் ஆழமாகிறது.
+mix	drainage	present	long-storm	Storm drain மழைக்குப் பிறகு நிரம்பி வழிகிறது.
+en	water	present	duplicate	Please check the drinking water supply, which has stopped.
+en	lights	present	duplicate	The streetlight beside the pedestrian crossing is dark.
+en	roads	present	duplicate	A fresh pothole is visible beside the turning.
+en	garbage	present	duplicate	The garbage bags have stayed uncollected all week.
+ta	drainage	present	duplicate-storm	மழைநீர் வடிகால் அடைப்பால் நீர் தேங்குகிறது.
+ta	water	present	duplicate	பொதுக் குழாயில் குடிநீர் வரவில்லை.
+ta	lights	present	duplicate	எதிரில் உள்ள தெருவிளக்கு எரியவில்லை.
+mix	garbage	present	duplicate	Kuppai bag இருக்கு; pickup skip pannitanga.
+mix	roads	present	duplicate	Road la kuzhi, cycles pass panna mudiyala.
+mix	drainage	present	duplicate-sewer	Sewage chamber லிருந்து கழிவுநீர் வெளியே வருகிறது.
+en	roads	present	pilot	The kerb lane has a damaged road surface.
+en	drainage	present	storm	The rainwater channel cannot carry runoff anymore.
+en	drainage	present	sewer	The wastewater manhole spills onto the pavement.
+ta	roads	present	pilot	சாலையில் பெரிய பள்ளம் ஏற்பட்டுள்ளது.
+ta	garbage	present	pilot	கழிவுத் தொட்டியை காலி செய்ய வேண்டும்.
+ta	drainage	present	storm	மழைநீர் வெளியேற வழியில்லாமல் தேங்கியுள்ளது.
+mix	lights	present	pilot	Lamp post fuse போயிருக்கு என்று சொன்னார்கள்.
+mix	garbage	present	pilot	Dustbin full ah overflow aaguthu.
+mix	water	present	pilot	Thanni varala; morning pressure zero.
+mix	lights	present	pilot	Theru light off aagi irukku, bulb change pannunga.
+en	lights	missing	recover	The street lamps went out on Monday.
+en	water	missing	recover	Our tap water cuts out in the afternoon.
+en	garbage	missing	recover	Nobody picked up the trash on Tuesday morning.
+ta	drainage	missing	recover-sewer	கழிவுநீர் மீண்டும் சாக்கடையிலிருந்து கசிகிறது.
+ta	roads	missing	recover	சாலையில் குழி உள்ளது. உடனே சரி செய்யவும்.
+ta	lights	missing	recover	தெருவிளக்கு சில நாட்களாக எரியவில்லை.
+mix	garbage	missing	recover	Kuppai two days ah clear aagala.
+mix	drainage	missing	recover-storm	Storm drain மழையில அடைச்சுடுச்சு.
+mix	roads	missing	recover	Pothole பெருசா இருக்கு; please fix it.
+en	ambiguous	missing	blocked	Something keeps cutting out every night.

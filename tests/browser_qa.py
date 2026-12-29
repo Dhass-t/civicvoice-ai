@@ -1,0 +1,217 @@
+"""Run isolated Playwright checks against the production static export."""
+
+import json
+import os
+import traceback
+from functools import partial
+from http.server import ThreadingHTTPServer
+from importlib.util import find_spec
+from pathlib import Path
+from threading import Thread
+from time import perf_counter
+
+from playwright.sync_api import expect, sync_playwright
+
+from petition_print import StaticHandler, verify_petition
+from submission_history import button, exercise_demo, verify_submission_history
+
+
+def local_page(browser, url, width=320):
+    page = browser.new_page(viewport={"width": width, "height": 844})
+    page.set_default_timeout(3000)
+    page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(url) else route.abort())
+    return page
+
+
+def start(page, url):
+    page.goto(url)
+    button(page, "Start a complaint").click()
+    button(page, "Continue").click()
+
+
+def enter(page, field, value):
+    page.locator(f"#{field}").fill(value)
+    button(page, "Continue").click()
+
+
+def missing_location(browser, url):
+    page = local_page(browser, url)
+    try:
+        start(page, url)
+        enter(page, "description", "A streetlight stopped working on Thursday morning.")
+        location = page.get_by_role("textbox", name="Street or nearby landmark")
+        expect(location).to_be_visible(timeout=1500)
+        expect(location).to_have_value("")
+        button(page, "Continue").click()
+        expect(location).to_be_focused()
+        expect(location).to_have_attribute("aria-invalid", "true")
+        expect(page.get_by_role("alert").filter(has_text="Enter or select a value")).to_be_visible()
+        expect(button(page, "Prepare petition")).to_have_count(0)
+    finally:
+        page.close()
+
+
+def conflicting_operator(browser, url):
+    page = local_page(browser, url)
+    try:
+        start(page, url)
+        enter(page, "description", "A housing association owns this gated community streetlight. Location: Sample Junction.")
+        enter(page, "district", "Chennai")
+        enter(page, "authority", "GCC")
+        button(page, "Greater Chennai Corporation service").click()
+        for _ in range(3):
+            button(page, "Skip or clear this answer").click()
+        expect(button(page, "Prepare petition")).to_have_count(0)
+        button(page, "These details are correct").click()
+        expect(page.get_by_text("Department unresolved.", exact=False)).to_be_visible(timeout=1500)
+    finally:
+        page.close()
+
+
+def microphone_error(browser, url):
+    page = local_page(browser, url)
+    try:
+        page.add_init_script("""
+            window.SpeechRecognition = class {
+                start() { setTimeout(() => this.onerror?.({error: 'not-allowed'}), 10); }
+                abort() {}
+            };
+        """)
+        start(page, url)
+        button(page, "Start recording").click()
+        expect(page.get_by_role("alert").filter(has_text="Microphone access was blocked")).to_be_visible()
+        expect(button(page, "Record again")).to_be_enabled()
+        enter(page, "description", "The garbage truck missed its scheduled pickup.")
+        expect(page.get_by_role("textbox", name="Street or nearby landmark")).to_be_visible()
+    finally:
+        page.close()
+
+
+def inaccessible_storage(browser, url):
+    page = local_page(browser, url)
+    try:
+        page.add_init_script("Object.defineProperty(window, 'indexedDB', {get() {throw new Error('Synthetic storage denial');}})")
+        page.goto(url)
+        button(page, "Complaint history").click()
+        expect(page.get_by_role("alert").filter(has_text="Local history could not be updated")).to_be_visible()
+        expect(button(page, "Reload saved list")).to_be_visible()
+    finally:
+        page.close()
+
+
+def accessibility(browser, url):
+    page = local_page(browser, url)
+    findings = {}
+
+    def scan(screen, language):
+        expect(page.locator("html")).to_have_attribute("lang", language)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), screen
+        page.add_script_tag(path="node_modules/axe-core/axe.min.js")
+        violations = page.evaluate("""async () => (await axe.run({runOnly: {type: 'tag',
+            values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']}})).violations
+            .map(({id, impact, nodes}) => ({id, impact, targets: nodes.map(node => node.target)}))""")
+        if violations:
+            findings[screen] = violations
+
+    try:
+        page.goto(url)
+        page.keyboard.press("Tab")
+        expect(page.get_by_role("link", name="Skip to content")).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page.locator("main")).to_be_focused()
+        scan("home", "en-IN")
+        button(page, "Start a complaint").focus()
+        page.keyboard.press("Enter")
+        expect(page.get_by_role("heading", name="Choose your language")).to_be_focused()
+        scan("language", "en-IN")
+        button(page, "Continue").focus()
+        page.keyboard.press("Enter")
+        expect(page.get_by_role("heading", name="Describe your complaint")).to_be_focused()
+        scan("intake", "en-IN")
+        button(page, "Continue").focus()
+        page.keyboard.press("Enter")
+        expect(page.locator("#description")).to_be_focused()
+        scan("required error", "en-IN")
+        error_linked = page.locator("#description").evaluate("""field =>
+            (field.getAttribute('aria-describedby') || '').split(' ').some(id =>
+                document.getElementById(id)?.getAttribute('role') === 'alert')""")
+        if not error_linked:
+            findings["required error association"] = "Focused field has no description referencing its visible error."
+        button(page, "Language").click()
+        page.get_by_role("radio", name="தமிழ்").check()
+        button(page, "Continue").click()
+        scan("Tamil intake", "ta-IN")
+        assert not findings, json.dumps(findings, ensure_ascii=False)
+    finally:
+        page.close()
+
+
+def mock_submission(browser, url):
+    page = local_page(browser, url, width=390)
+    attempted_external = []
+    page.on("request", lambda request: attempted_external.append(request.url) if not request.url.startswith(url) else None)
+    try:
+        page.goto(url)
+        exercise_demo(page)
+        assert not attempted_external, attempted_external
+    finally:
+        page.close()
+
+
+def main():
+    build = Path("out").resolve()
+    if not (build / "index.html").exists():
+        raise SystemExit("Run npm run build before the browser tests.")
+    channel = os.environ.get("CIVICVOICE_BROWSER", "chrome")
+    artifacts = Path("test-results") / f"petition-{channel}"
+    artifacts.mkdir(parents=True, exist_ok=True)
+    checks = {
+        "english_pdf": lambda browser, url: verify_petition(browser, url, False, artifacts),
+        "tamil_pdf": lambda browser, url: verify_petition(browser, url, True, artifacts),
+        "submission_and_history": verify_submission_history,
+        "missing_location": missing_location,
+        "conflicting_operator": conflicting_operator,
+        "microphone_permission_denied": microphone_error,
+        "storage_denied": inaccessible_storage,
+        "accessibility": accessibility,
+        "mock_submission": mock_submission,
+    }
+    if find_spec("reply_assistance"):
+        from reply_assistance import verify_reply_assistance
+
+        checks["reply_validation_and_follow_up"] = verify_reply_assistance
+    results = []
+    server_handler = partial(StaticHandler, directory=build)
+    with ThreadingHTTPServer(("127.0.0.1", 0), server_handler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch(channel=None if channel == "chromium" else channel)
+                url = f"http://127.0.0.1:{server.server_port}/"
+                version = browser.version
+                for name, check in checks.items():
+                    observed_at = perf_counter()
+                    try:
+                        check(browser, url)
+                    except Exception as error:
+                        results.append({"name": name, "passed": False, "failure": str(error)})
+                        traceback.print_exc()
+                    else:
+                        results.append({"name": name, "passed": True})
+                    results[-1]["elapsedMs"] = round((perf_counter() - observed_at) * 1000, 1)
+                    print(f"{name}: {'PASS' if results[-1]['passed'] else 'FAIL'}", flush=True)
+                browser.close()
+        finally:
+            server.shutdown()
+            worker.join()
+    passed = sum(result["passed"] for result in results)
+    report = {"browser": f"{channel} {version}", "passed": passed, "total": len(results), "checks": results}
+    path = Path(os.environ.get("CIVICVOICE_BROWSER_REPORT", "test-results/browser.json"))
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Browser checks: {passed}/{len(results)} passed")
+    return int(passed != len(results))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

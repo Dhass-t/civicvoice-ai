@@ -112,9 +112,11 @@ export function Capture({ language, field, prompt, value, update, answer }: {
         <div>
           <label htmlFor={field}>{t[field]}</label>
           <textarea id={field} value={value} required={required} readOnly={active} maxLength={3000}
-            aria-invalid={validated && !value.trim()} rows={field === "description" ? 4 : 2}
+            aria-invalid={validated && !value.trim()}
+            aria-describedby={validated && !value.trim() ? `${field}-error` : undefined}
+            rows={field === "description" ? 4 : 2}
             onChange={event => update(event.target.value)} />
-          {validated && !value.trim() && <p role="alert" className="error">{t.fieldRequired}</p>}
+          {validated && !value.trim() && <p id={`${field}-error`} role="alert" className="error">{t.fieldRequired}</p>}
         </div>
         <button className="button primary" disabled={active}>{t.next}</button>
         {!required && <button type="button" className="button secondary" disabled={active}
