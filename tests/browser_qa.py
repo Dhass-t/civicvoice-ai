@@ -13,7 +13,7 @@ from time import perf_counter
 from playwright.sync_api import expect, sync_playwright
 
 from petition_print import StaticHandler, verify_petition
-from submission_history import button, exercise_demo, verify_submission_history
+from submission_history import approve, button, exercise_demo, verify_submission_history
 
 
 def local_page(browser, url, width=320):
@@ -158,6 +158,73 @@ def mock_submission(browser, url):
         page.close()
 
 
+def revised_petition(browser, url):
+    page = local_page(browser, url)
+    try:
+        start(page, url)
+        enter(page, "description", "Streetlight out. Location: Example Square.")
+        enter(page, "district", "Chennai")
+        enter(page, "authority", "GCC")
+        button(page, "Greater Chennai Corporation service").click()
+        for _ in range(3):
+            button(page, "Skip or clear this answer").click()
+        button(page, "These details are correct").click()
+        button(page, "Prepare petition").click()
+        page.locator("summary").click()
+        page.locator("#petition-district").fill("Madurai")
+        approve(page)
+        portal = page.get_by_role("link", name="Open official portal")
+        expect(button(page, "Print or save as PDF")).to_be_visible()
+        expect(portal).to_have_count(0, timeout=1000)
+        expect(button(page, "Prepare email")).to_have_count(0)
+        button(page, "Save approved petition").click()
+        button(page, "View saved petition").click()
+        expect(page.get_by_role("article")).to_contain_text("Madurai")
+        expect(portal).to_have_count(0)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    finally:
+        page.close()
+
+
+def expired_history(browser, url):
+    page = local_page(browser, url)
+    try:
+        page.goto(url)
+        button(page, "Complaint history").click()
+        expect(page.get_by_text("No saved complaints.")).to_be_visible()
+        page.evaluate("""() => new Promise((resolve, reject) => {
+            const request = indexedDB.open('civicvoice-history');
+            request.onsuccess = () => {
+                const db = request.result;
+                const tx = db.transaction('complaints', 'readwrite');
+                const store = tx.objectStore('complaints');
+                for (const age of [1, 91]) {
+                    store.put({id: 'legacy-' + age, updatedAt: Date.now() - age * 86400000,
+                        petition: {sender: 'Synthetic sender'}});
+                }
+                tx.oncomplete = () => {db.close(); resolve();};
+                tx.onabort = () => reject(tx.error);
+            };
+            request.onerror = () => reject(request.error);
+        })""")
+        page.reload()
+        button(page, "Complaint history").click()
+        expect(page.get_by_text("No saved complaints.")).to_be_visible()
+        keys = page.evaluate("""() => new Promise((resolve, reject) => {
+            const request = indexedDB.open('civicvoice-history');
+            request.onsuccess = () => {
+                const db = request.result;
+                const keys = db.transaction('complaints').objectStore('complaints').getAllKeys();
+                keys.onsuccess = () => {db.close(); resolve(keys.result);};
+                keys.onerror = () => reject(keys.error);
+            };
+            request.onerror = () => reject(request.error);
+        })""")
+        assert keys == ["legacy-1"], keys
+    finally:
+        page.close()
+
+
 def main():
     build = Path("out").resolve()
     if not (build / "index.html").exists():
@@ -166,6 +233,8 @@ def main():
     artifacts = Path("test-results") / f"petition-{channel}"
     artifacts.mkdir(parents=True, exist_ok=True)
     checks = {
+        "revised_petition": revised_petition,
+        "expired_history": expired_history,
         "english_pdf": lambda browser, url: verify_petition(browser, url, False, artifacts),
         "tamil_pdf": lambda browser, url: verify_petition(browser, url, True, artifacts),
         "submission_and_history": verify_submission_history,

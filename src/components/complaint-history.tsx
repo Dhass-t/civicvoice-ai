@@ -8,7 +8,7 @@ import {
 import { changeSavedComplaint, listComplaints, saveNewComplaint, StaleComplaint } from "../lib/complaint-store";
 import { emptyDraft, type Language } from "../lib/draft";
 import { historyMessages } from "../lib/history-messages";
-import { createPetition, formatPetitionDate, petitionDate } from "../lib/petition";
+import { createPetition, formatPetitionDate, petitionDate, retainedRoute } from "../lib/petition";
 import { PetitionPreview } from "./petition-preview";
 
 export function ComplaintHistory({ language, mode, initialId = "" }: {
@@ -151,6 +151,7 @@ function RecordDetails({ record, language, today, busy, close, update, remove }:
   if (view !== "status") {
     const editing = view === "edit";
     const saved = view === "saved";
+    const routeId = saved ? record.routeId : retainedRoute(record.routeId, followUpPetition(record, today), petition);
     return <>
       <div className="history-controls">
         <button type="button" className="back" disabled={busy} onClick={() => setView("status")}>← {t.history}</button>
@@ -158,7 +159,7 @@ function RecordDetails({ record, language, today, busy, close, update, remove }:
       </div>
       <PetitionPreview key={view} language={record.language} petition={saved ? record.petition : petition}
         readOnly={saved} initiallyApproved={saved && record.status !== "draft"} demo={demo}
-        routeId={editing ? undefined : record.routeId} update={setPetition} saving={busy}
+        routeId={editing ? undefined : routeId} update={setPetition} saving={busy}
         onSave={editing ? approved => update({ type: "save", petition, approved }) : undefined} />
     </>;
   }

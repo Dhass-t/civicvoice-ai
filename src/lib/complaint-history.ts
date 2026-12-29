@@ -1,5 +1,5 @@
 import type { Language } from "./draft";
-import { canApprovePetition, formatPetitionDate, petitionFields, type Petition } from "./petition.ts";
+import { canApprovePetition, formatPetitionDate, petitionFields, retainedRoute, type Petition } from "./petition.ts";
 
 export const retentionDays = 90;
 export const statuses = ["draft", "ready", "submitted", "acknowledged", "inProgress", "resolved", "followUp"] as const;
@@ -66,7 +66,8 @@ export function changeRecord(record: ComplaintRecord, action: HistoryAction, now
       const status = action.approved ? "ready" : "draft";
       // An edited approved petition is saved either as Draft or as freshly approved Ready.
       const next = status === record.status ? update : move(status, "local");
-      return next && { ...next, petition: action.petition };
+      const routeId = retainedRoute(record.routeId, record.petition, action.petition);
+      return next && { ...next, petition: action.petition, routeId };
     }
     case "report": {
       if (!action.confirmed || record.submission || !methods.includes(action.method)) return;
@@ -97,8 +98,8 @@ export function reminderDue(record: ComplaintRecord, today: string) {
   return record.status !== "resolved" && Boolean(record.reminder && record.reminder <= today);
 }
 
-export function expired(record: ComplaintRecord, now: number) {
-  return now - record.updatedAt >= retentionDays * 86_400_000;
+export function expired(record: { updatedAt: number }, now: number) {
+  return Number.isFinite(record.updatedAt) && now - record.updatedAt >= retentionDays * 86_400_000;
 }
 
 export function followUpPetition(record: ComplaintRecord, date: string): Petition | undefined {

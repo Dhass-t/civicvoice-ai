@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { advance, categories, classify, initial, services, fields, type Conversation, type Event, type Field, type Language } from "../lib/draft";
 import { route } from "../lib/routing";
 import { messages } from "../lib/messages";
-import { createPetition, petitionDate, type Petition } from "../lib/petition";
+import { createPetition, petitionDate, retainedRoute, type Petition } from "../lib/petition";
 import { petitionMessages } from "../lib/petition-messages";
 import { saveNewComplaint } from "../lib/complaint-store";
 import { historyMessages } from "../lib/history-messages";
@@ -36,6 +36,9 @@ export function CitizenJourney() {
   const shouldFocus = useRef(false);
   const t = messages[language];
   const petition = petitions[language];
+  const petitionRoute = petition
+    ? retainedRoute(destination?.id ?? "", createPetition(conversation, language, petition.date), petition)
+    : "";
   const petitionText = petitionMessages[language];
   const tracking = historyMessages[language];
 
@@ -79,7 +82,7 @@ export function CitizenJourney() {
     setSaving(true);
     try {
       const record = await saveNewComplaint({
-        mode: "personal", language, routeId: destination?.id ?? "", petition,
+        mode: "personal", language, routeId: petitionRoute, petition,
       }, approved);
       setSavedId(record.id);
       setConversation(initial);
@@ -224,7 +227,7 @@ export function CitizenJourney() {
             {screen === "confirmed" && <p className="lead">{t.confirmedHint}</p>}
             {screen === "petition" && petition && <>
               {saveError && <p role="alert" className="error">{tracking.saveFailed}</p>}
-              <PetitionPreview key={language} language={language} petition={petition} routeId={destination?.id ?? ""}
+              <PetitionPreview key={language} language={language} petition={petition} routeId={petitionRoute}
                 saving={saving} onSave={savePetition}
                 update={value => setPetitions(current => ({ ...current, [language]: value }))} />
             </>}

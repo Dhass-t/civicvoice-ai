@@ -54,3 +54,19 @@ test("confirmed drainage switches safely from corporation storm service to Metro
   assert.equal(route(confirm(answer(editing, "sewer")), date)?.id, "metro");
   assert.equal(route(state, "2027-03-29"), undefined);
 });
+
+test("relative times and repeated days are not street addresses", () => {
+  for (const phrase of ["at 9 pm yesterday", "in a row", "at night on Monday"]) {
+    assert.equal(extract("No water for 3 days " + phrase).location, "", phrase);
+  }
+  assert.equal(extract("Garbage near East Street on Monday").location, "East Street");
+  assert.equal(extract("No water on Monday Road").location, "Monday Road");
+});
+
+test("hyphenated highway identifiers and Tamil railway ownership require a fallback", () => {
+  for (const location of ["NH-45", "NH  -  32", "ரயில்வே வளாகம்"]) {
+    let state = answer(initial, "Pothole. Location: " + location + ".");
+    for (const value of ["Chennai", "GCC", "gcc", "", "", ""]) state = answer(state, value);
+    assert.equal(route(confirm(state), date)?.id, "general", location);
+  }
+});

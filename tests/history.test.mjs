@@ -19,6 +19,18 @@ const confirmed = { phase: "confirmed", skipped: [], draft: draftFacts };
 const petition = createPetition(confirmed, "en-IN", date);
 const snapshot = { mode: "personal", language: "en-IN", routeId: "gcc", petition };
 
+test("saved petition edits invalidate the old handoff across draft and approval", () => {
+  const original = createRecord("edited", snapshot, true, now);
+  for (const field of ["location", "district", "recipient", "subject", "description", "action"]) {
+    const revised = { ...petition, [field]: "Changed" };
+    const draft = changeRecord(original, { ...acts.draft, petition: revised }, now + 1);
+    assert.equal(draft.routeId, "", field);
+    assert.equal(changeRecord(draft, { ...acts.ready, petition: revised }, now + 2).routeId, "");
+  }
+  const signed = { ...petition, sender: "Sample sender", reference: "SAMPLE-42" };
+  assert.equal(changeRecord(original, { ...acts.ready, petition: signed }, now + 1).routeId, "gcc");
+});
+
 const acts = {
   draft: { type: "save", petition, approved: false },
   ready: { type: "save", petition, approved: true },

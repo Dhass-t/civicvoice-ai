@@ -8,6 +8,12 @@ export const petitionFields = [
 export type PetitionField = typeof petitionFields[number];
 export type Petition = Record<PetitionField, string>;
 
+// A channel is verified against the reviewed facts, not arbitrary edits to the letter.
+export function retainedRoute(routeId: string, original: Petition | undefined, current: Petition) {
+  const fields = ["location", "district", "recipient", "subject", "description", "action"] as const;
+  return original && fields.every(field => original[field] === current[field]) ? routeId : "";
+}
+
 const subjects: Record<Language, Record<string, string>> = {
   "en-IN": {
     water: "Petition regarding drinking water supply",

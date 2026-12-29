@@ -35,8 +35,10 @@ function locationFrom(text: string) {
   }
   const temporal = /^(?:(?:the |last |this |next )?(?:morning|afternoon|evening|night|noon|midnight|dawn|dusk|weekend|\p{N}+\s+(?:hours?|days?|weeks?))|(?:the )?last (?:hour|day|week|month)|(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\s+(?:morning|afternoon|evening|night))?|\d{1,2}(?::\d{2})?\s*(?:am|pm))$/iu;
   const candidates = [...text.matchAll(/\b(?:at|near|on|in)\s+([^,.;!?\n]{2,100}?)(?=\s+(?:for|since|in|at|has|is|was|with|please|streetlights?|garbage|potholes?|drainage|no water)\b|[,.;!?\n]|$)/giu)]
-    .map(match => match[1].trim())
-    .filter(value => !temporal.test(value) && !/district|மாவட்ட|corporation/i.test(value));
+    .map(match => match[1].trim()
+      .replace(/\s+on\s+(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\s+(?:morning|afternoon|evening|night))?$/i, "")
+      .replace(/^(\d{1,2}(?::\d{2})?\s*(?:am|pm))\s+(?:yesterday|today|tomorrow)$/i, "$1"))
+    .filter(value => !temporal.test(value) && !/district|மாவட்ட|corporation|^a row$/i.test(value));
   const distinct = new Set(candidates);
   if (distinct.size) return distinct.size === 1 ? candidates[0] : "";
   return span(text, /([\p{L}\p{M}\d]+(?:\s+[\p{L}\p{M}\d]+)?\s+(?:நகரில்|(?:தெரு|நகர்|சாலை|ரோடு|road|street|nagar)(?=வில்|யில்|ல்|இல்| la\b| அருகில்)))/giu);

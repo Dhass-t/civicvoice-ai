@@ -47,9 +47,9 @@ export function listComplaints(mode: Mode) {
     request.onsuccess = () => {
       const visible: ComplaintRecord[] = [];
       for (const record of request.result) {
-        if (!isComplaintRecord(record)) continue;
+        // Older schemas can still contain personal details past the retention limit.
         if (expired(record, now)) store.delete(record.id);
-        else if (record.mode === mode) visible.push(record);
+        else if (isComplaintRecord(record) && record.mode === mode) visible.push(record);
       }
       result(visible.sort((first, second) => second.updatedAt - first.updatedAt));
     };
