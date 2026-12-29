@@ -2,7 +2,7 @@
 
 - **Current stage** · 04 Build (citizen complaint intake and confirmation)
 
-The production App Router application supports Tamil and English navigation, complaint capture, editing, and confirmation. Matching browser voices can read instructions and complaint text aloud, including corrected text on replay. Drafts stay in memory for the current tab. The petition and verified routing stages are pending. Real speech accuracy and assistive technology checks remain pending. [Implementation evidence](codex-evidence/04-build/citizen-interface.md), [Browser speech evidence](codex-evidence/04-build/browser-speech.md)
+The production App Router application supports Tamil and English navigation, complaint capture, editing, and confirmation. Matching browser voices can read instructions and complaint text aloud, including corrected text on replay. Drafts stay in memory for the current tab. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified phone channels after confirmation for the Greater Chennai pilot. Rules matched 41 of 42 synthetic labels. Real-world classification, asset ownership and petition generation remain pending. Real speech accuracy and assistive technology checks remain pending. [Implementation evidence](codex-evidence/04-build/citizen-interface.md), [Browser speech evidence](codex-evidence/04-build/browser-speech.md)
 - **Discovery date** · 2026-12-29
 - **Workshop date and deadline** · Pending owner confirmation
 - **Lifecycle labels** · Understand, Plan, Design, Build, Test, Review, Deploy, Automate. The labels are provisional until the workshop names are supplied.
@@ -11,12 +11,12 @@ The desk-research milestone is complete. The [research](docs/problem-research.md
 
 ## Proposed pilot
 
-Greater Chennai Corporation limits. The owner has expanded the MVP to drinking water, streetlights, road maintenance, garbage collection and drainage. Target a spoken Tamil or English intake and fact review, Tamil and English printable petitions, an official-channel handoff, and a citizen-maintained follow-up record. Test mixed speech before committing to support. Track the remaining categories and advanced features as described in the [MVP scope](docs/problem-research.md#one-month-mvp-proposal).
+Greater Chennai Corporation limits. The owner has expanded the MVP to drinking water, streetlights, road maintenance, garbage collection and drainage. Target a spoken Tamil or English intake and fact review, Tamil and English printable petitions, an official-channel handoff, and a citizen-maintained follow-up record. Mixed text examples are covered. Validate mixed speech separately. Track the remaining categories and advanced features as described in the [MVP scope](docs/problem-research.md#one-month-mvp-proposal).
 
 ## Outstanding decisions
 
 - Confirm the workshop calendar, official lifecycle labels if available, and the preferred pilot jurisdiction.
-- Validate demand against phone-based and app-based alternatives through citizen interviews. Verify category ownership, handoff requirements, and any paper format expectations before promoting the source leads to a routing directory.
+- Validate demand against phone-based and app-based alternatives through citizen interviews. Recheck the phone directory before 2027-03-29. Verify asset ownership, handoff requirements and paper formats.
 - Verify Tamil speech review and correction on target devices and check Tamil PDF shaping and printing early in Stage 2. Select dependency versions after checking current compatibility.
 - Capture the session's displayed model and reasoning setting in the [model ledger](codex-evidence/model-usage.md).
 

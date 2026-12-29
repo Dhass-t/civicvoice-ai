@@ -30,3 +30,7 @@ Recommended medium reasoning for app setup, UI state and browser verification. T
 ## Browser speech implementation · 2026-12-29
 
 Recommended medium reasoning for provider lifecycle handling, privacy disclosure and mock verification. The session reports gpt-6.2-sol. Actual reasoning effort remains unverified.
+
+## Complaint intelligence · 2026-12-29
+
+Recommended a coding model with high reasoning effort for multilingual extraction and jurisdiction gates. Actual model and effort unverified. Checked official sources, synthetic labels, state transitions, build and headless mobile flow. No learned complaint model or paid inference used. See [results](04-build/complaint-intelligence.md).

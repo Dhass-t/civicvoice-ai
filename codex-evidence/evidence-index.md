@@ -7,7 +7,7 @@ Stages and names are provisional until the workshop details are supplied.
 | 01 Understand | Desk-research milestone complete. Field validation pending. | [Stage 01 record](01-understand/record.md), [problem research](../docs/problem-research.md), [competitor analysis](../docs/competitor-analysis.md), [personas](../docs/user-personas.md), [interview guide](../docs/user-interview-questions.md), [success metrics](../docs/success-metrics.md) |
 | 02 Plan | Pending | |
 | 03 Design | Architecture and citizen experience specified | [Design record](03-design/record.md), [architecture](../docs/architecture.md), [citizen experience evidence](03-design/citizen-experience.md) |
-| 04 Build | Feasibility prototype, production intake and browser speech | [Diagnostics](../prototypes/feasibility/index.html), [feasibility record](04-build/feasibility.md), [citizen interface](04-build/citizen-interface.md), [browser speech](04-build/browser-speech.md) |
+| 04 Build | Feasibility prototype, production intake and browser speech | [Diagnostics](../prototypes/feasibility/index.html), [feasibility record](04-build/feasibility.md), [citizen interface](04-build/citizen-interface.md), [browser speech](04-build/browser-speech.md), [complaint intelligence](04-build/complaint-intelligence.md) |
 | 05 Test | Prototype checks complete, device checks pending | [Feasibility report](../docs/feasibility-report.md) |
 | 06 Review | Pending | |
 | 07 Deploy | Pending | |
