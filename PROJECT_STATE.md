@@ -1,8 +1,8 @@
 # Project state
 
-- **Current stage** · 04 Build (bilingual petition preview and A4 export)
+- **Current stage** · 04 Build (submission assistance and on-device history)
 
-The production App Router application supports Tamil and English navigation, complaint capture, editing, and confirmation. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified phone channels for the Greater Chennai pilot. Rules matched 41 of 42 synthetic labels. Confirmed complaints can produce an editable Tamil or English petition. Residents can listen or read before approving it for A4 print or browser PDF export. Drafts stay in memory for the current tab. Real-world classification, asset ownership, speech accuracy and assistive technology checks remain pending. [Petition evidence](codex-evidence/04-build/petition-generation.md), [Citizen interface](codex-evidence/04-build/citizen-interface.md), [Browser speech](codex-evidence/04-build/browser-speech.md)
+The production App Router application supports Tamil and English intake, confirmation and editable A4 petitions. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified channels for the Greater Chennai pilot. Rules matched 41 of 42 synthetic labels. Approved petitions show verified portal guidance, an email draft where available, and print instructions. Residents can explicitly save the petition on-device, record a submission they made, enter an acknowledgement number, track progress, set in-app follow-up reminders, and delete local records. A separate demonstration uses fictional data. Real-world classification, asset ownership, speech accuracy and assistive technology checks remain pending. [Submission and history evidence](codex-evidence/04-build/submission-history.md), [Petition evidence](codex-evidence/04-build/petition-generation.md), [Browser speech](codex-evidence/04-build/browser-speech.md)
 - **Discovery date** · 2026-12-29
 - **Workshop date and deadline** · Pending owner confirmation
 - **Lifecycle labels** · Understand, Plan, Design, Build, Test, Review, Deploy, Automate. The labels are provisional until the workshop names are supplied.
@@ -16,7 +16,7 @@ Greater Chennai Corporation limits. The owner has expanded the MVP to drinking w
 ## Outstanding decisions
 
 - Confirm the workshop calendar, official lifecycle labels if available, and the preferred pilot jurisdiction.
-- Validate demand against phone-based and app-based alternatives through citizen interviews. Recheck the phone directory before 2027-03-29. Verify asset ownership, handoff requirements and paper formats.
+- Validate demand against phone-based and app-based alternatives through citizen interviews. Recheck the channel directory before 2027-03-29. Verify asset ownership, handoff requirements and accepted paper formats.
 - Verify audible Tamil read-back on target devices and have a fluent Tamil reader check the browser PDF and a physical print. Check Tamil PDF text extraction separately.
 - Capture the session's displayed model and reasoning setting in the [model ledger](codex-evidence/model-usage.md).
 

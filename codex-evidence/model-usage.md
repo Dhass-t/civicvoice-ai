@@ -38,3 +38,7 @@ Recommended a coding model with high reasoning effort for multilingual extractio
 ## Petition generation · 2026-12-29
 
 Recommended a Codex coding model at medium reasoning effort, with focused tests and bilingual browser print verification. Actual model and effort are unverified. No application model or paid inference was used. See [petition evidence](04-build/petition-generation.md).
+
+## Submission assistance and history · 2026-12-29
+
+Recommended a Codex coding model at high reasoning effort for verified handoffs, local storage and status rules. Actual model and effort are unverified. Verification uses official channel sources, transition tests and simulated browser checks. No application model or paid inference was used. See [submission and history evidence](04-build/submission-history.md).
