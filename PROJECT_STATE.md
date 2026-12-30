@@ -1,5 +1,7 @@
 # Project state
 
+**Publication status** · The public GitHub destination is verified. The release archive is staged for Vercel. See the [publication record](codex-evidence/07-deploy/publication.md) and [physical-device checklist](docs/pilot-acceptance.md).
+
 - **Current stage** · Step 27 · Local release `5765f91` verified. [Final report](codex-evidence/05-test/final.md) · [Submission](SUBMISSION.md) · [Release guide](docs/deployment.md)
 
 Steps 22–27 added local example-based complaint suggestions, bilingual demo corrections, WebKit keyboard support, approved UTF-8 downloads, clean checkout checks and a runnable ZIP. 65 Node tests, 19 scenarios per Chromium-family browser, four focused checks each on Firefox and WebKit. Original classification 98/100, second synthetic set 20/24. No deployment, push, real complaint or paid app API call. Live Tamil, participants, hosted results and accurate PDF text extraction remain open.

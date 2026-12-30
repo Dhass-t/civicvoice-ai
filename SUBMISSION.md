@@ -19,6 +19,8 @@ Run `npm ci` and `npm run dev` with Node.js 22. Open `http://localhost:3000/` fo
 
 ## Evidence for judging
 
+The [publication record](codex-evidence/07-deploy/publication.md) tracks the GitHub release, hosted checks and public HTTPS verification. The [device checklist and citizen questionnaire](docs/pilot-acceptance.md) are ready for field testing.
+
 - **Lifecycle and Codex** · Eight stages are mapped to dated artifacts and commits. The pack distinguishes confirmed model names, recommended effort and settings that remain unverified. [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md)
 - **Working result** · The candidate passed 65 Node tests and the Chromium browser suite, including mock Tamil recognition. Hybrid classification matched 98/100 reused synthetic labels. Scripted review reached 89/89 eligible handoffs. On the separate 24-case set the old version and new rules alone each matched 15. Adding the local classifier raised this to 20. [Evaluation](docs/ai-evaluation.md) · [Release results](codex-evidence/07-deploy/release.md)
 - **Limits** · Live Tamil speech, physical print, assistive technology and real resident outcomes require validation. Public hosting and GitHub-hosted CI results remain pending. [Engineering review](docs/engineering-review.md) · [CI evidence](codex-evidence/08-automate/record.md)

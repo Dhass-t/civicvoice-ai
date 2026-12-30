@@ -21,6 +21,8 @@ Browser speech support varies by language and device, and recognition may use th
 
 ## Verify the release
 
+The [public GitHub repository](https://github.com/Dhass-t/civicvoice-ai) is the configured publication destination. Follow the [publication record](codex-evidence/07-deploy/publication.md) for live-site and hosted CI status.
+
 For a local judge package, build once and run `python scripts/package_release.py`. Extract the ZIP, run `python serve.py` and open the printed address. [Packaging and publication steps](docs/deployment.md)
 
 After approval, **Download text (.txt)** preserves searchable UTF-8 Tamil and English. Text copied from a printed PDF may be incomplete. Downloaded files remain outside browser history deletion.

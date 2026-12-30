@@ -6,6 +6,8 @@ Start with the [submission brief](SUBMISSION.md), [demo script](DEMO_SCRIPT.md) 
 
 ## Latest changes
 
+The [publication record](codex-evidence/07-deploy/publication.md) tracks GitHub, hosted CI and Vercel verification. The [model and reasoning ledger](codex-evidence/model-usage.md) now includes settings recovered from local turn metadata.
+
 **Release `5765f91`** · [Final checks and score rationale](codex-evidence/05-test/final.md) · [Reproduction and packaging](codex-evidence/07-deploy/release.md) · [CI](docs/ci.md). No external publication or government submission.
 
 The owner asked for multilingual improvements with a fresh comparison, browser QA and release preparation at ₹0 additional cost. Git snapshots and the [evaluation runner](evaluation/holdout.mjs) separate baseline labels from rule and model results. [Comparison and failures](docs/ai-evaluation.md) · [Planning provenance](codex-evidence/02-plan/record.md)

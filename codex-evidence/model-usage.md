@@ -82,3 +82,18 @@ Owner request summarized · improve local multilingual accuracy and product qual
 | 25–27 · release | Checked clean install, export and CI gates at `4e18303` and `64530e9`. [Step 27](05-test/final.md) documents the WebKit focus probe, PDFium diagnostics and `5765f91` retests | Unverified | Unverified |
 
 The application classifier runs against fixed synthetic examples on the device. It has no reasoning-effort parameter. Reply extraction, petition templates and authority selection remain deterministic. Browser speech may involve vendor services.
+
+## Recovered local turn metadata
+
+Read the repository's local Codex session records for the model and effort fields in turn metadata associated with the matching owner requests. This table records configured settings near the start of each request. A session can switch settings during execution. Historical recommendations remain in the earlier entries. No raw transcript, session identifier, approval-review setting, private reasoning or usage total is included.
+
+| Owner request | Recorded model | Recorded effort |
+| --- | --- | --- |
+| Independent judge review (30 Dec, 09:31 UTC) | `gpt-6.3-astra` | Medium |
+| Comprehensive repository audit (30 Dec, 10:55 UTC) | `gpt-6.3-astra` | Medium |
+| Focused correctness milestone (30 Dec, 11:05 UTC) | `gpt-6.3-astra` | Medium |
+| Step 21 request with attached instructions (30 Dec, 11:19 UTC) | `gpt-6.3-astra` | Medium |
+| Steps 22–27 request (30 Dec, 16:22 UTC) | `gpt-6.3-astra` | High |
+| Publication request (30 Dec, 16:54 UTC) | `gpt-6.2-sol` | Medium |
+
+Earlier, unattributed turn records showed additional models and efforts. Those settings remain unmapped to milestones. No usage or cost totals were recovered.
