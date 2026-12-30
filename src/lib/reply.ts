@@ -88,10 +88,10 @@ function dates(text: string) {
 
 const reference = /(?:\b(?:complaint|grievance|petition|acknowledg(?:e)?ment|file|letter)[ \t]+(?:no\.?|number|id|ref(?:erence)?\.?)|\b(?:ref\.?|reference)(?:[ \t]+(?:no\.?|number|id))?|(?:புகார்|மனு|குறிப்பு|பெறுகை|கோப்பு|கடித)\s*எண்)[ \t]*[:#–-]?[ \t]*((?=[\p{L}\p{M}\p{N}/._-]*\p{N})[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:[/._-][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*)/giu;
 const negative = /\b(?:not|no need|no longer|waived|optional|cancelled|canceled|withdrawn|already (?:sent|received|provided|submitted)|(?:was|were) required)\b|வேண்டாம்|தேவையில்லை|தேவை இல்லை|அவசியமில்லை|விலக்கு/iu;
-const documentRequest = /(?:^|\bplease\s+|\byou\s+(?:must|are (?:asked|required|requested) to)\s+)(?:submit|provide|send|attach|upload|furnish|bring)\b|சமர்ப்பிக்கவும்|அளிக்கவும்|இணைக்கவும்|அனுப்பவும்|வழங்கவும்/iu;
-const responseRequest = /(?:^|\bplease\s+|\byou\s+(?:must|are (?:asked|required|requested) to)\s+)(?:reply|respond|file)\b|பதிலளிக்கவும்/iu;
+const documentRequest = /(?:^|\b(?:please|kindly)\s+|\byou\s+(?:must|are (?:asked|required|requested) to)\s+)(?:submit|provide|send|attach|upload|furnish|bring)\b|சமர்ப்பிக்கவும்|அளிக்கவும்|இணைக்கவும்|அனுப்பவும்|வழங்கவும்/iu;
+const responseRequest = /(?:^|\b(?:please|kindly)\s+|\byou\s+(?:must|are (?:asked|required|requested) to)\s+)(?:reply|respond|file)\b|பதிலளிக்கவும்|பதில்\s*(?:அனுப்புங்கள்|தரவும்|அனுப்பவும்)/iu;
 const rejection = /^(?:(?:your|the|this)\s+)?(?:complaint|grievance|petition|application|request)\s+(?:has been|was|is)\s+rejected(?:[.!]|$|\s+(?:because|due to|on)\b)|^(?:உங்கள்\s+)?(?:மனு|புகார்)\s+நிராகரிக்கப்பட்டது(?:[.!]|$)/iu;
-const appealRequest = /(?:^|\bplease\s+|\byou\s+(?:must|may|can|are required to)\s+)(?:(?:file|submit|lodge)\s+an?\s+)?appeal\b|மேல்முறையீடு செய்யவும்/iu;
+const appealRequest = /(?:^|\b(?:please|kindly)\s+|\byou\s+(?:must|may|can|are required to)\s+)(?:(?:file|submit|lodge)\s+an?\s+)?appeal\b|மேல்முறையீடு செய்யவும்/iu;
 const officeAction = /\b(?:we|(?:the|our) (?:office|department|team|officer|engineer))\s+(?:will|shall|must)\b|(?:எங்கள்|இந்த)\s*அலுவலகம்/iu;
 const dueLabel = /(?:^\s*(?:deadline|due date|last date(?: for submission)?)[ \t]*(?::|is\b|[-–])\s*|(?:கடைசி நாள்|இறுதி நாள்|சமர்ப்பிக்க வேண்டிய தேதி)\s*[:–-]\s*)$/iu;
 const duePrefix = /\b(?:by|before|no later than|on or before)\s*$/iu;

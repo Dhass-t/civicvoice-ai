@@ -1,3 +1,4 @@
+import { predict } from "./intent.ts";
 import { jurisdiction } from "./jurisdiction.ts";
 import { validLocation } from "./location.ts";
 
@@ -5,7 +6,7 @@ export type Language = "en-IN" | "ta-IN";
 const signals = {
   water: /\b(?:drinking water|water supply|tap water|no water(?!\s+(?:in|from|inside)\s+(?:(?:the|a|this)\s+)?vending machine\b)|(?:public|municipal) standpipes?|water (?:varala|varla|illa)|kudineer|thanni(?:r)? (?:varala|illa)|thanneer)\b|குடி\s*நீர்|தண்ணீர்|தண்ணி வர|குழாய் நீர்/i,
   lights: /\b(?:street[ -]?(?:lights?|lamps?)|theru (?:vilakku|lights?)|lamp post)\b|தெரு\s*விளக்|தெரு\s*லைட்|விளக்குக் கம்பம்/i,
-  roads: /\b(?:pot[ -]?holes?|(?:broken|damaged|bad|repair the) roads?|road (?:has cracks|is broken|repair|damage[d]?|broken|is damaged|mosam|la kuzhi)|(?:asphalt|tarmac) (?:is (?:peeling|crumbling)|has (?:sunk|cracked))|salai pazhuthu)\b|சாலை.{0,18}(?:pothole|குழி|பள்ளம்|சேத|மோச|பழுது|சீரமை)|ரோடு.{0,15}(?:குண்டு|குழி|மோச)|குண்டும் குழியும்/i,
+  roads: /\b(?:pot[ -]?holes?|(?:broken|damaged|bad|repair the) roads?|road (?:has cracks|is broken|repair|damage[d]?|broken|is damaged|mosam|la kuzhi)|(?:asphalt|tarmac) (?:is (?:peeling|crumbling)|has (?:sunk|cracked))|salai pazhuthu)\b|சாலை.{0,18}(?:ஜல்லி|பெயர்)|\broad\b.{0,20}\b(?:crack(?:ed|s)|pallam)\b|சாலை.{0,18}(?:pothole|குழி|பள்ளம்|சேத|மோச|பழுது|சீரமை)|ரோடு.{0,15}(?:குண்டு|குழி|மோச)|குண்டும் குழியும்/i,
   garbage: /\b(?:garbage|rubbish|trash|waste collection|dustbins?|kupp(?:ai|a|ei))\b|குப்பை|திடக்கழிவு|கழிவுத்?\s*தொட்டி/i,
   drainage: /\b(?:drains?|drainage|sewage|sewer(?:age|s)?|(?:rainwater|runoff) channels?|wastewater manholes?|sakkadai|saakkadai|kalivu neer)\b|வடிகால்|சாக்கடை|கழிவு\s*நீர்|மழைநீர்|டிரைனேஜ்/i,
 };
@@ -21,8 +22,13 @@ export function missingFields(draft: Draft) {
   return (["description", "location", "category"] as const).filter(field => field === "location" ? !validLocation(draft.location) : !draft[field].trim());
 }
 
-export function classify(text: string) {
-  const matches = Object.entries(signals).filter(([, rule]) => rule.test(text.normalize())).map(([key]) => key);
+export function classify(text: string, useModel = true) {
+  const positive = text.normalize().split(/[,;.!?\n]+|\b(?:but|instead)\b|ஆனால்/iu)
+    .filter(part => !/^\s*(?:(?:it(?:'s| is)|this is)\s+)?not (?:a |an |about )|பிரச்சினை இல்லை|பிரச்சனை இல்லை/iu.test(part)).join(" ");
+  const matches = Object.entries(signals).filter(([, rule]) => rule.test(positive)).map(([key]) => key);
+  if (!matches.length && useModel && !/\b(?:refund|vending|passport|ticket)\b/i.test(positive)) {
+    matches.push(...predict(positive));
+  }
   return { matches, outcome: matches.length > 1 ? "ambiguous" : matches[0] ?? "unsupported" };
 }
 
@@ -36,13 +42,13 @@ function locationFrom(text: string) {
   if (/(?:\blocation|இடம்)\s*[:\-]/iu.test(text)) {
     return span(text, /(?:\blocation|இடம்)\s*[:\-]\s*([^,.;!?\n]{2,100})(?=[,.;!?\n]|$)/giu);
   }
-  const candidates = [...text.matchAll(/\b(?:at|near|on|in)\s+([^,.;!?\n]{2,100}?)(?=\s+(?:for|since|in|at|near|has|is|was|with|please|streetlights?|garbage|potholes?|drainage|no water)\b|[,.;!?\n]|$)/giu)]
+  const candidates = [...text.matchAll(/\b(?:at|near|on|in|opposite|beside|outside|behind|next to)\s+([^,.;!?\n]{2,100}?)(?=\s+(?:for|since|in|at|near|has|is|was|with|please|streetlights?|garbage|potholes?|drainage|no water)\b|[,.;!?\n]|$)/giu)]
     .map(match => match[1].trim()
       .replace(/\s+on\s+(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\s+(?:morning|afternoon|evening|night))?$/i, ""))
     .filter(validLocation);
   const distinct = new Set(candidates);
   if (distinct.size) return distinct.size === 1 ? candidates[0] : "";
-  return span(text, /([\p{L}\p{M}\d]+(?:\s+[\p{L}\p{M}\d]+)?\s+(?:நகரில்|(?:தெரு|நகர்|சாலை|ரோடு|road|street|nagar)(?=வில்|யில்|ல்|இல்| la\b| அருகில்)))/giu);
+  return span(text, /([\p{L}\p{M}\d]+(?:\s+[\p{L}\p{M}\d]+)?\s+(?:நகரில்|(?:தெரு|நகர்|சாலை|ரோடு|பள்ளி|கோவில்|பூங்கா|road|street|lane|nagar|salai|park)(?=வில்|யில்|ல்|இல்| (?:la|le)\b| அருகில்| பக்கத்தில்)))/giu);
 }
 
 export function extract(raw: string): Draft {
@@ -56,7 +62,7 @@ export function extract(raw: string): Draft {
     location: validLocation(location) ? location : "",
     district: labelledDistrict && district && district !== labelledDistrict ? "" : labelledDistrict || district,
     authority: span(text, /(\bGreater Chennai Corporation\b|\bChennai Corporation\b|\bGCC\b|பெருநகர சென்னை மாநகராட்சி|[\p{L}\p{M}]+ மாநகராட்சி|[\p{L}\p{M}]+ (?:municipality|panchayat|corporation))/giu),
-    duration: span(text, /((?:\d+|one|two|three|four|five|oru|rendu|moonu|ஒரு|இரண்டு|மூன்று|நான்கு|ஐந்து)\s*(?:days?\b|weeks?\b|months?\b|hours?\b|naal|நாட்களாக|நாட்கள்|நாள்|வாரமாக|மாதமாக)|since (?:yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|நேற்று முதல்)/giu),
+    duration: span(text, /((?:\d+|one|two|three|four|five|oru|rendu|moonu|ஒரு|இரண்டு|மூன்று|நான்கு|ஐந்து|பத்து|மூணு|ரெண்டு)\s*(?:days?\b|weeks?\b|months?\b|hours?\b|naal|நாட்களாக|நாட்கள்|நாளா|நாள்|வாரமாக|மாதமாக)|since (?:yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|நேற்று முதல்)/giu),
     reference: span(text, /(?:complaint\s*(?:no\.?|number|id|#|ref(?:erence)?)|reference|ref\b|புகார்\s*எண்)\s*[:#-]?\s*((?=[A-Z0-9/-]*\d)[A-Z0-9]+(?:[/-][A-Z0-9]+)*)/gi),
     action: span(text, /(?:please\s+|action\s*:\s*|தயவுசெய்து\s*|கோரிக்கை\s*:\s*)([^.!?;\n]+)/giu) ||
       span(text, /(?:^|[.!?;]\s*)((?:repair|fix|restore|clear|remove|collect|replace)\s+[^.!?;\n]+|[^.!?;\n]{1,80}வேண்டும்)/giu),

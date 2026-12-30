@@ -1,0 +1,443 @@
+{
+  "summary": {
+    "labels": 32,
+    "rules": 22,
+    "locations": 35,
+    "missing": 21,
+    "deadlines": 6
+  },
+  "cases": [
+    {
+      "id": 1,
+      "language": "en",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "Maple Lane",
+      "correct": false,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 2,
+      "language": "en",
+      "actual": "water",
+      "rules": "water",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "actual": "lights",
+      "rules": "unsupported",
+      "location": "Pine Square",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 4,
+      "language": "en",
+      "actual": "lights",
+      "rules": "lights",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 5,
+      "language": "en",
+      "actual": "roads",
+      "rules": "unsupported",
+      "location": "Ash Road",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 6,
+      "language": "en",
+      "actual": "roads",
+      "rules": "roads",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 7,
+      "language": "en",
+      "actual": "garbage",
+      "rules": "unsupported",
+      "location": "Elm School",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 8,
+      "language": "en",
+      "actual": "garbage",
+      "rules": "garbage",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 9,
+      "language": "en",
+      "actual": "drainage",
+      "rules": "unsupported",
+      "location": "Rose Garden",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 10,
+      "language": "en",
+      "actual": "drainage",
+      "rules": "drainage",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 11,
+      "language": "en",
+      "actual": "ambiguous",
+      "rules": "ambiguous",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 12,
+      "language": "en",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 13,
+      "language": "ta",
+      "actual": "water",
+      "rules": "water",
+      "location": "வாணி தெரு",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 14,
+      "language": "ta",
+      "actual": "water",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 15,
+      "language": "ta",
+      "actual": "lights",
+      "rules": "lights",
+      "location": "நிலா சாலை",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 16,
+      "language": "ta",
+      "actual": "lights",
+      "rules": "lights",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 17,
+      "language": "ta",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "வசந்த் நகர்",
+      "correct": false,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 18,
+      "language": "ta",
+      "actual": "roads",
+      "rules": "roads",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 19,
+      "language": "ta",
+      "actual": "garbage",
+      "rules": "unsupported",
+      "location": "செம்பு பள்ளி",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 20,
+      "language": "ta",
+      "actual": "garbage",
+      "rules": "garbage",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 21,
+      "language": "ta",
+      "actual": "ambiguous",
+      "rules": "unsupported",
+      "location": "இளங்கோ தெரு",
+      "correct": false,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 22,
+      "language": "ta",
+      "actual": "drainage",
+      "rules": "drainage",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 23,
+      "language": "ta",
+      "actual": "ambiguous",
+      "rules": "ambiguous",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 24,
+      "language": "ta",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 25,
+      "language": "mix",
+      "actual": "water",
+      "rules": "unsupported",
+      "location": "Blue Nagar",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 26,
+      "language": "mix",
+      "actual": "water",
+      "rules": "water",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 27,
+      "language": "mix",
+      "actual": "lights",
+      "rules": "unsupported",
+      "location": "Mango Road",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 28,
+      "language": "mix",
+      "actual": "lights",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 29,
+      "language": "mix",
+      "actual": "roads",
+      "rules": "roads",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": false,
+      "supplied": true
+    },
+    {
+      "id": 30,
+      "language": "mix",
+      "actual": "roads",
+      "rules": "roads",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 31,
+      "language": "mix",
+      "actual": "garbage",
+      "rules": "garbage",
+      "location": "Tulip Park",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 32,
+      "language": "mix",
+      "actual": "garbage",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 33,
+      "language": "mix",
+      "actual": "ambiguous",
+      "rules": "unsupported",
+      "location": "Indigo Lane",
+      "correct": false,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 34,
+      "language": "mix",
+      "actual": "drainage",
+      "rules": "drainage",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 35,
+      "language": "mix",
+      "actual": "ambiguous",
+      "rules": "ambiguous",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 36,
+      "language": "mix",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 37,
+      "language": "reply",
+      "deadline": true,
+      "actual": "within 6 days"
+    },
+    {
+      "id": 38,
+      "language": "reply",
+      "deadline": true,
+      "actual": "12 May 2027"
+    },
+    {
+      "id": 39,
+      "language": "reply",
+      "deadline": true,
+      "actual": "-"
+    },
+    {
+      "id": 40,
+      "language": "reply",
+      "deadline": true,
+      "actual": "4 நாட்களுக்குள்"
+    },
+    {
+      "id": 41,
+      "language": "reply",
+      "deadline": true,
+      "actual": "-"
+    },
+    {
+      "id": 42,
+      "language": "reply",
+      "deadline": true,
+      "actual": "within 3 weeks"
+    }
+  ]
+}
