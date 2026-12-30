@@ -38,6 +38,10 @@ The browser suite defaults to installed Chrome. See the CI runbook for bundled C
 - [Test report](docs/test-report.md), [classification evaluation](docs/ai-evaluation.md) and [engineering review](docs/engineering-review.md)
 - [Deployment runbook](docs/deployment.md) and [CI runbook](docs/ci.md)
 
+## How the app makes suggestions
+
+The browser applies multilingual rules first. A small [nearest-neighbour classifier](src/lib/intent.ts) compares uncertain wording with labelled examples. [Synthetic results](docs/ai-evaluation.md) include the separate rules baseline and misses. The resident confirms the facts. Templates prepare petitions, local rules flag wording in replies and the directory controls handoffs. No paid inference or mandatory cloud account is needed. The [Tamil font license](public/noto-tamil-license.txt) ships with the export.
+
 ## Voice testing
 
 Open `/voice/` to check device support using fictional details. At home choose **▶ 🎙 தமிழில் பேசுங்கள்** for the Tamil guided path. The microphone takes answers and the speech bubble takes commands. Personal read-back requires a tap and a matching voice. The browser may send speech or text to a remote provider. [Android HTTPS setup](docs/real-device-testing.md) · [Test worksheet](docs/tamil-voice-test-cases.md) · [Results and limitations](codex-evidence/05-test/voice-validation.md)

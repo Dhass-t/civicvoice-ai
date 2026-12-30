@@ -1,6 +1,6 @@
 # Project state
 
-- **Current stage** · Step 24 · Reconciled eight stages and recorded Steps 22–23 with original results, synthetic evaluation limits and unverified settings. See the [evidence pack](CODEX_EVIDENCE_PACK.md).
+- **Current stage** · Step 25 · Clean local clone of `537f878` installed 365 locked packages and passed lint, 65 tests, production export and type check. See [release checks](codex-evidence/07-deploy/release.md).
 
 Candidate `e681402` adds guided Tamil entry, commands, exclusive microphone and playback controls, and `/voice/` diagnostics. Local checks passed 62 Node tests and 19 bundled Chromium scenarios using simulated speech. The gate retained 98/100 synthetic labels and 89/89 scripted handoffs. No Tamil voice was listed in either headless desktop probe. [Android HTTPS tests](docs/real-device-testing.md) and the [physical worksheet](docs/tamil-voice-test-cases.md) are PENDING. No external deployment.
 

@@ -2,6 +2,8 @@ node_modules/
 .next/
 out/
 dist/
+/release/
+.npm-cache/
 coverage/
 playwright-report/
 test-results/
@@ -17,6 +19,8 @@ next-env.d.ts
 !.env.example
 *.pem
 *.key
+*.pfx
+*.p12
 .DS_Store
 Thumbs.db
 
