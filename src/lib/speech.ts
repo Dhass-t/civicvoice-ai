@@ -1,5 +1,18 @@
 import type { Language } from "./draft";
 
+// A single owner per tab. Paused playback also owns the audio channel.
+let occupied = false;
+function claimAudio() {
+  if (occupied) throw new Error("Speech already active");
+  occupied = true;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    occupied = false;
+  };
+}
+
 interface Recognition {
   lang: string;
   interimResults: boolean;
@@ -20,7 +33,7 @@ type RecognitionBrowser = {
 export type RecognitionEvent =
   | { type: "recording" }
   | { type: "result"; text: string }
-  | { type: "error"; reason: "denied" | "noSpeech" | "failed" | "languageUnavailable" };
+  | { type: "error"; reason: "denied" | "network" | "noMicrophone" | "noSpeech" | "failed" | "languageUnavailable" };
 
 export function recognitionProvider(browser: RecognitionBrowser = window as Window & RecognitionBrowser) {
   const Constructor = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
@@ -31,12 +44,14 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
       const recognition = new Constructor();
       recognition.lang = language;
       recognition.interimResults = false;
+      const release = claimAudio();
       let closed = false;
       let stopping = false;
 
       function close() {
         closed = true;
         clearTimeout(timer);
+        release();
         recognition.onstart = recognition.onresult = recognition.onerror = recognition.onend = null;
       }
 
@@ -57,10 +72,15 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
       };
       recognition.onresult = ({ results }) => {
         const text = Array.from(results, (result) => result[0]?.transcript.trim()).filter(Boolean).join(" ");
-        finish(text ? { type: "result", text } : { type: "error", reason: "noSpeech" });
+        if (closed) return;
+        // End capture before a command can trigger spoken feedback.
+        abort();
+        notify(text ? { type: "result", text } : { type: "error", reason: "noSpeech" });
       };
       recognition.onerror = ({ error }) => {
         const reason = ["not-allowed", "service-not-allowed"].includes(error) ? "denied"
+          : error === "network" ? "network"
+          : error === "audio-capture" ? "noMicrophone"
           : error === "no-speech" ? "noSpeech"
           : error === "language-not-supported" ? "languageUnavailable"
           : "failed";
@@ -101,7 +121,7 @@ type PlaybackBrowser = {
   SpeechSynthesisUtterance?: typeof SpeechSynthesisUtterance;
 };
 
-export type PlaybackEvent = "playing" | "finished" | "failed";
+export type PlaybackEvent = "playing" | "paused" | "finished" | "failed";
 
 function speechChunks(text: string, locale: string) {
   const limit = 200;
@@ -120,6 +140,34 @@ function speechChunks(text: string, locale: string) {
   }
   if (chunk) chunks.push(chunk);
   return chunks.filter(part => part.trim());
+}
+
+export function playRecording(url: string, rate: number, notify: (event: PlaybackEvent) => void) {
+  const audio = new Audio(url);
+  audio.playbackRate = rate;
+  const release = claimAudio();
+  let closed = false;
+  function stop() {
+    if (closed) return;
+    closed = true;
+    audio.onplaying = audio.onerror = audio.onended = null;
+    audio.pause();
+    release();
+  }
+  function fail() {
+    if (closed) return;
+    stop();
+    notify("failed");
+  }
+  audio.onerror = fail;
+  audio.onplaying = () => notify("playing");
+  audio.onended = () => { stop(); notify("finished"); };
+  const resume = () => { if (!closed) void audio.play().catch(fail); };
+  resume();
+  return Object.assign(stop, {
+    pause() { if (!closed) { audio.pause(); notify("paused"); } },
+    resume,
+  });
 }
 
 export function playbackProvider(browser: PlaybackBrowser) {
@@ -142,8 +190,10 @@ export function playbackProvider(browser: PlaybackBrowser) {
       engine.addEventListener("voiceschanged", callback);
       return () => engine.removeEventListener("voiceschanged", callback);
     },
-    play(text: string, voice: SpeechSynthesisVoice, notify: (event: PlaybackEvent) => void) {
+    play(text: string, voice: SpeechSynthesisVoice, notify: (event: PlaybackEvent) => void, rate = 1) {
       const chunks = speechChunks(text, voice.lang.replace("_", "-"));
+      const release = claimAudio();
+      let paused = false;
       let index = 0;
       let closed = false;
       let cleanup = () => {};
@@ -151,11 +201,22 @@ export function playbackProvider(browser: PlaybackBrowser) {
         if (closed) return;
         closed = true;
         cleanup();
+        release();
         engine.cancel();
       };
-      const speakNext = () => {
+      function speakNext(resuming = false) {
+        try { startChunk(resuming); }
+        catch {
+          if (!closed) {
+            stop();
+            notify("failed");
+          }
+        }
+      }
+      const startChunk = (resuming: boolean) => {
         const utterance = new Utterance(chunks[index]);
         utterance.voice = voice;
+        utterance.rate = rate;
         utterance.lang = voice.lang;
         let active = true;
         const timer = setTimeout(() => fail(), 90000);
@@ -169,7 +230,7 @@ export function playbackProvider(browser: PlaybackBrowser) {
           stop();
           notify("failed");
         }
-        utterance.onstart = () => { if (active && index === 0) notify("playing"); };
+        utterance.onstart = () => { if (active && (index === 0 || resuming)) notify("playing"); };
         utterance.onend = () => {
           if (!active) return;
           cleanup();
@@ -177,15 +238,30 @@ export function playbackProvider(browser: PlaybackBrowser) {
           if (index < chunks.length) speakNext();
           else {
             closed = true;
+            release();
             notify("finished");
           }
         };
         utterance.onerror = fail;
-        try { engine.speak(utterance); } catch { fail(); }
+        engine.speak(utterance);
       };
       if (chunks.length) speakNext();
-      else notify("finished");
-      return stop;
+      else { closed = true; release(); notify("finished"); }
+      // Some mobile engines treat pause as cancel. Resume repeats the interrupted chunk.
+      return Object.assign(stop, {
+        pause() {
+          if (paused || closed) return;
+          paused = true;
+          cleanup();
+          engine.cancel();
+          notify("paused");
+        },
+        resume() {
+          if (!paused || closed) return;
+          paused = false;
+          speakNext(true);
+        },
+      });
     },
   };
 }

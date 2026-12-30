@@ -198,6 +198,116 @@ def tamil_zero_typing(browser, url):
         page.close()
 
 
+def voice_diagnostics(browser, url):
+    page = local_page(browser, url)
+    try:
+        page.add_init_script("""
+            window.SpeechRecognition = undefined;
+            window.webkitSpeechRecognition = undefined;
+            window.voices = [{lang: 'en-IN', localService: true}];
+            speechSynthesis.getVoices = () => window.voices;
+            speechSynthesis.cancel = () => {};
+            speechSynthesis.speak = msg => { window.last = msg; setTimeout(() => msg.onstart?.(), 5); };
+            window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+        """)
+        page.goto(url + "voice/")
+        expect(page.get_by_text("Unavailable", exact=True)).to_be_visible()
+        expect(button(page, "பதிவைத் தொடங்கவும்")).to_be_disabled()
+        play = button(page, "ஒலியைச் சோதிக்கவும்")
+        expect(play).to_be_disabled()
+        page.evaluate("""() => {
+            voices.push({lang:'ta-IN',localService:true});
+            speechSynthesis.dispatchEvent(new Event('voiceschanged'));
+        }""")
+        expect(play).to_be_enabled()
+        page.locator("select").select_option("0.8")
+        play.click()
+        button(page, "இடைநிறுத்து").click()
+        button(page, "தொடர்ந்து கேட்கவும்").click()
+        assert page.evaluate("last.lang === 'ta-IN' && last.rate === 0.8")
+        button(page, "ஒலியை நிறுத்தவும்").click()
+        button(page, "மீண்டும் கேளுங்கள்").click()
+        button(page, "English").click()
+        expect(button(page, "Test playback")).to_be_enabled()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    finally:
+        page.close()
+
+
+def voice_commands(browser, url):
+    page = local_page(browser, url, 390)
+    try:
+        page.add_init_script("""
+            window.calls = [];
+            window.SpeechRecognition = class {
+                start() {
+                    if (this.lang !== 'ta-IN') throw Error('Wrong language');
+                    window.liveMic = this;
+                    this.onstart?.();
+                }
+                abort() { window.liveMic = null; }
+                stop() { this.onend?.(); }
+            };
+            window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+            speechSynthesis.getVoices = () => [{lang:'ta-IN', localService:true}];
+            speechSynthesis.cancel = () => {};
+            speechSynthesis.speak = msg => {
+                if (window.liveMic) throw Error('Capture overlap');
+                calls.push(msg.text);
+                setTimeout(() => msg.onstart?.(), 5);
+            };
+        """)
+        page.goto(url)
+        button(page, "தமிழில் பேசுங்கள்").click()
+        record = button(page, "பதிவைத் தொடங்கவும்")
+        command = button(page, "குரல் கட்டளை")
+        stop = button(page, "ஒலியை நிறுத்தவும்")
+        expect(stop).to_be_visible()
+        expect(record).to_be_disabled()
+        stop.click()
+        record.click()
+        expect(command).to_be_disabled()
+        expect(button(page, "வழிமுறைகளைக் கேளுங்கள்")).to_be_disabled()
+        page.evaluate("liveMic.onerror({error:'network'})")
+        expect(page.get_by_role("alert").filter(has_text="இணைப்பு துண்டிக்கப்பட்டது")).to_be_visible()
+
+        def speak(control, text):
+            control.click()
+            page.evaluate("""text => {
+                const result = liveMic.onresult;
+                result({results:[[{transcript:text}]]});
+                result({results:[[{transcript:text}]]});
+            }""", text)
+
+        speak(button(page, "மீண்டும் பதிவு செய்யவும்"), "தெருவிளக்கு எரியவில்லை")
+        speak(command, "மீண்டும் சொல்லுங்கள்")
+        expect(stop).to_be_visible()
+        stop.click()
+        speak(command, "தொடரவும்")
+        expect(page.locator("#location")).to_have_value("")
+        stop.click()
+        speak(record, "மாதிரி தெரு")
+        speak(command, "திருத்த வேண்டும்")
+        expect(page.locator("#location")).to_have_value("மாதிரி தெரு")
+        speak(button(page, "மீண்டும் பதிவு செய்யவும்"), "அண்ணா நகர்")
+        speak(command, "ஆம்")
+        for field in ("district", "authority", "service", "duration", "reference", "action"):
+            stop.click()
+            speak(command, "தவிர்க்கவும்")
+        stop.click()
+        confirm = button(page, "இந்த விவரங்கள் சரியானவை")
+        expect(confirm).to_be_visible()
+        speak(command, "ஆம் இல்லை")
+        speak(command, "ஆம்")
+        expect(confirm).to_be_visible()
+        expect(button(page, "மனு தயாரிக்கவும்")).to_have_count(0)
+        speak(command, "மூன்று")
+        expect(page.locator("#location")).to_have_value("அண்ணா நகர்")
+        assert page.evaluate("indexedDB.databases().then(items => items.length === 0)")
+    finally:
+        page.close()
+
+
 def microphone_error(browser, url):
     page = local_page(browser, url)
     try:
@@ -413,6 +523,8 @@ def main():
     checks = {
         "judge_demo": judge_demo,
         "tamil_zero_typing_mock": tamil_zero_typing,
+        "voice_commands_mock": voice_commands,
+        "voice_diagnostics_mock": voice_diagnostics,
         "insecure_microphone_fallback": insecure_microphone_fallback,
         "revised_petition": revised_petition,
         "expired_history": expired_history,

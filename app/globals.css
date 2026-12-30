@@ -83,6 +83,15 @@ dd { white-space: pre-wrap; overflow-wrap: anywhere; }
 .speech-playback p { font-size: 1rem; }
 .speech-playback .actions { margin-block: .5rem; }
 .speech-playback p:empty { margin: 0; }
+.voice-panel button, .speech-playback button, .quick-tamil, #confirm-step { min-height: 56px; overflow-wrap: anywhere; max-width: 100%; }
+.voice-panel [data-recording="true"] { background: var(--error); color: white; padding: .8rem; }
+.voice-panel [data-recording="true"] .mic-disc { background: white; color: var(--error); font-size: 2rem; }
+.speech-speed { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.speech-speed select { background: white; border: 1px solid var(--slate); padding: .45rem; min-height: 48px; border-radius: .5rem; }
+.quick-tamil { margin-top: 1rem; }
+.voice-transcript, .voice-panel { overflow-wrap: anywhere; min-width: 0; }
+.voice-panel [role="alert"] { color: var(--error); font-weight: 650; }
+.voice-panel .actions, .voice-panel .mic-actions { gap: .55rem; }
 .site-footer { display: flex; gap: .75rem 2rem; flex-wrap: wrap; padding-block: 1.2rem 2rem; border-top: 1px solid var(--line); color: var(--slate); font-size: 1rem; }
 .site-footer > span { font-weight: 700; color: var(--navy); }
 .petition-workspace { display: grid; gap: 1rem; }

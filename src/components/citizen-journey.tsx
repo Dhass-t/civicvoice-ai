@@ -9,15 +9,18 @@ import { petitionMessages } from "../lib/petition-messages";
 import { saveNewComplaint } from "../lib/complaint-store";
 import { historyMessages } from "../lib/history-messages";
 import { replyMessages } from "../lib/reply-messages";
-import { Capture, Microphone } from "./capture";
+import Link from "next/link";
+import { GuidedSpeech } from "./speech-playback";
+import { Capture, Microphone, VoiceGuide } from "./capture";
 import { ComplaintHistory } from "./complaint-history";
 import { PetitionPreview } from "./petition-preview";
 import { ReplyAssistant } from "./reply-assistant";
-import { SpeechPlayback } from "./speech-playback";
+import { spokenChoice } from "../lib/voice";
 
 type Screen = "home" | "language" | "capture" | "review" | "confirmed" | "petition" | "history" | "demo" | "reply";
 
 export function CitizenJourney() {
+  const [guided, setGuided] = useState(false);
   const [screen, setScreen] = useState<Screen>("home");
   const [language, setLanguage] = useState<Language>("en-IN");
   const [selection, setSelection] = useState<Language>("en-IN");
@@ -103,6 +106,7 @@ export function CitizenJourney() {
       setValue("");
       setHistory([]);
       setStarted(false);
+      setGuided(false);
       setResume("capture");
       go("history");
     } catch {
@@ -126,11 +130,27 @@ export function CitizenJourney() {
     if (key === "service") return t.operators[input];
     return input;
   }
+  function back() {
+    if (screen === "language") go(started || languageReturn !== "capture" ? languageReturn : "home");
+    else if (screen === "reply") go(replyReturn);
+    else if (historyScreen) home();
+    else if (screen === "petition") go("confirmed");
+    else if (screen === "confirmed") show({ ...conversation, phase: "review" });
+    else if (history.length) {
+      const previous = history[history.length-1]; show(previous.conversation); setValue(previous.value);
+      setHistory(history.slice(0,-1));
+    } else if (screen === "review") dispatch({type:"edit", field:"description"});
+    else home();
+  }
   const options = field === "category" ? categories : field === "service" ? services(draft.category) : [];
   const matches = classify(draft.description).matches;
   const hint = field === "description" ? (draft.description ? t.resetHint : t.captureHint)
     : field === "category" ? (matches.length > 1 ? t.ambiguous : matches.length ? "" : t.unsupported) : "";
   const visible = fields.filter(key => key !== "service" || (area !== "unsupported" && services(draft.category).length));
+  const routeNotice = destination ? [destination.id === "general" ? t.general : t.contact,
+    language === "ta-IN" ? destination.ta : destination.name, destination.phone].join(". ")
+    : area === "unsupported" ? t.unsupportedArea : area === "missing" ? t.missingArea :
+      area === "unknown" ? t.unknownArea : t.expired;
   const historyScreen = screen === "history" || screen === "demo";
   const title = screen === "capture" && field !== "description" ? t[field] : screen === "home" ? t.hero
     : screen === "language" ? t.choose : screen === "petition" ? petitionText.title
@@ -161,12 +181,20 @@ export function CitizenJourney() {
         </div>
       </header>
       <main className="shell" id="main" tabIndex={-1}>
+        <GuidedSpeech.Provider value={guided && language === "ta-IN"}>
         {screen === "home" ? (
           <>
             <div className="hero">
               <div>
                 <p className="eyebrow">{t.eyebrow}</p>
                 <h1 tabIndex={-1} ref={heading}>{title}</h1>
+                {!started && <button className="button primary quick-tamil" lang="ta-IN" type="button" onClick={() => {
+                  setGuided(true);
+                  setSelection("ta-IN");
+                  setLanguage("ta-IN");
+                  setStarted(true);
+                  go("capture");
+                }}><span aria-hidden="true">▶ 🎙</span> தமிழில் பேசுங்கள்</button>}
                 <p className="hero-intro">{t.intro}</p>
                 <button type="button" className="button primary" onClick={() => {
                   if (!started) chooseLanguage("capture");
@@ -191,18 +219,7 @@ export function CitizenJourney() {
         ) : (
           <div className={screen === "reply" ? "journey petition-journey reply-journey"
             : screen === "petition" || historyScreen ? "journey petition-journey" : "journey"}>
-            <button type="button" className="back" onClick={() => {
-              if (screen === "language") go(started || languageReturn !== "capture" ? languageReturn : "home");
-              else if (screen === "reply") go(replyReturn);
-              else if (historyScreen) home();
-              else if (screen === "petition") go("confirmed");
-              else if (screen === "confirmed") show({ ...conversation, phase: "review" });
-              else if (history.length) {
-                const previous = history[history.length-1]; show(previous.conversation); setValue(previous.value);
-                setHistory(history.slice(0,-1));
-              } else if (screen === "review") dispatch({type:"edit", field:"description"});
-              else home();
-            }}>← {t.back}</button>
+            <button type="button" className="back" onClick={back}>← {t.back}</button>
             <h1 tabIndex={-1} ref={heading}>{title}</h1>
             {historyScreen && <ComplaintHistory key={`${screen}-${savedId}`} language={language}
               mode={screen === "demo" ? "demo" : "personal"} initialId={screen === "history" ? savedId : ""}
@@ -233,13 +250,23 @@ export function CitizenJourney() {
               <>
                 {hint && <p className="lead">{hint}</p>}
                 {options.length ? <div className="fields">
-                  {options.map(option => <button className="button secondary" key={option}
-                    onClick={() => answer(option)}>{display(field, option)}</button>)}
+                  <VoiceGuide key={field + language} language={language}
+                    readings={[{ id: "choices", label: t.listenInstructions, prompt: field,
+                      text: [title, hint, ...options.map((option,i) => (i + 1) + ". " + display(field,option)),
+                        t.choiceHint, field === "service" ? t.skipHint : ""].join(". ") }]}
+                    onCommand={(command, text) => {
+                      const index = spokenChoice(text, options.map(option => display(field,option)));
+                      if (command === "back") back();
+                      else if (field === "service" && (command === "skip" || command === "no")) answer("");
+                      else if (index >= 0) answer(options[index]);
+                      else return t.commandRetry;
+                      return "";
+                    }} />
+                  {options.map((option,i) => <button className="button secondary" key={option}
+                    onClick={() => answer(option)}><span aria-hidden="true">{i + 1}</span>{display(field, option)}</button>)}
                   {field === "service" && <button className="button secondary" onClick={() => answer("")}>{t.unknown}</button>}
-                  <SpeechPlayback key={field + language} language={language} readings={[{id:"question",label:t.listenInstructions,
-                    text:[title,hint,...options.map(option => display(field,option))].join(". ")}]} />
                 </div> : <Capture key={field + language} language={language} field={field}
-                  prompt={title + ". " + hint} value={value} update={setValue} answer={answer} />}
+                  prompt={title + ". " + hint} value={value} update={setValue} answer={answer} back={back} />}
               </>
             )}
             {screen === "review" && <p className="lead">{t.reviewHint}</p>}
@@ -257,29 +284,40 @@ export function CitizenJourney() {
                     <p>{destination.id === "general" ? t.general : t.contact}</p>
                     <strong>{language === "ta-IN" ? destination.ta : destination.name} · {destination.phone}</strong>
                     <p><a className="button secondary" href={destination.source} target="_blank" rel="noreferrer">{t.source}</a></p>
-                  </> : <p role="status">{area === "unsupported" ? t.unsupportedArea :
-                    area === "missing" ? t.missingArea : area === "unknown" ? t.unknownArea : t.expired}</p>}
+                  </> : <p role="status">{routeNotice}</p>}
                 </section>}
-                <dl>{visible.map(key => (
-                  <div key={key}><dt>{t[key]}</dt><dd>{display(key,draft[key])}</dd>
+                <VoiceGuide key={screen + language} language={language} readings={[{
+                  id: "review", label: t.listenComplaint,
+                  text: screen === "confirmed" ? routeNotice + ". " + t.departmentVoice :
+                    [...visible.map((key,i) => (i + 1) + ". " + t[key] + ". " + display(key,draft[key])), t.reviewVoice].join(". "),
+                }]} onCommand={(command, text) => {
+                  const index = spokenChoice(text, visible.map(key => t[key]));
+                  if (index >= 0) dispatch({type:"edit", field:visible[index]});
+                  else if (command === "back" || (screen === "confirmed" && (command === "correct" || command === "no"))) back();
+                  else if (command === "correct" || command === "no") return t.reviewVoice;
+                  else if (command === "yes" || command === "next") {
+                    document.getElementById("confirm-step")?.focus();
+                    return screen === "review" ? t.confirmTouch : t.departmentVoice;
+                  } else return t.commandRetry;
+                  return "";
+                }} />
+                <dl>{visible.map((key,i) => (
+                  <div key={key}><dt><span aria-hidden="true">{i+1}. </span>{t[key]}</dt><dd>{display(key,draft[key])}</dd>
                     <button className="back" aria-label={t.edit + " · " + t[key]}
                       onClick={() => dispatch({type:"edit", field:key})}>{t.edit}</button>
                   </div>
                 ))}</dl>
-                <SpeechPlayback key={`${screen}-${language}`} language={language} readings={[{
-                  id: "review",
-                  label: t.listenComplaint,
-                  text: visible.map(key => t[key] + ". " + display(key,draft[key])).join(". "),
-                }]} />
                 <div className="actions">
                   {screen === "review"
-                    ? <button className="button primary" onClick={() => dispatch({type:"confirm"})}>{t.confirm}</button>
-                    : <button className="button primary" onClick={() => preparePetition(language)}>{petitionText.create}</button>}
+                    ? <button id="confirm-step" className="button primary" onClick={() => dispatch({type:"confirm"})}><span aria-hidden="true">✓</span>{t.confirm}</button>
+                    : <button id="confirm-step" className="button primary" onClick={() => preparePetition(language)}><span aria-hidden="true">→</span>{petitionText.create}</button>}
                 </div>
               </div>
             )}
           </div>
         )}
+        </GuidedSpeech.Provider>
+        {screen === "home" && <Link className="button secondary" prefetch={false} href="/voice/">{language === "ta-IN" ? "குரல் சோதனை" : "Test voice and microphone"}</Link>}
       </main>
       <footer className="shell site-footer"><span>CivicVoice AI</span><div>{t.independent}<p>{t.privacy}</p></div></footer>
     </>

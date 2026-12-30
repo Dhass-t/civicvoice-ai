@@ -115,7 +115,8 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
       </article>
       <div className="petition-controls">
         <SpeechPlayback language={language} onBusy={setPlaying} localOnly={localVoiceOnly}
-          readings={[{ id: "petition", label: t.listen, text: reading }]} />
+          adjustable={!demo} guideHint={!readOnly && purpose === "complaint" ? messages[language].petitionHelp : undefined}
+          readings={[{ id: "petition", label: t.listen, text: readOnly ? reading : reading + "\n" + messages[language].approveVoice }]} />
         {locationError && <p role="alert" id="petition-location-error" className="error">{messages[language].locationHelp}</p>}
         {!readOnly && <><label className="petition-reviewed">
           <input type="checkbox" checked={reviewed} disabled={playing}
@@ -127,8 +128,8 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
         <div className="actions">
           {!readOnly && <button type="button" className="button primary"
             disabled={approved || saving || !canApprovePetition(petition, reviewed, playing, purpose)}
-            onClick={() => setApproved(true)}>{t.approve}</button>}
-          {approved && <button type="button" className="button secondary" disabled={playing} onClick={print}>{t.print}</button>}
+            onClick={() => setApproved(true)}><span aria-hidden="true">✓</span>{t.approve}</button>}
+          {approved && <button type="button" className="button secondary" disabled={playing} onClick={print}><span aria-hidden="true">🖨</span>{t.print}</button>}
           {onSave && <button type="button" className="button secondary" disabled={playing || saving}
             onClick={() => onSave(approved)}>{approved ? h.saveReady : h.saveDraft}</button>}
         </div>

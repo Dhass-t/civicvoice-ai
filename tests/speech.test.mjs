@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { commandFor, spokenChoice, promptUrl } from "../src/lib/voice.ts";
+import { extract } from "../src/lib/draft.ts";
 import { playbackProvider, recognitionProvider } from "../src/lib/speech.ts";
 
 function microphone() {
@@ -33,6 +35,75 @@ function speaker(voices) {
     }),
   };
 }
+
+test("commands are exact, repeatable and never infer submission", () => {
+  for (const [input, action] of [
+    ["ஆம்", "yes"], ["இல்லை", "no"], ["மீண்டும் சொல்லுங்கள்", "repeat"], ["திருத்த வேண்டும்", "correct"],
+    ["தொடரவும்", "next"], ["நிறுத்து", "stop"], ["பின்னால் செல்லவும்", "back"],
+    ["Yes.", "yes"], ["GO BACK", "back"], ["repeat", "repeat"], ["skip", "skip"],
+  ]) {
+    assert.equal(commandFor(input), action);
+    assert.equal(commandFor(input), action);
+  }
+  for (const text of ["yes yes", "no problem", "submit", "approve", "ஆம் இல்லை", "continue with submission"]) {
+    assert.equal(commandFor(text), undefined);
+  }
+  assert.equal(spokenChoice("இரண்டு", ["a", "b"]), 1);
+  assert.equal(spokenChoice("2 or 3", ["a", "b"]), -1);
+});
+
+test("five Tamil acceptance transcripts require real location clarification", () => {
+  for (const [text, category] of [
+    ["எங்கள் பகுதியில் கடந்த பத்து நாட்களாக தெருவிளக்கு எரியவில்லை.", "lights"],
+    ["எங்கள் தெருவில் குடிநீர் வரவில்லை.", "water"],
+    ["எங்கள் வீட்டின் அருகில் குப்பைகள் அகற்றப்படவில்லை.", "garbage"],
+    ["சாலையில் பெரிய பள்ளம் உள்ளது.", "roads"],
+    ["கழிவுநீர் கால்வாயில் அடைப்பு ஏற்பட்டுள்ளது.", "drainage"],
+  ]) {
+    assert.equal(extract(text).category, category);
+    assert.equal(extract(text).location, "");
+  }
+});
+
+test("missing Tamil voices cannot fall through to English or invented recordings", () => {
+  assert.equal(speaker([{lang: "en-IN", localService: true}]).provider.voice("ta-IN"), undefined);
+  assert.equal(promptUrl("ta-IN"), undefined);
+  assert.equal(promptUrl("en-IN", "location"), undefined);
+});
+
+test("network, no-speech, missing hardware and denied permission release capture", () => {
+  for (const [error, reason] of [["network","network"], ["no-speech","noSpeech"], ["audio-capture","noMicrophone"], ["not-allowed","denied"]]) {
+    const mic = microphone();
+    const events = [];
+    mic.provider.start("ta-IN", e => events.push(e));
+    const late = mic.current().onresult;
+    mic.current().onerror({error});
+    late({results:[[{transcript:"yes"}]]});
+    assert.deepEqual(events, [{ type:"error", reason }]);
+  }
+});
+
+test("recording excludes playback and paused audio blocks capture until released", () => {
+  const voice = { lang:"ta-IN", localService:true };
+  const speech = speaker([voice]);
+  const mic = microphone();
+  const recording = mic.provider.start("ta-IN", () => {});
+  assert.throws(() => speech.provider.play("மாதிரி", voice, () => {}), /already active/);
+  recording.cancel();
+  const events = [];
+  const control = speech.provider.play("மாதிரி", voice, e => events.push(e), 0.8);
+  speech.latest().onstart();
+  const stale = speech.latest().onend;
+  control.pause();
+  stale();
+  assert.throws(() => mic.provider.start("en-IN", () => {}), /already active/);
+  control.resume();
+  assert.equal(speech.latest().rate, 0.8);
+  speech.latest().onstart();
+  speech.latest().onend();
+  assert.deepEqual(events, ["playing", "paused", "playing", "finished"]);
+  mic.provider.start("en-IN", () => {}).cancel();
+});
 
 test("recognition and readback detect missing browser APIs", () => {
   assert.equal(recognitionProvider({}), null);
@@ -133,6 +204,18 @@ test("mock playback can repeat edited text and stop without firing stale events"
   lateError();
   assert.equal(mock.cancellations(), 1);
   assert.deepEqual(events, ["playing", "finished"]);
+});
+
+test("a synthesis construction failure releases the microphone lock", () => {
+  const voice = {lang: "ta-IN", localService: true};
+  const broken = playbackProvider({
+    speechSynthesis: speaker([voice]).engine,
+    SpeechSynthesisUtterance: class { constructor() { throw Error("Synthetic failure"); } },
+  });
+  const events = [];
+  broken.play("மாதிரி", voice, event => events.push(event));
+  assert.deepEqual(events, ["failed"]);
+  microphone().provider.start("ta-IN", () => {}).cancel();
 });
 
 test("synthesis errors reach the caller", () => {

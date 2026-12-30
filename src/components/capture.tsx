@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { commandFor, type Command, type Prompt } from "../lib/voice";
 import { validLocation } from "../lib/location";
 import { type Field, type Language } from "../lib/draft";
 import { messages } from "../lib/messages";
@@ -15,13 +16,14 @@ export function Microphone() {
   return <span aria-hidden="true" className="mic-icon"><span /></span>;
 }
 
-export function Capture({ language, field, prompt, value, update, answer }: {
+type Reading = {id: string; label: string; text: string; prompt?: Prompt};
+
+export function VoiceGuide({ language, readings, update, onCommand, onBusy }: {
   language: Language;
-  field: Field;
-  prompt: string;
-  value: string;
-  update: (value: string) => void;
-  answer: (value: string) => void;
+  readings: Reading[];
+  update?: (answer: string) => void;
+  onCommand?: (command: Command | undefined, text: string) => string | undefined;
+  onBusy?: (busy: boolean) => void;
 }) {
   const t = messages[language];
   const session = useRef<Session | null>(null);
@@ -29,16 +31,25 @@ export function Capture({ language, field, prompt, value, update, answer }: {
   const [audio, setAudio] = useState<AudioState>();
   const [error, setError] = useState<AudioError>();
   const [playbackBusy, setPlaybackBusy] = useState(false);
-  const [validated, setValidated] = useState(false);
-  const invalid = !value.trim() || (field === "location" && !validLocation(value));
-  const required = field === "description" || field === "location";
   const active = audio === "waiting" || audio === "recording" || audio === "processing";
-  const form = useRef<HTMLFormElement>(null);
+  const replay = useRef<(() => void) | null>(null);
+  const [feedback, setFeedback] = useState("");
+  const repeatTimer = useRef<number | undefined>(undefined);
+  const [dictated, setDictated] = useState(false);
+  const [commandMode, setCommandMode] = useState(false);
 
   useEffect(() => {
+    const leave = () => {
+      if (!document.hidden) return;
+      window.clearTimeout(repeatTimer.current);
+      if (session.current) cancel();
+    };
+    document.addEventListener("visibilitychange", leave);
     const capability = window.setTimeout(() => setAvailable(window.isSecureContext && Boolean(recognitionProvider())), 0);
     return () => {
+      document.removeEventListener("visibilitychange", leave);
       window.clearTimeout(capability);
+      window.clearTimeout(repeatTimer.current);
       session.current?.cancel();
       session.current = null;
     };
@@ -49,10 +60,13 @@ export function Capture({ language, field, prompt, value, update, answer }: {
     setError(reason);
   }
 
-  function start() {
+  function start(command = false) {
     const provider = recognitionProvider();
     if (!provider) return fail("unavailable");
     if (session.current || playbackBusy) return;
+    window.clearTimeout(repeatTimer.current);
+    setCommandMode(command);
+    setFeedback("");
     setError(undefined);
     setAudio("waiting");
     try {
@@ -62,7 +76,16 @@ export function Capture({ language, field, prompt, value, update, answer }: {
         completed = true;
         session.current = null;
         if (event.type === "error") return fail(event.reason);
-        update(event.text);
+        if (command) {
+          const action = commandFor(event.text);
+          setAudio(undefined);
+          if (action === "repeat") repeatTimer.current = window.setTimeout(() => replay.current?.(), 250);
+          else if (action === "stop") setAudio("cancelled");
+          else setFeedback(onCommand?.(action, event.text) ?? t.commandRetry);
+          return;
+        }
+        update?.(event.text);
+        setDictated(true);
         setAudio("ready");
       });
       if (!completed) session.current = current;
@@ -83,26 +106,77 @@ export function Capture({ language, field, prompt, value, update, answer }: {
     setAudio("cancelled");
   }
 
+
+  useEffect(() => { onBusy?.(active || playbackBusy); }, [active, playbackBusy, onBusy]);
+
+  const issue = error ? t[error] : available === false ? t.unavailable : "";
+  const locked = !available || playbackBusy || audio === "waiting" || audio === "processing";
+  return <section className="voice-panel" aria-label={t.listenInstructions}>
+    <p id="microphone-disclosure">{t.permission}</p>
+    <div className="mic-actions">
+      {update && <button type="button" className="mic-button" aria-describedby="microphone-disclosure"
+        data-recording={active && !commandMode} disabled={locked || (active && commandMode)}
+        onClick={() => active ? stop() : start()}>
+        <span className="mic-disc">{active && !commandMode ? <span aria-hidden="true">■</span> : <Microphone />}</span>
+        {active && !commandMode ? t.stop : error || dictated ? t.retry : t.mic}
+      </button>}
+      {onCommand && <button type="button" className="button secondary" aria-describedby="microphone-disclosure"
+        data-recording={active && commandMode} disabled={locked || (active && !commandMode)}
+        onClick={() => active ? stop() : start(true)}>
+        <span aria-hidden="true">{active && commandMode ? "■" : "💬"}</span>{active && commandMode ? t.stop : t.command}
+      </button>}
+      {active && <button type="button" className="button secondary" onClick={cancel}>{t.cancel}</button>}
+    </div>
+    <p role="status">{audio ? t[audio] : feedback}</p>
+    {issue && <p role="alert">{issue}</p>}
+    <SpeechPlayback language={language} guideHint={readings[0]?.id === "review" ? t.reviewHelp : undefined} disabled={active} playRef={replay} onBusy={setPlaybackBusy}
+      readings={readings.map((reading, index) => index ? reading : {
+        ...reading, text: [issue, feedback, reading.text].filter(Boolean).join(". "),
+      })} />
+  </section>;
+}
+
+export function Capture({ language, field, prompt, value, update, answer, back }: {
+  language: Language;
+  field: Field;
+  prompt: string;
+  value: string;
+  update: (value: string) => void;
+  back: () => void;
+  answer: (value: string) => void;
+}) {
+  const t = messages[language];
+  const [active, setActive] = useState(false);
+  const [validated, setValidated] = useState(false);
+  const invalid = !value.trim() || (field === "location" && !validLocation(value));
+  const required = field === "description" || field === "location";
+  const form = useRef<HTMLFormElement>(null);
+  const question = [validated && invalid ? (field === "location" ? t.locationHelp : t.fieldRequired) : "",
+    prompt, field === "description" ? t.welcomeVoice : "", t.answerHint,
+    field === "description" ? t.commandHint : "", required ? "" : t.skipHint].filter(Boolean).join(". ");
+
   return (
     <div className="workspace">
-      <div className="voice-panel">
-        <p id="microphone-disclosure">{t.permission}</p>
-        <div className="mic-actions">
-          <button className="mic-button" type="button" aria-describedby="microphone-disclosure"
-            disabled={available !== true || playbackBusy || audio === "waiting" || audio === "processing"}
-            onClick={audio === "recording" ? stop : start}>
-            <span className="mic-disc"><Microphone /></span>
-            {audio === "recording" ? t.stop : error || audio === "ready" ? t.retry : t.mic}
-          </button>
-          {active && <button type="button" className="button secondary" onClick={cancel}>{t.cancel}</button>}
-        </div>
-        <p role="status">{audio ? t[audio] : available === false ? t.unavailable : ""}</p>
-        {error && <p role="alert" className="error">{t[error]}</p>}
-        <SpeechPlayback language={language} disabled={active} onBusy={setPlaybackBusy} readings={[
-          { id: "instructions", label: t.listenInstructions, text: prompt },
+      <VoiceGuide language={language} update={update} onBusy={setActive}
+        onCommand={command => {
+          if (command === "back") back();
+          else if (command === "skip" && !required) answer("");
+          else if (command === "correct" || command === "no") {
+            form.current?.parentElement?.querySelector<HTMLButtonElement>(".mic-button")?.focus();
+            return t.correctionHint;
+          } else if (command === "next" || command === "yes") {
+            if (invalid) {
+              setValidated(true);
+              return field === "location" ? t.locationHelp : t.fieldRequired;
+            }
+            answer(value);
+          } else return t.commandRetry;
+          return "";
+        }}
+        readings={[
+          { id: "instructions", label: t.listenInstructions, text: question, prompt: field },
           { id: "transcript", label: t.listenTranscript, text: value },
         ]} />
-      </div>
       <form ref={form} className="fields" noValidate onSubmit={(event) => {
         event.preventDefault();
         if (active) return;
@@ -122,9 +196,9 @@ export function Capture({ language, field, prompt, value, update, answer }: {
             {field === "location" && value.trim() ? t.locationHelp : t.fieldRequired}
           </p>}
         </div>
-        <button className="button primary" disabled={active}>{t.next}</button>
+        <button className="button primary" disabled={active}><span aria-hidden="true">→</span>{t.next}</button>
         {!required && <button type="button" className="button secondary" disabled={active}
-          onClick={() => answer("")}>{t.unknown}</button>}
+          onClick={() => answer("")}><span aria-hidden="true">↷</span>{t.unknown}</button>}
       </form>
     </div>
   );
