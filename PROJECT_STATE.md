@@ -1,15 +1,17 @@
 # Project state
 
-- **Current stage** · Submission review · [judge report](codex-evidence/judge-review.md)
+- **Current stage** · Correctness milestone · [repair record](codex-evidence/06-review/correctness.md)
 
-Candidate `1c0766f` passed 39 Node tests and 14 Chrome scenarios, including mocked Tamil speech through petition approval. The reused gate matched 98/100 labels. Live Tamil validation, hosted CI and authorized deployment remain pending.
+Candidate `3d55e16` passed 56 Node tests and 17 Chromium scenarios, including mocked Tamil speech through petition approval. The reused gate matched 98/100 labels. Live Tamil validation, hosted CI and authorized deployment remain pending.
 
-The production App Router application supports Tamil and English intake, confirmation and editable A4 petitions. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified channels for the Greater Chennai pilot. Rules matched 41 of 42 synthetic labels. Approved petitions show verified portal guidance, an email draft where available, and print instructions. Residents can explicitly save the petition on-device, record a submission they made, enter an acknowledgement number, track progress, set in-app follow-up reminders, and delete local records. A separate demonstration uses fictional data. Real-world classification, asset ownership, speech accuracy and assistive technology checks remain pending. [Submission and history evidence](codex-evidence/04-build/submission-history.md), [Petition evidence](codex-evidence/04-build/petition-generation.md), [Browser speech](codex-evidence/04-build/browser-speech.md)
+The production App Router application supports Tamil and English intake, confirmation and editable A4 petitions. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified channels for the Greater Chennai pilot. Complaint approval now requires a usable location. Handoffs require evidence of a supported jurisdiction. Approved petitions show verified portal guidance, an email draft where available, and print instructions. Residents can explicitly save the petition on-device, record a submission they made, enter an acknowledgement number, track progress, set in-app follow-up reminders, and delete local records. A separate demonstration uses fictional data. Real-world classification, asset ownership, speech accuracy and assistive technology checks remain pending. [Submission and history evidence](codex-evidence/04-build/submission-history.md), [Petition evidence](codex-evidence/04-build/petition-generation.md), [Browser speech](codex-evidence/04-build/browser-speech.md)
+
+Government reply assistance checks pasted Tamil or English text and UTF-8 text files locally for labelled reference numbers, dates, possible deadlines and document requests. It shows the supporting wording, offers read-back with an on-device voice and creates an editable follow-up from selected findings. Reply checks and drafts stay in memory. Coverage of official wording, Tamil voice availability and document formats remains limited. Candidate `3d55e16` includes the reply feature and identifies explicit rejection wording, appeal instructions and requested actions without computing deadlines.
 - **Discovery date** · 2026-12-29
 - **Workshop date and deadline** · Pending owner confirmation
 - **Lifecycle labels** · Understand, Plan, Design, Build, Test, Review, Deploy, Automate. The labels are provisional until the workshop names are supplied.
 
-The QA milestone exercised the production export and a separate 100-complaint synthetic evaluation. After fixes, 97 of 100 classification labels matched, 20 of 20 missing locations were detected and all 89 eligible scripted handoffs matched. Review with participants, live Tamil speech, assistive technology and physical printing remain pending. [Test report](docs/test-report.md), [Complaint intelligence evaluation](docs/ai-evaluation.md)
+The earlier QA milestone exercised the production export and a separate 100-complaint synthetic evaluation. After fixes, 97 of 100 classification labels matched, 20 of 20 missing locations were detected and all 89 eligible scripted handoffs matched. Review with participants, live Tamil speech, assistive technology and physical printing remain pending. [Test report](docs/test-report.md), [Complaint intelligence evaluation](docs/ai-evaluation.md)
 
 The desk-research milestone is complete. The [research](docs/problem-research.md) and [competitor review](docs/competitor-analysis.md) document public workflows and their evidence limits. The [persona hypotheses](docs/user-personas.md), [10 interview questions](docs/user-interview-questions.md), and [success metrics](docs/success-metrics.md) are ready for field validation. Citizen interviews, hands-on comparisons and measurement are pending.
 
@@ -38,7 +40,7 @@ Validate the proposed screen flows with consenting participants. Start by learni
 
 ## Citizen experience design
 
-The [design system](docs/design-system.md), [twelve screen flows](docs/user-flows.md) and [accessibility criteria](docs/accessibility.md) specify an interface for the voice-to-petition journey with a text path. Government reply explanation is designed for a later release. Component implementation, Tamil copy review and end-to-end accessibility checks remain pending.
+The [design system](docs/design-system.md), [twelve screen flows](docs/user-flows.md) and [accessibility criteria](docs/accessibility.md) specify an interface for the voice-to-petition journey with a text path. The reply screen implements text-only assistance. Fluent Tamil copy review and end-to-end accessibility checks remain pending.
 
 ## Architecture milestone
 

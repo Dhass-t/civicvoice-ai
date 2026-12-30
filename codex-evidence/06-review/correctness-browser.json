@@ -1,0 +1,92 @@
+{
+  "browser": "chromium 145.0.7632.6",
+  "passed": 17,
+  "total": 17,
+  "checks": [
+    {
+      "name": "judge_demo",
+      "passed": true,
+      "elapsedMs": 1085.4
+    },
+    {
+      "name": "tamil_zero_typing_mock",
+      "passed": true,
+      "elapsedMs": 2061.9
+    },
+    {
+      "name": "insecure_microphone_fallback",
+      "passed": true,
+      "elapsedMs": 492.0
+    },
+    {
+      "name": "revised_petition",
+      "passed": true,
+      "elapsedMs": 1189.9
+    },
+    {
+      "name": "expired_history",
+      "passed": true,
+      "elapsedMs": 523.5
+    },
+    {
+      "name": "english_pdf",
+      "passed": true,
+      "elapsedMs": 1701.7
+    },
+    {
+      "name": "tamil_pdf",
+      "passed": true,
+      "elapsedMs": 1984.4
+    },
+    {
+      "name": "submission_and_history",
+      "passed": true,
+      "elapsedMs": 8120.3
+    },
+    {
+      "name": "missing_location",
+      "passed": true,
+      "elapsedMs": 1238.8
+    },
+    {
+      "name": "location_and_jurisdiction",
+      "passed": true,
+      "elapsedMs": 1913.1
+    },
+    {
+      "name": "reply_instructions",
+      "passed": true,
+      "elapsedMs": 945.4
+    },
+    {
+      "name": "conflicting_operator",
+      "passed": true,
+      "elapsedMs": 1463.9
+    },
+    {
+      "name": "microphone_permission_denied",
+      "passed": true,
+      "elapsedMs": 1048.1
+    },
+    {
+      "name": "storage_denied",
+      "passed": true,
+      "elapsedMs": 745.2
+    },
+    {
+      "name": "accessibility",
+      "passed": true,
+      "elapsedMs": 4263.7
+    },
+    {
+      "name": "mock_submission",
+      "passed": true,
+      "elapsedMs": 3964.5
+    },
+    {
+      "name": "reply_validation_and_follow_up",
+      "passed": true,
+      "elapsedMs": 3201.1
+    }
+  ]
+}

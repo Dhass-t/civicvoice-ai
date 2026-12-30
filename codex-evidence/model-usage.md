@@ -43,6 +43,10 @@ Recommended a Codex coding model at medium reasoning effort, with focused tests 
 
 Recommended a Codex coding model at high reasoning effort for verified handoffs, local storage and status rules. Actual model and effort are unverified. Verification uses official channel sources, transition tests and simulated browser checks. No application model or paid inference was used. See [submission and history evidence](04-build/submission-history.md).
 
+## Reply assistance · 2026-12-29
+
+Recommended a Codex coding model at high reasoning effort for Tamil and English extraction and careful handling of deadline wording. Actual model and effort are unverified. The app uses deterministic text rules and optional on-device speech. Verification uses synthetic replies and browser speech mocks. The feature was outside the initial release and joined candidate `3d55e16`.
+
 ## Later sessions · environment-reported models
 
 | Milestone | Actual model reported by the session | Recommended effort and rationale | Actual effort |
@@ -57,3 +61,7 @@ These model names are session metadata. Owner-visible settings, token totals and
 ## Independent judge review · 2026-12-30
 
 Recommended a coding model with high reasoning effort for evidence reconciliation and multilingual verification. Actual model selection and effort are unverified. [Candidate tests and limitations](judge-review.md) cover the static build, synthetic gate and mocked Tamil path. No paid application calls.
+
+## Correctness milestone · 2026-12-30
+
+Recommended a coding model at high reasoning effort for multilingual validation, jurisdiction and negation scope. Actual model and effort unverified. [Regression and integration checks](06-review/correctness.md) used local rules and synthetic fixtures. No paid calls.

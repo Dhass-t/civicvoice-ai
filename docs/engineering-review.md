@@ -1,5 +1,7 @@
 # CivicVoice AI engineering review
 
+[Follow-up failure and repair record](../codex-evidence/06-review/correctness.md) · Candidate `3d55e16` includes location, routing and reply fixes. The original findings follow.
+
 **30 December 2026 · Greater Chennai pilot**
 
 The static export is suitable for supervised testing with synthetic complaints. Public use still needs device and language validation, a current channel check and a hosting review. The highest-impact defects reproduced here were a stale government handoff after editing a petition and personal details surviving the stated retention window.
