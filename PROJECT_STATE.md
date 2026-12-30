@@ -1,8 +1,10 @@
 # Project state
 
-- **Current stage** · Correctness milestone · [repair record](codex-evidence/06-review/correctness.md)
+- **Current stage** · Step 21 · [Voice validation](codex-evidence/05-test/voice-validation.md)
 
-Candidate `3d55e16` passed 56 Node tests and 17 Chromium scenarios, including mocked Tamil speech through petition approval. The reused gate matched 98/100 labels. Live Tamil validation, hosted CI and authorized deployment remain pending.
+Candidate `e681402` adds guided Tamil entry, commands, exclusive microphone and playback controls, and `/voice/` diagnostics. Local checks passed 62 Node tests and 19 bundled Chromium scenarios using simulated speech. The gate retained 98/100 synthetic labels and 89/89 scripted handoffs. No Tamil voice was listed in either headless desktop probe. [Android HTTPS tests](docs/real-device-testing.md) and the [physical worksheet](docs/tamil-voice-test-cases.md) are PENDING. No external deployment.
+
+Earlier [correctness candidate](codex-evidence/06-review/correctness.md) `3d55e16` passed 56 Node tests and 17 Chromium scenarios, including mocked Tamil speech through petition approval. The reused gate matched 98/100 labels. Live Tamil validation, hosted CI and authorized deployment remain pending.
 
 The production App Router application supports Tamil and English intake, confirmation and editable A4 petitions. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified channels for the Greater Chennai pilot. Complaint approval now requires a usable location. Handoffs require evidence of a supported jurisdiction. Approved petitions show verified portal guidance, an email draft where available, and print instructions. Residents can explicitly save the petition on-device, record a submission they made, enter an acknowledgement number, track progress, set in-app follow-up reminders, and delete local records. A separate demonstration uses fictional data. Real-world classification, asset ownership, speech accuracy and assistive technology checks remain pending. [Submission and history evidence](codex-evidence/04-build/submission-history.md), [Petition evidence](codex-evidence/04-build/petition-generation.md), [Browser speech](codex-evidence/04-build/browser-speech.md)
 

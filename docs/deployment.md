@@ -38,6 +38,8 @@ The GitHub workflow verifies pull requests and pushes to `main` and supports man
 
 ## Microphone, models and Tamil
 
+Step 21 adds `/voice/` for device diagnostics. Include it in authorized HTTPS smoke tests. [Private Android USB test](real-device-testing.md) · [Pending voice acceptance](tamil-voice-test-cases.md)
+
 Microphone capture requires a secure context, browser recognition support and permission. Loopback development is treated as a secure context. The app disables recording on insecure origins and keeps text intake available. Browser voice and recognition availability vary by device and language. Browser recognition can use the browser vendor's network service. The Vercel config allows microphone use on the app's own origin and denies it on the judge route. Hosted header behavior, actual audio and native Safari or mobile browser behavior require post-deployment checks. [MDN microphone security](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) · [MDN recognition support](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition)
 
 The release loads deterministic classification and routing rules in the client JavaScript. It has no neural model download. The experimental Whisper worker lives under `prototypes/`, outside the production entry points and export. Tamil uses bundled Noto Sans Tamil assets. Browser font and print checks cover rendering, and earlier PDF diagnostics show limits in extracting Tamil as logical text.

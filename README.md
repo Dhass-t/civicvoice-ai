@@ -38,6 +38,10 @@ The browser suite defaults to installed Chrome. See the CI runbook for bundled C
 - [Test report](docs/test-report.md), [classification evaluation](docs/ai-evaluation.md) and [engineering review](docs/engineering-review.md)
 - [Deployment runbook](docs/deployment.md) and [CI runbook](docs/ci.md)
 
+## Voice testing
+
+Open `/voice/` to check device support using fictional details. At home choose **▶ 🎙 தமிழில் பேசுங்கள்** for the Tamil guided path. The microphone takes answers and the speech bubble takes commands. Personal read-back requires a tap and a matching voice. The browser may send speech or text to a remote provider. [Android HTTPS setup](docs/real-device-testing.md) · [Test worksheet](docs/tamil-voice-test-cases.md) · [Results and limitations](codex-evidence/05-test/voice-validation.md)
+
 ## Government reply assistance
 
 Open **Understand a reply** to paste Tamil or English text or open a UTF-8 `.txt` file. The app flags supported rejection wording, appeal instructions, document requests and possible deadlines. Relative deadlines stay as written. Check each possible finding against the quoted wording and select the details to include in a follow-up draft. Read-back uses an on-device voice when available. Reply text is cleared when you leave the screen. For PDF, Word or scanned material, paste the readable text.

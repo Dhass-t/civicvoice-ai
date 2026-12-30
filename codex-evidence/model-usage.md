@@ -65,3 +65,7 @@ Recommended a coding model with high reasoning effort for evidence reconciliatio
 ## Correctness milestone · 2026-12-30
 
 Recommended a coding model at high reasoning effort for multilingual validation, jurisdiction and negation scope. Actual model and effort unverified. [Regression and integration checks](06-review/correctness.md) used local rules and synthetic fixtures. No paid calls.
+
+## Step 21 · Voice acceptance · 2026-12-30
+
+Recommended a coding model with medium reasoning effort. This milestone reuses existing adapters and state transitions, with targeted tests for speech lifecycle ordering, Tamil commands and explicit confirmation. Actual model selection and effort remain unverified. [Voice evidence](05-test/voice-validation.md) separates mock tests from physical acceptance. No paid calls.

@@ -1,6 +1,6 @@
 # CivicVoice AI · Codex Evidence Pack
 
-**Greater Chennai civic petition assistant · [Candidate `3d55e16` and reply assistance](codex-evidence/06-review/correctness.md)**
+**Greater Chennai civic petition assistant · [Voice candidate `e681402`](codex-evidence/05-test/voice-validation.md) · [Correctness and reply assistance](codex-evidence/06-review/correctness.md)**
 
 Historical release audit at `2363822` follows.
 
