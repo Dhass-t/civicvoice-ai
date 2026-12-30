@@ -1,6 +1,6 @@
 # Project state
 
-- **Current stage** · Step 23 · Refreshed the mobile home, linked the guided demo and added sample corrections. Production build, lint, types, 65 Node tests and 19 Chromium scenarios passed. Expanded axe and navigation checks passed separately. Device acceptance remains open.
+- **Current stage** · Step 24 · Reconciled eight stages and recorded Steps 22–23 with original results, synthetic evaluation limits and unverified settings. See the [evidence pack](CODEX_EVIDENCE_PACK.md).
 
 Candidate `e681402` adds guided Tamil entry, commands, exclusive microphone and playback controls, and `/voice/` diagnostics. Local checks passed 62 Node tests and 19 bundled Chromium scenarios using simulated speech. The gate retained 98/100 synthetic labels and 89/89 scripted handoffs. No Tamil voice was listed in either headless desktop probe. [Android HTTPS tests](docs/real-device-testing.md) and the [physical worksheet](docs/tamil-voice-test-cases.md) are PENDING. No external deployment.
 

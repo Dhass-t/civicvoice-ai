@@ -2,9 +2,17 @@
 
 **Greater Chennai civic petition assistant · [Voice candidate `e681402`](codex-evidence/05-test/voice-validation.md) · [Correctness and reply assistance](codex-evidence/06-review/correctness.md)**
 
-Historical release audit at `2363822` follows.
+Start with the [submission brief](SUBMISSION.md), [demo script](DEMO_SCRIPT.md) and [evidence index](codex-evidence/evidence-index.md). Older [judge results](codex-evidence/judge-review.md) describe earlier commits. The current branch includes the government reply feature, voice diagnostics and the local classifier.
 
-See the [independent scoring and candidate checks](codex-evidence/judge-review.md) for `1c0766f`. The results below describe the earlier audit.
+## Latest changes
+
+The owner asked for multilingual improvements with a fresh comparison, browser QA and release preparation at ₹0 additional cost. Git snapshots and the [evaluation runner](evaluation/holdout.mjs) separate baseline labels from rule and model results. [Comparison and failures](docs/ai-evaluation.md) · [Planning provenance](codex-evidence/02-plan/record.md)
+
+| Change | Evidence |
+| --- | --- |
+| `3d55e16`, `e681402` | Location and jurisdiction guards, source-backed reply findings, Tamil commands and diagnostics. Speech input is simulated in CI. |
+| `f5f502a`, `5aa419c`, `8228a2f` | Fixed challenge, hybrid model and separate test. Second-set labels improved from 15/24 to 20/24. The initial extraction error remains in the record. |
+| `537f878` | Playwright screenshots exposed an orphaned period and tall phone header. Shortened heading, regrouped controls and linked a three-step bilingual correction demo. Checked 390 and 1250 pixel screenshots, 320 pixel navigation and axe. Lint, types, export, 65 Node tests and 19 Chromium scenarios passed, expanded accessibility test rerun separately. |
 
 CivicVoice AI helps residents turn a Tamil or English account of a local problem into a reviewed, printable petition and find a verified official channel. The five pilot categories are drinking water, streetlights, road maintenance, garbage collection and drainage. The resident confirms the facts and controls handoff, local saving and follow-up. The project owner is the sole hackathon participant.
 
@@ -55,17 +63,17 @@ The historical comparison covers additional services and distinguishes operator 
 
 ### Actual model use and effort rationale
 
-The session environment reported `gpt-6-astra` for architecture and `gpt-6.2-sol` for feasibility, citizen experience design, interface build and browser speech. It reported `gpt-6.3-astra` for engineering review and `gpt-6.2-sol` for deployment preparation, CI and this audit. Other milestones are marked unverified in the ledger. No confirmed effort values or Codex usage totals were available.
+The session environment reported `gpt-6-astra` for architecture and `gpt-6.2-sol` for feasibility, citizen experience design, interface build and browser speech. It reported `gpt-6.3-astra` for engineering review and `gpt-6.2-sol` for deployment preparation, CI and the historical audit. Other milestones are marked unverified in the ledger. No confirmed effort values or Codex usage totals were available.
 
-High effort was recommended for architecture and engineering review because those tasks combined privacy, platform and multilingual decisions. Medium was recommended for browser implementation, CI and this audit, where focused checks and source cross-checks could verify outcomes. These are recommendations. The app implements deterministic complaint rules and optional browser speech with provider-dependent behaviour. The experimental Whisper worker is outside the production export. [Model ledger](codex-evidence/model-usage.md) · [Feasibility](docs/feasibility-report.md)
+High effort was recommended for architecture and engineering review because those tasks combined privacy, platform and multilingual decisions. Medium was recommended for browser implementation, CI and the historical audit, where focused checks and source cross-checks could verify outcomes. These are recommendations. The app combines a local example-based classifier with deterministic complaint rules and optional browser speech with provider-dependent behaviour. The experimental Whisper worker is outside the production export. [Model ledger](codex-evidence/model-usage.md) · [Feasibility](docs/feasibility-report.md)
 
 ## Architecture and cost efficiency
 
 - A strict-TypeScript Next.js static export serves the app and judge walkthrough. Deterministic extraction and routing use a dated official-channel directory and require resident review. [Architecture](docs/architecture.md) · [Directory](src/lib/directory.json)
 - Optional IndexedDB stores approved or draft records in the browser profile. The app supports deletion and checks the 90-day expiry when history opens. Users report their own handoffs and record acknowledgements they receive. [Data model](docs/data-model.md) · [Engineering review](docs/engineering-review.md)
-- Browser printing and bundled Noto Sans Tamil produced A4 documents without a server PDF service. The release has no app API key, hosted database or model download. The measured export was 874,587 bytes across 31 files. Hosting eligibility and quotas, device data and printing affect real costs. Codex development cost was unrecorded. [Cost options](docs/cost-analysis.md) · [Export scan](codex-evidence/07-deploy/export-scan.json)
+- Browser printing and bundled Noto Sans Tamil produced A4 documents without a server PDF service. The release has no app API key, hosted database or model download. The earlier deployment snapshot was 874,587 bytes across 31 files. Hosting eligibility and quotas, device data and printing affect real costs. Codex development cost was unrecorded. [Cost options](docs/cost-analysis.md) · [Export scan](codex-evidence/07-deploy/export-scan.json)
 
-## Results, failures and accessibility
+## Historical QA through the first CI milestone
 
 | Check | Recorded result and interpretation |
 | --- | --- |
@@ -80,4 +88,4 @@ Automated coverage included selected WCAG rules, keyboard and focus checks, Tami
 
 ## Release status and missing evidence
 
-The local judge route is `/demo/`. It uses fictional details, tab memory and a simulated receipt. Production deployment and a public URL await owner authorization. There is no hosted CI result, real submission evidence or citizen interview result. Live Tamil and mixed speech, real phones, office acceptance, directory freshness and an independently labelled evaluation set remain open. Reply assistance was exercised in the working tree but remains outside the audited release. [Submission brief](SUBMISSION.md) · [Demo script](DEMO_SCRIPT.md) · [Deployment evidence](codex-evidence/07-deploy/record.md)
+The local judge route is `/demo/`. It uses fictional details, tab memory and a simulated receipt. Production deployment and a public URL await owner authorization. There is no hosted CI result, real submission evidence or citizen interview result. Live Tamil and mixed speech, real phones, office acceptance, directory freshness and an independently labelled evaluation set remain open. Reply assistance is in Git from `3d55e16`. [Submission brief](SUBMISSION.md) · [Demo script](DEMO_SCRIPT.md) · [Deployment evidence](codex-evidence/07-deploy/record.md)

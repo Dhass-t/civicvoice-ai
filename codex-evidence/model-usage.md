@@ -7,11 +7,11 @@
 | 2026-12-29 | 01 Understand · workspace inspection, research, and documentation | General-purpose Codex, medium | Unverified | Unverified | Cross-source comparison and scoping benefit from medium effort. Verify source claims and repository changes independently. |
 | 2026-12-29 | 01 Understand · problem research milestone | General-purpose Codex, medium | Unverified | Unverified | Recheck official sources and compare similar workflows across services. Verify deliverables, interview-question count, internal links and Git diff. |
 
-The displayed model and reasoning effort for each session are pending owner confirmation. Usage counts and costs have not been recorded.
+Historical names below are attributed to their original session records. Entries without an observed setting remain unverified. Usage counts and costs have not been recorded.
 
 ## Application AI
 
-The release runs deterministic complaint rules and optional browser-provided speech. Stage 1 involved no application API calls. The experimental Whisper worker is outside the production export.
+The release runs deterministic complaint rules, a small local nearest-neighbour classifier from Step 22 and optional browser-provided speech. Stage 1 involved no application API calls. The experimental Whisper worker is outside the production export.
 
 ## Architecture session · 2026-12-29
 
@@ -69,3 +69,16 @@ Recommended a coding model at high reasoning effort for multilingual validation,
 ## Step 21 · Voice acceptance · 2026-12-30
 
 Recommended a coding model with medium reasoning effort. This milestone reuses existing adapters and state transitions, with targeted tests for speech lifecycle ordering, Tamil commands and explicit confirmation. Actual model selection and effort remain unverified. [Voice evidence](05-test/voice-validation.md) separates mock tests from physical acceptance. No paid calls.
+
+## Steps 22–27 · 2026-12-30
+
+Owner request summarized · improve local multilingual accuracy and product quality, reconcile evidence, prepare a reproducible release and verify it without publication. Recommended a coding model at high effort for multilingual ambiguity, privacy and release verification. No exact model selector, effort, token count or billing export was observed for this run. No model switch is claimed. No paid application API was used.
+
+| Work | Verification approach | Actual development model | Actual effort |
+| --- | --- | --- | --- |
+| 22 · language | Compare original, rules alone and hybrid on separate synthetic cases. Check negation and false positives. [Results](../docs/ai-evaluation.md) | Unverified | Unverified |
+| 23 · UI | Playwright screenshots, correction, navigation, narrow widths, axe and print checks at `537f878` | Unverified | Unverified |
+| 24 · evidence | Map Git changes to lifecycle records and check document links | Unverified | Unverified |
+| 25–27 · release | Check clean install, export, workflow, repeatable evaluation and browser reports against the candidate | Unverified | Unverified |
+
+The application classifier runs against fixed synthetic examples on the device. It has no reasoning-effort parameter. Reply extraction, petition templates and authority selection remain deterministic. Browser speech may involve vendor services.

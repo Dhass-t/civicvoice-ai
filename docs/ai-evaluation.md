@@ -1,5 +1,20 @@
 # Complaint intelligence evaluation
 
+## Step 22 · classification, location and deadline checks
+
+The original `8845b77` source ran the same fixtures and runner as the candidate. The first set was frozen at `f5f502a`. The second set was written after `5aa419c` and held out from model development. Both are developer-authored synthetic challenges, independent of the original 100 cases. They provide no independent human labels or field estimate. After first use they are regression sets.
+
+| Set | Original labels | Updated rules | With local model | Exact location including blanks | Exact deadline field including blanks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Challenge](../evaluation/holdout.tsv) | 19/36 | 22/36 | 32/36 | 32 → 35/36 | 4 → 6/6 |
+| [Second set](../evaluation/unseen.tsv) | 15/24 | 15/24 | 20/24 | 20 → 23 → 24/24 | 2 → 4/4 |
+
+[Challenge baseline](../codex-evidence/05-test/holdout-before.json) · [Hybrid](../codex-evidence/05-test/holdout-after.json) · [Second baseline](../codex-evidence/05-test/unseen-before.json) · [First run](../codex-evidence/05-test/unseen-after.json) · [Location retest](../codex-evidence/05-test/unseen-retest.json)
+
+[Instance-based classifier](../src/lib/intent.ts) compares word and word-pair character trigram sets against 52 labelled examples with cosine similarity ≥0.58. Only eligible rule abstentions reach it. Multiple matches prompt clarification. Long inputs skip it. No training on residents, API, generation or learned routing. Compare `classify(text, false)` to disable it. A bare street reference caused a false lamp suggestion during development. Generic terms now have guards. “full and road” was wrongly extracted on the second set. `8228a2f` fixed conjunction handling after that result. The retest is disclosed separately. Seventeen of 24 location checks were blank expectations. Deadline checks do not grade the entire reply.
+
+## Earlier rule evaluations
+
 **Candidate update** · At `1c0766f`, the gate matched 98/100 on the same cases after a targeted CV-044 fix. The original QA results below remain historical. [Judge rerun](../codex-evidence/judge-review.md)
 
 On 30 December 2026, the CivicVoice rules matched 97 of 100 synthetic classification labels after fixes, up from 88. With scripted resident review, 89 of 89 eligible cases reached the expected handoff, up from 87. The evaluation exercises the application's deterministic text rules and local state transitions. It contains no external AI calls or real submissions.
