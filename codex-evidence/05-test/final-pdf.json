@@ -1,0 +1,24 @@
+{
+  "english": {
+    "pages": 1,
+    "rasterizedPages": 1,
+    "embeddedFonts": {
+      "/AAAAAA+Georgia-Bold": true,
+      "/BAAAAA+Georgia": true
+    }
+  },
+  "tamil": {
+    "pages": 4,
+    "rasterizedPages": 4,
+    "embeddedFonts": {
+      "/AAAAAA+NotoSansTamil-SemiBold": true,
+      "/BAAAAA+NotoSansTamil-Regular": true,
+      "/CAAAAA+NirmalaUI": true
+    },
+    "normalizedSampleMatches": {
+      "subject": false,
+      "sampleLocation": false,
+      "asciiReference": true
+    }
+  }
+}

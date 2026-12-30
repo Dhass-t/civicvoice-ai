@@ -1,0 +1,102 @@
+{
+  "browser": "chrome 159.0.8154.113",
+  "passed": 19,
+  "total": 19,
+  "checks": [
+    {
+      "name": "judge_demo",
+      "passed": true,
+      "elapsedMs": 1015.4
+    },
+    {
+      "name": "tamil_zero_typing_mock",
+      "passed": true,
+      "elapsedMs": 1999.4
+    },
+    {
+      "name": "voice_commands_mock",
+      "passed": true,
+      "elapsedMs": 2528.2
+    },
+    {
+      "name": "voice_diagnostics_mock",
+      "passed": true,
+      "elapsedMs": 735.4
+    },
+    {
+      "name": "insecure_microphone_fallback",
+      "passed": true,
+      "elapsedMs": 594.3
+    },
+    {
+      "name": "revised_petition",
+      "passed": true,
+      "elapsedMs": 1292.3
+    },
+    {
+      "name": "expired_history",
+      "passed": true,
+      "elapsedMs": 781.0
+    },
+    {
+      "name": "english_pdf",
+      "passed": true,
+      "elapsedMs": 1931.0
+    },
+    {
+      "name": "tamil_pdf",
+      "passed": true,
+      "elapsedMs": 2148.2
+    },
+    {
+      "name": "submission_and_history",
+      "passed": true,
+      "elapsedMs": 7639.0
+    },
+    {
+      "name": "missing_location",
+      "passed": true,
+      "elapsedMs": 620.4
+    },
+    {
+      "name": "location_and_jurisdiction",
+      "passed": true,
+      "elapsedMs": 1256.8
+    },
+    {
+      "name": "reply_instructions",
+      "passed": true,
+      "elapsedMs": 598.0
+    },
+    {
+      "name": "conflicting_operator",
+      "passed": true,
+      "elapsedMs": 915.4
+    },
+    {
+      "name": "microphone_permission_denied",
+      "passed": true,
+      "elapsedMs": 622.8
+    },
+    {
+      "name": "storage_denied",
+      "passed": true,
+      "elapsedMs": 456.8
+    },
+    {
+      "name": "accessibility",
+      "passed": true,
+      "elapsedMs": 4876.9
+    },
+    {
+      "name": "mock_submission",
+      "passed": true,
+      "elapsedMs": 3438.6
+    },
+    {
+      "name": "reply_validation_and_follow_up",
+      "passed": true,
+      "elapsedMs": 1735.6
+    }
+  ]
+}

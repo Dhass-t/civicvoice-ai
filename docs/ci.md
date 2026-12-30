@@ -1,5 +1,7 @@
 # GitHub Actions checks
 
+For additional local compatibility checks after building, run `python -m playwright install firefox webkit` followed by `python -X utf8 tests/engine_smoke.py`. This runs four scenarios per engine, including keyboard and axe checks. It excludes PDF generation and live microphone tests. The hosted workflow uses Chromium.
+
 Production checks runs for pull requests, pushes to `main`, and manual dispatch. The workflow uses Ubuntu 24.04, Node 22.14.0, Python 3.13.1, the npm lockfile and the Chromium build selected by the pinned Playwright version. It has read-only repository permissions and requires no paid API or deployment credentials. [Workflow](../.github/workflows/production-checks.yml)
 
 The job installs dependencies with `npm ci`, lints the app, runs Node unit and integration tests, checks classification, builds the static export, and checks TypeScript with the generated Next.js types. Playwright then serves the export over loopback and runs integration and axe accessibility checks. Browser scenarios use synthetic records, mock speech and submissions, and a fixed UTC date within the routing fixture's verification window. The pinned date applies to tests only.

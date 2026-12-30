@@ -6,10 +6,13 @@ Start with the [submission brief](SUBMISSION.md), [demo script](DEMO_SCRIPT.md) 
 
 ## Latest changes
 
+**Release `5765f91`** · [Final checks and score rationale](codex-evidence/05-test/final.md) · [Reproduction and packaging](codex-evidence/07-deploy/release.md) · [CI](docs/ci.md). No external publication or government submission.
+
 The owner asked for multilingual improvements with a fresh comparison, browser QA and release preparation at ₹0 additional cost. Git snapshots and the [evaluation runner](evaluation/holdout.mjs) separate baseline labels from rule and model results. [Comparison and failures](docs/ai-evaluation.md) · [Planning provenance](codex-evidence/02-plan/record.md)
 
 | Change | Evidence |
 | --- | --- |
+| `778524a`, `4e18303`, `64530e9`, `5765f91` | Lifecycle reconciliation, clean install, font license, multilingual gates, runnable ZIP, WebKit keyboard fix and approval-gated UTF-8 download. |
 | `3d55e16`, `e681402` | Location and jurisdiction guards, source-backed reply findings, Tamil commands and diagnostics. Speech input is simulated in CI. |
 | `f5f502a`, `5aa419c`, `8228a2f` | Fixed challenge, hybrid model and separate test. Second-set labels improved from 15/24 to 20/24. The initial extraction error remains in the record. |
 | `537f878` | Playwright screenshots exposed an orphaned period and tall phone header. Shortened heading, regrouped controls and linked a three-step bilingual correction demo. Checked 390 and 1250 pixel screenshots, 320 pixel navigation and axe. Lint, types, export, 65 Node tests and 19 Chromium scenarios passed, expanded accessibility test rerun separately. |

@@ -1,5 +1,9 @@
 # CivicVoice AI QA report
 
+See [Step 27 verification](../codex-evidence/05-test/final.md) for the integrated candidate.
+
+## Original QA milestone
+
 On 30 December 2026, the production export passed 10 of 10 Playwright scenarios and the working tree passed 43 of 43 Node tests. Three reproduced application defects were fixed and retested. Tamil PDF text extraction remains a known issue. The [evaluation report](ai-evaluation.md) covers classification, routing, task completion and latency separately.
 
 ## Results

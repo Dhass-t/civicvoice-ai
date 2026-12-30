@@ -3,7 +3,7 @@
 - **Project** · CivicVoice AI · மக்கள் குரல்
 - **Scope** · Five civic services in Greater Chennai
 - **Participant** · Solo project
-- **Locally verified candidate** · `e681402` · [Voice checks](codex-evidence/05-test/voice-validation.md)
+- **Local release** · `5765f91` · [Verification](codex-evidence/05-test/final.md) · [Three-minute script](DEMO_SCRIPT.md)
 
 ## What the project does
 
@@ -13,10 +13,27 @@ Existing services already provide official intake, multilingual support and trac
 
 ## Try the demonstration
 
+For the packaged site, unzip **CivicVoice-5765f91.zip**, run `python serve.py` with Python 3.13 and open the displayed address. Choose Tamil, change the playground to the school gate, confirm and preview the watermarked petition. Simulate the receipt, then restart. This path needs no account, network service, personal details, microphone or API key.
+
 Run `npm ci` and `npm run dev` with Node.js 22. Open `http://localhost:3000/` for the [Tamil speech and tap walkthrough](DEMO_SCRIPT.md) on a compatible browser. For a separate microphone-free simulation open `http://localhost:3000/demo/`. Switch languages, review the fictional streetlight report, preview the petition and record the simulated submission. The receipt `DEMO-LIGHT-001` has no official standing. The public URL awaits deployment authorization. [Deployment runbook](docs/deployment.md)
 
 ## Evidence for judging
 
 - **Lifecycle and Codex** · Eight stages are mapped to dated artifacts and commits. The pack distinguishes confirmed model names, recommended effort and settings that remain unverified. [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md)
-- **Working result** · The candidate passed 62 Node tests and 19 Chromium scenarios including mock Tamil recognition. Rules matched 98/100 reused synthetic labels and 89/89 eligible routes after scripted corrections. [Candidate results](codex-evidence/05-test/voice-validation.md) · Earlier release evidence follows. [Evaluation](docs/ai-evaluation.md) · [Release results](codex-evidence/07-deploy/record.md)
+- **Working result** · The candidate passed 65 Node tests and the Chromium browser suite, including mock Tamil recognition. Hybrid classification matched 98/100 reused synthetic labels. Scripted review reached 89/89 eligible handoffs. On the separate 24-case set the old version and new rules alone each matched 15. Adding the local classifier raised this to 20. [Evaluation](docs/ai-evaluation.md) · [Release results](codex-evidence/07-deploy/release.md)
 - **Limits** · Live Tamil speech, physical print, assistive technology and real resident outcomes require validation. Public hosting and GitHub-hosted CI results remain pending. [Engineering review](docs/engineering-review.md) · [CI evidence](codex-evidence/08-automate/record.md)
+
+## Questions judges may ask
+
+- **Where is machine learning used?** A local classifier matches character sequences against 52 examples when complaint rules abstain. Browser providers handle speech. Petition wording, reply flags and routing use deterministic code.
+- **What happens when it is wrong?** The resident can correct the category and location. Approval requires review. A supported city alone cannot establish ownership of a particular asset. Reply findings retain their source wording.
+- **Has a government office accepted a complaint?** No government submission was attempted. A handoff opens a channel for the resident. Local tracking is self-reported.
+- **What is distinctive?** The same corrected Tamil facts support a printable petition, searchable copy and a local follow-up. Similar services already support multilingual intake. A comparative resident study is still needed.
+
+## Before sharing
+
+- [x] Prepare a synthetic, resettable demo, release ZIP, evidence index and script.
+- [x] Verify the local build, classification gates, browser journey and export.
+- [ ] Validate Tamil speech, screen-reader use, print and user comprehension with real devices and participants.
+- [ ] Obtain approval for GitHub publication and confirm the hosted checks at the approved commit.
+- [ ] After deployment approval, verify the anonymous HTTPS demo, headers, official channel freshness and submission links. Record the public URLs.

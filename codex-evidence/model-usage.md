@@ -79,6 +79,6 @@ Owner request summarized · improve local multilingual accuracy and product qual
 | 22 · language | Compare original, rules alone and hybrid on separate synthetic cases. Check negation and false positives. [Results](../docs/ai-evaluation.md) | Unverified | Unverified |
 | 23 · UI | Playwright screenshots, correction, navigation, narrow widths, axe and print checks at `537f878` | Unverified | Unverified |
 | 24 · evidence | Map Git changes to lifecycle records and check document links | Unverified | Unverified |
-| 25–27 · release | Check clean install, export, workflow, repeatable evaluation and browser reports against the candidate | Unverified | Unverified |
+| 25–27 · release | Checked clean install, export and CI gates at `4e18303` and `64530e9`. [Step 27](05-test/final.md) documents the WebKit focus probe, PDFium diagnostics and `5765f91` retests | Unverified | Unverified |
 
 The application classifier runs against fixed synthetic examples on the device. It has no reasoning-effort parameter. Reply extraction, petition templates and authority selection remain deterministic. Browser speech may involve vendor services.

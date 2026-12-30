@@ -1,6 +1,10 @@
 # Project state
 
-- **Current stage** · Step 27 · WebKit now focuses the skip link. Approved petitions offer a UTF-8 copy for reliable Tamil search. Focused PDF and text checks passed, along with four scenarios each on Firefox and WebKit. Final release verification in progress.
+- **Current stage** · Step 27 · Local release `5765f91` verified. [Final report](codex-evidence/05-test/final.md) · [Submission](SUBMISSION.md) · [Release guide](docs/deployment.md)
+
+Steps 22–27 added local example-based complaint suggestions, bilingual demo corrections, WebKit keyboard support, approved UTF-8 downloads, clean checkout checks and a runnable ZIP. 65 Node tests, 19 scenarios per Chromium-family browser, four focused checks each on Firefox and WebKit. Original classification 98/100, second synthetic set 20/24. No deployment, push, real complaint or paid app API call. Live Tamil, participants, hosted results and accurate PDF text extraction remain open.
+
+## Earlier milestones
 
 Candidate `e681402` adds guided Tamil entry, commands, exclusive microphone and playback controls, and `/voice/` diagnostics. Local checks passed 62 Node tests and 19 bundled Chromium scenarios using simulated speech. The gate retained 98/100 synthetic labels and 89/89 scripted handoffs. No Tamil voice was listed in either headless desktop probe. [Android HTTPS tests](docs/real-device-testing.md) and the [physical worksheet](docs/tamil-voice-test-cases.md) are PENDING. No external deployment.
 
@@ -23,12 +27,12 @@ Greater Chennai Corporation limits. The owner has expanded the MVP to drinking w
 
 ## Outstanding decisions
 
-- Confirm the workshop calendar, official lifecycle labels if available, and the preferred pilot jurisdiction.
+- Confirm the workshop calendar, official lifecycle labels if available, and any changes to the Greater Chennai pilot.
 - Validate demand against phone-based and app-based alternatives through citizen interviews. Recheck the channel directory before 2027-03-29. Verify asset ownership, handoff requirements and accepted paper formats.
-- Verify audible Tamil read-back on target devices and have a fluent Tamil reader check the browser PDF and a physical print. Check Tamil PDF text extraction separately.
+- Verify audible Tamil read-back on target devices and have a fluent Tamil reader check the browser PDF and a physical print. Use the approved UTF-8 download for exact Tamil text.
 - Capture the session's displayed model and reasoning setting in the [model ledger](codex-evidence/model-usage.md).
 
-## Next milestone
+## Historical release notes
 
 The rubric audit and judge materials are available in the [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md), [submission brief](SUBMISSION.md) and [demo script](DEMO_SCRIPT.md).
 
