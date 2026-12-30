@@ -1,15 +1,17 @@
-# CivicVoice AI · Three-minute judge walkthrough
+# Three minutes with a Tamil-speaking resident
 
-## Setup
+Use the main app at [localhost](http://localhost:3000/) after `npm ci` and `npm run dev` on Node 22. Rehearse on a device with Tamil recognition and check for a Tamil playback voice. Use only fictional details. Zero typing means speaking and tapping. The resident still makes the decisions. Never open a live portal or send a message.
 
-Use the audited committed release with Node.js 22. Run `npm ci` and `npm run dev`. Open `http://localhost:3000/demo/` in a fresh browser session. After an authorized and verified release, the same `/demo/` route can be opened on the production domain. The walkthrough uses a fixed fictional complaint and needs no sign-in, microphone or personal details. [Run instructions](README.md)
-
-| Time | On screen | Suggested narration |
+| Time | Resident and screen | Presenter |
 | --- | --- | --- |
-| 0:00–0:30 | Open the guided demonstration in English. | “A resident may know what happened but still need help preparing a clear petition and finding who handles the issue. CivicVoice supports Tamil and English across five Greater Chennai services.” |
-| 0:30–1:05 | Switch to Tamil, then review the fictional streetlight outage at Model Lane playground. Switch back to English if helpful for the audience. | “The same issue is available in Tamil. Here the resident checks the location and requested repair before confirming. The main app accepts speech on supported browsers and provides a text path.” |
-| 1:05–1:40 | Confirm the sample details. Show the approved petition and the demonstration watermark. Optionally open **Print or save as PDF**, then close the print dialog. | “The app turns reviewed facts into a reusable petition. The print version uses bundled Tamil fonts and can be saved from the browser.” |
-| 1:40–2:10 | Select **Record simulated submission**. Show `DEMO-LIGHT-001`, then reload to show the sample resets. | “This is a simulated receipt. In the citizen flow, people hand off through an official channel themselves and may keep a record on this device.” |
-| 2:10–3:00 | Show the evaluation and evidence pack. | “The rules matched 97 of 100 synthetic labels. With scripted fact confirmation, all 89 eligible handoffs matched. Local testing verified those results. Resident outcomes, live speech and public hosting still need validation.” |
+| 0:00–0:20 | Tap **Start a complaint → தமிழ் → Continue**. | “Imagine walking past a school after dark. A streetlight has been out for three days. Can I prepare a Tamil petition without typing?” Explain that the browser may send audio to its speech provider. Proceed only with consent. |
+| 0:20–0:45 | Tap **பதிவைத் தொடங்கவும்**, allow the microphone and say “தெருவிளக்கு எரியவில்லை” (The streetlight is out). Check the transcript and tap **தொடரவும்**. | “I can check what the browser heard before I use it. The app uses rules to suggest streetlights.” If asked, select the streetlight category. |
+| 0:45–1:10 | Record “மாதிரி தெரு”. Before continuing, tap **மீண்டும் பதிவு செய்யவும்** and say “மாதிரி தெரு பள்ளி அருகில்” (near the school on Sample Street). Check the replacement and continue. | “The street alone is vague. I’ve added the school by saying the whole answer again.” |
+| 1:10–1:40 | Record each answer separately and continue after each. District “சென்னை”. Authority “பெருநகர சென்னை மாநகராட்சி”. Tap **பெருநகர சென்னை மாநகராட்சி சேவை**. Duration “மூன்று நாட்களாக”. Skip the unknown previous reference. Record “தெருவிளக்கை சரிசெய்யவும்” and continue. | “In this example the resident knows who maintains the light. Where ownership is unknown, leave it open. We have no previous complaint number.” |
+| 1:40–2:05 | Check the facts, especially the landmark. Use **புகாரைக் கேளுங்கள்** if Tamil playback works. Tap **இந்த விவரங்கள் சரியானவை** only after checking. Look for GCC and 1913. | “The resident confirms the facts. The directory suggests a channel. It cannot verify the owner of this particular lamp.” If the route differs, explain the fallback shown. |
+| 2:05–2:40 | Tap **மனு தயாரிக்கவும்**. Review the petition visually or use **மனுவைக் கேட்கவும்**. Check the review box and tap **மனுவை அங்கீகரிக்கவும்**. Show **அச்சிடவும் அல்லது PDF ஆகச் சேமிக்கவும்**. | “இதுதான் என் மனு. இன்னும் அனுப்பவில்லை.” (This is my petition. I haven’t sent it yet.) “The petition is ready for browser printing. The receiving office may require further details.” |
+| 2:40–3:00 | Leave the approved petition on screen. | “No typing, no automatic filing. The resident decides how to hand it over. Any saved status is self-reported. A separate demo gives a fictional receipt. Our automated test supplies Tamil transcripts, so it cannot measure accent recognition.” |
 
-If print preview takes too long, continue from the on-screen petition. For evidence of Tamil font embedding, use the PDF diagnostics. [Evaluation](docs/ai-evaluation.md) · [PDF diagnostics](codex-evidence/05-test/pdf-after.json) · [Evidence pack](CODEX_EVIDENCE_PACK.md)
+**Fallback** — If recognition fails, say “Live recognition failed on this device. I’ll show a separate simulation.” Open [the guided demo](http://localhost:3000/demo/), switch to Tamil, confirm the fixed sample, preview it and record the simulated submission. Identify `DEMO-LIGHT-001` as fictional. This fallback demonstrates review and simulation only. If playback alone fails, read the visible Tamil aloud and identify the human narration.
+
+[Browser scenario](tests/browser_qa.py) · [Judge report](codex-evidence/judge-review.md)

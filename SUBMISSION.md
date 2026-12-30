@@ -3,7 +3,7 @@
 - **Project** · CivicVoice AI · மக்கள் குரல்
 - **Scope** · Five civic services in Greater Chennai
 - **Participant** · Solo project
-- **Audited release** · `2363822`
+- **Locally verified candidate** · `1c0766f` · [Judge review](codex-evidence/judge-review.md)
 
 ## What the project does
 
@@ -13,10 +13,10 @@ Existing services already provide official intake, multilingual support and trac
 
 ## Try the demonstration
 
-Run `npm ci` and `npm run dev` with Node.js 22, then open `http://localhost:3000/demo/`. Switch languages, review the fictional streetlight report, preview the petition and record the simulated submission. The receipt is `DEMO-LIGHT-001`. The demo needs no account, payment, API key or microphone. The public URL awaits deployment authorization. [Demo script](DEMO_SCRIPT.md) · [Deployment runbook](docs/deployment.md)
+Run `npm ci` and `npm run dev` with Node.js 22. Open `http://localhost:3000/` for the [Tamil speech and tap walkthrough](DEMO_SCRIPT.md) on a compatible browser. For a separate microphone-free simulation open `http://localhost:3000/demo/`. Switch languages, review the fictional streetlight report, preview the petition and record the simulated submission. The receipt `DEMO-LIGHT-001` has no official standing. The public URL awaits deployment authorization. [Deployment runbook](docs/deployment.md)
 
 ## Evidence for judging
 
 - **Lifecycle and Codex** · Eight stages are mapped to dated artifacts and commits. The pack distinguishes confirmed model names, recommended effort and settings that remain unverified. [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md)
-- **Working result** · The clean static release passed 38 Node tests and 13 browser scenarios each in Chrome and Edge. The rules matched 97/100 synthetic labels and routed 89/89 eligible cases after scripted confirmation. [Evaluation](docs/ai-evaluation.md) · [Release results](codex-evidence/07-deploy/record.md)
+- **Working result** · The candidate passed 39 Node tests and 14 Chrome scenarios including mock Tamil recognition. Rules matched 98/100 reused synthetic labels and 89/89 eligible routes after scripted corrections. [Candidate results](codex-evidence/judge-review.md) · Earlier release evidence follows. [Evaluation](docs/ai-evaluation.md) · [Release results](codex-evidence/07-deploy/record.md)
 - **Limits** · Live Tamil speech, physical print, assistive technology and real resident outcomes require validation. Public hosting and GitHub-hosted CI results remain pending. [Engineering review](docs/engineering-review.md) · [CI evidence](codex-evidence/08-automate/record.md)

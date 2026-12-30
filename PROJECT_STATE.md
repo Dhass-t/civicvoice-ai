@@ -1,6 +1,8 @@
 # Project state
 
-- **Current stage** · 07 Deploy (prepared locally, awaiting authorization)
+- **Current stage** · Submission review · [judge report](codex-evidence/judge-review.md)
+
+Candidate `1c0766f` passed 39 Node tests and 14 Chrome scenarios, including mocked Tamil speech through petition approval. The reused gate matched 98/100 labels. Live Tamil validation, hosted CI and authorized deployment remain pending.
 
 The production App Router application supports Tamil and English intake, confirmation and editable A4 petitions. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified channels for the Greater Chennai pilot. Rules matched 41 of 42 synthetic labels. Approved petitions show verified portal guidance, an email draft where available, and print instructions. Residents can explicitly save the petition on-device, record a submission they made, enter an acknowledgement number, track progress, set in-app follow-up reminders, and delete local records. A separate demonstration uses fictional data. Real-world classification, asset ownership, speech accuracy and assistive technology checks remain pending. [Submission and history evidence](codex-evidence/04-build/submission-history.md), [Petition evidence](codex-evidence/04-build/petition-generation.md), [Browser speech](codex-evidence/04-build/browser-speech.md)
 - **Discovery date** · 2026-12-29

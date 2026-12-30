@@ -43,7 +43,7 @@ Recommended a Codex coding model at medium reasoning effort, with focused tests 
 
 Recommended a Codex coding model at high reasoning effort for verified handoffs, local storage and status rules. Actual model and effort are unverified. Verification uses official channel sources, transition tests and simulated browser checks. No application model or paid inference was used. See [submission and history evidence](04-build/submission-history.md).
 
-## Later sessions ? environment-reported models
+## Later sessions · environment-reported models
 
 | Milestone | Actual model reported by the session | Recommended effort and rationale | Actual effort |
 | --- | --- | --- | --- |
@@ -53,3 +53,7 @@ Recommended a Codex coding model at high reasoning effort for verified handoffs,
 | Evidence-pack audit | `gpt-6.2-sol` | Medium for evidence reconciliation across milestones. Verify links, commits, results and public-data hygiene. | Unverified |
 
 These model names are session metadata. Owner-visible settings, token totals and spend were not independently recorded.
+
+## Independent judge review · 2026-12-30
+
+Recommended a coding model with high reasoning effort for evidence reconciliation and multilingual verification. Actual model selection and effort are unverified. [Candidate tests and limitations](judge-review.md) cover the static build, synthetic gate and mocked Tamil path. No paid application calls.

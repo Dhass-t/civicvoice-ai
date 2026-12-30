@@ -2,6 +2,8 @@
 
 **Greater Chennai civic petition assistant · Release audited at `2363822`**
 
+See the [independent scoring and candidate checks](codex-evidence/judge-review.md) for `1c0766f`. The results below describe the earlier audit.
+
 CivicVoice AI helps residents turn a Tamil or English account of a local problem into a reviewed, printable petition and find a verified official channel. The five pilot categories are drinking water, streetlights, road maintenance, garbage collection and drainage. The resident confirms the facts and controls handoff, local saving and follow-up. The project owner is the sole hackathon participant.
 
 ## Rubric audit
@@ -14,7 +16,7 @@ CivicVoice AI helps residents turn a Tamil or English account of a local problem
 | Working Result and Engineering Craft | 15 | The committed static app, bilingual judge walkthrough, 100-case regression gate, browser results and review fixes can be reproduced locally. | The browser tests use synthetic data and desktop emulation. Live device speech, Tamil PDF text extraction and hosted checks remain open. |
 | Problem Worth Solving and Originality | 10 | Desk research identified local intake friction and existing multilingual services. The project combines resident-checked facts, a reusable Tamil petition and a sourced municipal handoff. | Demand, relative usability and acceptance of printed petitions need resident interviews and receiving-office checks. |
 
-Weights are from the supplied rubric. The assessments describe the evidence available for judging.
+These are the rubric weights recorded in the repository. A separate official score sheet is unavailable here.
 
 ## Problem and alternatives
 

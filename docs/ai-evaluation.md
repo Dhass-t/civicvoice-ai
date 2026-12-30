@@ -1,5 +1,7 @@
 # Complaint intelligence evaluation
 
+**Candidate update** · At `1c0766f`, the gate matched 98/100 on the same cases after a targeted CV-044 fix. The original QA results below remain historical. [Judge rerun](../codex-evidence/judge-review.md)
+
 On 30 December 2026, the CivicVoice rules matched 97 of 100 synthetic classification labels after fixes, up from 88. With scripted resident review, 89 of 89 eligible cases reached the expected handoff, up from 87. The evaluation exercises the application's deterministic text rules and local state transitions. It contains no external AI calls or real submissions.
 
 ## Reproduce
