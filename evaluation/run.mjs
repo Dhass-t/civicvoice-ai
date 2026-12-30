@@ -143,5 +143,19 @@ const report = {
   },
   cases,
 };
-if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(report, null, 2) + "\n");
+const [output] = process.argv.slice(2).filter(argument => argument !== "--check");
+if (output) writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report.summary, null, 2));
+if (process.argv.includes("--check")) {
+  const { summary } = report;
+  assert.ok(summary.classification.count >= 97, "Expected at least 97 exact classification labels");
+  for (const [language, minimum] of Object.entries({ en: 36, ta: 31, mix: 30 })) {
+    assert.ok(summary.classificationByLanguage[language].count >= minimum, `Classification regressed for ${language}`);
+  }
+  for (const [metric, total] of Object.entries({
+    eligibleHandoff: 89, missingLocationDetection: 20, safeBlocking: 11, duplicateRejected: 10,
+  })) {
+    assert.deepEqual(summary[metric], { count: total, total }, `Regression in ${metric}`);
+  }
+  assert.equal(summary.incorrectRouting.count, 0, "Unexpected department suggestion");
+}

@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       CIVICVOICE_BROWSER: chromium
@@ -21,16 +21,38 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "22.14.0"
           cache: npm
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
-      - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
-      - run: npm run typecheck
-      - run: python -m pip install -r tests/requirements-browser.txt
-      - run: python -m playwright install --with-deps chromium
-      - run: npm run test:e2e
+          python-version: "3.13.1"
+      - name: Install locked npm dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Unit and integration tests
+        run: npm test
+      - name: Complaint classification regression
+        run: |
+          mkdir -p test-results
+          npm run test:evaluate -- test-results/classification.json --check
+      - name: Production build
+        run: npm run build
+      - name: Type check with generated Next.js types
+        run: npm run typecheck
+      - name: Install browser test tools
+        run: |
+          python -m pip install -r tests/requirements-browser.txt
+          python -m playwright install --with-deps chromium
+      - name: Browser integration and automated accessibility
+        run: npm run test:e2e
+      - name: Retain synthetic test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: synthetic-test-reports
+          path: |
+            test-results/classification.json
+            test-results/browser.json
+          if-no-files-found: ignore
+          retention-days: 7

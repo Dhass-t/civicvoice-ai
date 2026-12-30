@@ -4,6 +4,7 @@ import json
 import os
 import traceback
 from functools import partial
+from datetime import datetime, timezone
 from http.server import ThreadingHTTPServer
 from importlib.util import find_spec
 from pathlib import Path
@@ -14,6 +15,23 @@ from playwright.sync_api import expect, sync_playwright
 
 from petition_print import StaticHandler, verify_petition
 from submission_history import approve, button, exercise_demo, verify_submission_history
+
+
+class FixtureBrowser:
+    """Give every test context the same directory date while keeping timers live."""
+
+    def __init__(self, browser):
+        self.browser = browser
+
+    def new_context(self, **options):
+        context = self.browser.new_context(timezone_id="UTC", **options)
+        context.clock.set_fixed_time(datetime(2026, 12, 30, 12, tzinfo=timezone.utc))
+        return context
+
+    def new_page(self, **options):
+        page = self.browser.new_page(timezone_id="UTC", **options)
+        page.clock.set_fixed_time(datetime(2026, 12, 30, 12, tzinfo=timezone.utc))
+        return page
 
 
 def local_page(browser, url, width=320):
@@ -312,7 +330,7 @@ def main():
                 for name, check in checks.items():
                     observed_at = perf_counter()
                     try:
-                        check(browser, url)
+                        check(FixtureBrowser(browser), url)
                     except Exception as error:
                         results.append({"name": name, "passed": False, "failure": str(error)})
                         traceback.print_exc()

@@ -11,6 +11,6 @@ Stages and names are provisional until the workshop details are supplied.
 | 05 Test | Synthetic evaluation and production-export QA complete. Human and device validation pending. | [QA evidence](05-test/record.md), [test report](../docs/test-report.md), [complaint intelligence evaluation](../docs/ai-evaluation.md) |
 | 06 Review | Engineering review complete. Public release checks pending. | [Review record](06-review/record.md), [engineering review](../docs/engineering-review.md) |
 | 07 Deploy | Locally verified. Publication awaits owner authorization. | [Readiness record](07-deploy/record.md), [deployment runbook](../docs/deployment.md) |
-| 08 Automate | Pending | |
+| 08 Automate | CI configured and verified locally. Hosted results pending. | [Automation evidence](08-automate/record.md), [CI runbook](../docs/ci.md) |
 
 See the [model and reasoning ledger](model-usage.md) for settings and verification status.

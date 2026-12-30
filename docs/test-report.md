@@ -47,6 +47,6 @@ npm run test:evaluate
 python -X utf8 tests/pdf_diagnostics.py
 ```
 
-The browser suite serves `out/` on a random loopback port. It uses installed Chrome by default. To use bundled Chromium, run `python -m playwright install chromium` and set `CIVICVOICE_BROWSER=chromium`. Set `CIVICVOICE_BROWSER_REPORT` to retain a named JSON report. The browser handoff cases use the machine's current date and require the checked-in directory to be current. The corpus evaluator instead uses a fixed date. PDFs and the default report are in the ignored `test-results/` directory.
+The browser suite serves `out/` on a random loopback port. It uses installed Chrome by default. To use bundled Chromium, run `python -m playwright install chromium` and set `CIVICVOICE_BROWSER=chromium`. Set `CIVICVOICE_BROWSER_REPORT` to retain a named JSON report. The browser handoff cases and corpus evaluator use a fixed fixture date. PDFs and the default report are in the ignored `test-results/` directory.
 
 Live speech, fluent review of printed Tamil, physical printer output, real phones, screen-reader walkthroughs, current asset ownership and resident task completion remain open. No submission or acknowledgement was sent to a government office.

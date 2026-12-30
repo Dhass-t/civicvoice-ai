@@ -25,7 +25,7 @@ python -m pip install -r tests/requirements-browser.txt
 python -m playwright install chromium
 ```
 
-Set `CIVICVOICE_BROWSER=chromium` in the shell and run `npm run test:e2e`. The default uses installed Chrome. Set the variable to `msedge` to test installed Edge. The suite serves `out/` over loopback HTTP. For a manual walkthrough, use `python -m http.server 8000 --bind 127.0.0.1 --directory out`, then open `http://localhost:8000/demo/`. Run the handoff scenarios while the checked-in channel directory is within its verification window.
+Set `CIVICVOICE_BROWSER=chromium` in the shell and run `npm run test:e2e`. The default uses installed Chrome. Set the variable to `msedge` to test installed Edge. The suite serves `out/` over loopback HTTP. For a manual walkthrough, use `python -m http.server 8000 --bind 127.0.0.1 --directory out`, then open `http://localhost:8000/demo/`. The browser handoff scenarios use a fixed fixture date. [Continuous integration](ci.md)
 
 ## Vercel setup after authorization
 
