@@ -1,6 +1,6 @@
 # Project state
 
-- **Current stage** · Step 22 · Local intent model and multilingual checks · 65 Node tests passed. The new synthetic challenge improved from 19 to 32 of 36 category labels. See [comparison](codex-evidence/05-test/holdout-after.json).
+- **Current stage** · Step 23 · Refreshed the mobile home, linked the guided demo and added sample corrections. Production build, lint, types, 65 Node tests and 19 Chromium scenarios passed. Expanded axe and navigation checks passed separately. Device acceptance remains open.
 
 Candidate `e681402` adds guided Tamil entry, commands, exclusive microphone and playback controls, and `/voice/` diagnostics. Local checks passed 62 Node tests and 19 bundled Chromium scenarios using simulated speech. The gate retained 98/100 synthetic labels and 89/89 scripted handoffs. No Tamil voice was listed in either headless desktop probe. [Android HTTPS tests](docs/real-device-testing.md) and the [physical worksheet](docs/tamil-voice-test-cases.md) are PENDING. No external deployment.
 

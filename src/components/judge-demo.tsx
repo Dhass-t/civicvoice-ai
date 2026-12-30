@@ -5,6 +5,7 @@ import { changeRecord, createRecord } from "../lib/complaint-history";
 import { emptyDraft, type Language } from "../lib/draft";
 import { historyMessages } from "../lib/history-messages";
 import { createPetition } from "../lib/petition";
+import { StreetScene } from "./street-scene";
 import { PetitionPreview } from "./petition-preview";
 
 const sample = {
@@ -37,7 +38,17 @@ export function JudgeDemo() {
   const [stage, setStage] = useState<"review" | "petition" | "submitted">("review");
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
-  const copy = sample[language];
+  const [corrected, setCorrected] = useState(false);
+  const tamil = language === "ta-IN";
+  const original = sample[language];
+  const copy = corrected ? {
+    ...original,
+    location: tamil ? "மாதிரித் தெரு பள்ளி வாசல்" : "Model Lane school gate",
+    description: tamil ? "மாதிரித் தெரு பள்ளி வாசலில் தெருவிளக்கு மூன்று இரவுகளாக எரியவில்லை."
+      : "A streetlight at the fictional Model Lane school gate has been out for three nights.",
+  } : original;
+  const steps = tamil ? ["விவரங்கள்", "மனு", "பயிற்சிப் பதிவு"] : ["Check facts", "Petition", "Receipt"];
+  const current = ["review", "petition", "submitted"].indexOf(stage);
   const t = historyMessages[language];
 
   useEffect(() => {
@@ -62,27 +73,36 @@ export function JudgeDemo() {
     if (changeRecord(record, { type: "report", method: "paper", confirmed: true }, 1)) show("submitted");
   }
 
-  return <main className="shell" lang={language}>
+  return <main className="shell guided-demo" lang={language}>
     <div className="journey petition-journey">
       <div className="petition-controls">
-        <nav aria-label={language === "ta-IN" ? "மொழி" : "Language"}>
+        <div className="tour-top"><strong>CivicVoice AI</strong><nav aria-label={language === "ta-IN" ? "மொழி" : "Language"}>
           <button type="button" aria-pressed={language === "en-IN"} onClick={() => { setLanguage("en-IN"); show("review"); }}>English</button>
           <button type="button" lang="ta-IN" aria-pressed={language === "ta-IN"} onClick={() => { setLanguage("ta-IN"); show("review"); }}>தமிழ்</button>
-        </nav>
+        </nav></div>
+        <ol className="tour-steps">{steps.map((step,i) =>
+          <li key={step} aria-current={current === i ? "step" : undefined}>{i+1} · {step}</li>)}</ol>
         <h1 ref={heading} tabIndex={-1}>{stage === "submitted" ? copy.receipt : copy.title}</h1>
         <p className="lead">{copy.privacy}</p>
         <p className="demo-banner">{t.demoNotice}</p>
-        {stage === "review" && <div className="review-card">
-          <p>{copy.description}</p>
-          <p>{copy.location} · {copy.district}</p>
-          <p>{copy.action}</p>
+        {stage === "review" && <div className="review-card sample-grid">
+          <StreetScene />
+          <div>
+            <p>{copy.description}</p>
+            <p className="sample-address" aria-live="polite">{copy.location} · {copy.district}</p>
+            <button type="button" className="button secondary" onClick={() => setCorrected(!corrected)}>
+              {corrected ? (tamil ? "மைதானத்திற்கு மாற்றவும்" : "Restore playground") :
+                (tamil ? "பள்ளி வாசலுக்கு மாற்றவும்" : "Correct to school gate")}
+            </button>
+            <p>{copy.action}</p>
+          </div>
           <div className="actions"><button className="button primary" type="button" onClick={() => show("petition")}>{copy.review}</button></div>
         </div>}
       </div>
       {stage !== "review" && <PetitionPreview key={language} language={language} petition={petition} readOnly initiallyApproved demo />}
       {stage !== "review" && <div className="actions petition-controls">
         {stage === "petition" && <button className="button primary" type="button" onClick={simulate}>{t.simulate}</button>}
-        <button className="button secondary" type="button" onClick={() => show("review")}>{copy.restart}</button>
+        <button className="button secondary" type="button" onClick={() => { setCorrected(false); show("review"); }}>{copy.restart}</button>
       </div>}
     </div>
   </main>;

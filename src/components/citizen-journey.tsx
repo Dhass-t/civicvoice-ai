@@ -9,6 +9,7 @@ import { petitionMessages } from "../lib/petition-messages";
 import { saveNewComplaint } from "../lib/complaint-store";
 import { historyMessages } from "../lib/history-messages";
 import { replyMessages } from "../lib/reply-messages";
+import { StreetScene } from "./street-scene";
 import Link from "next/link";
 import { GuidedSpeech } from "./speech-playback";
 import { Capture, Microphone, VoiceGuide } from "./capture";
@@ -188,6 +189,8 @@ export function CitizenJourney() {
               <div>
                 <p className="eyebrow">{t.eyebrow}</p>
                 <h1 tabIndex={-1} ref={heading}>{title}</h1>
+                <p className="hero-intro">{t.intro}</p>
+                <div className="start-actions">
                 {!started && <button className="button primary quick-tamil" lang="ta-IN" type="button" onClick={() => {
                   setGuided(true);
                   setSelection("ta-IN");
@@ -195,7 +198,6 @@ export function CitizenJourney() {
                   setStarted(true);
                   go("capture");
                 }}><span aria-hidden="true">▶ 🎙</span> தமிழில் பேசுங்கள்</button>}
-                <p className="hero-intro">{t.intro}</p>
                 <button type="button" className="button primary" onClick={() => {
                   if (!started) chooseLanguage("capture");
                   else if (resume === "petition") preparePetition(language);
@@ -204,11 +206,17 @@ export function CitizenJourney() {
                   {started ? t.resume : t.start} <span aria-hidden="true">↗</span>
                 </button>
                 <button type="button" className="button secondary demo-entry" onClick={() => go("demo")}>{tracking.demo}</button>
+                </div>
               </div>
               <div className="hero-panel">
-                <span className="mic-disc"><Microphone /></span>
-                <h2>{t.panelTitle}</h2>
-                <p>{t.panelText}</p>
+                <StreetScene />
+                <div className="hero-caption">
+                  <h2>{t.panelTitle}</h2>
+                  <p>{t.panelText}</p>
+                  <Link className="tour-link" href="/demo/" prefetch={false}>
+                    {language === "ta-IN" ? "மாதிரி மனுவைப் பாருங்கள்" : "Try the guided demo"} →
+                  </Link>
+                </div>
               </div>
             </div>
             <section className="coverage" aria-labelledby="coverage-title">
