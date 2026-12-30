@@ -1,6 +1,6 @@
 # Project state
 
-- **Current stage** · Step 25 · Clean local clone of `537f878` installed 365 locked packages and passed lint, 65 tests, production export and type check. See [release checks](codex-evidence/07-deploy/release.md).
+- **Current stage** · Step 26 · Vercel configuration checked locally. Three regression gates, route and font checks and loopback archive prepared. [Runbook](docs/deployment.md). Hosted Actions and publication await authorization.
 
 Candidate `e681402` adds guided Tamil entry, commands, exclusive microphone and playback controls, and `/voice/` diagnostics. Local checks passed 62 Node tests and 19 bundled Chromium scenarios using simulated speech. The gate retained 98/100 synthetic labels and 89/89 scripted handoffs. No Tamil voice was listed in either headless desktop probe. [Android HTTPS tests](docs/real-device-testing.md) and the [physical worksheet](docs/tamil-voice-test-cases.md) are PENDING. No external deployment.
 

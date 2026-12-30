@@ -1,5 +1,11 @@
 # Automation evidence
 
+## Step 26 · release automation
+
+Parsed the workflow locally with PyYAML. Checked three triggers, read-only permissions, bundled Chromium selection, report retention and the three direct Node gate commands. The 100-case gate passed with 98 labels and 89 eligible handoffs. Both new [regression gates](../../docs/ci.md) passed. A disposable copy requiring 37 correct labels from 36 failed with a nonzero status and preserved the diagnostic JSON. The production package check ran against the clean checkout export. No remote workflow was triggered. These checks cannot establish runner availability or hosted success.
+
+## Earlier workflow
+
 The owner requested GitHub checks for installation, lint, types, unit and integration coverage, accessibility, build and classification. The existing workflow was extended with regression thresholds and diagnostic artifacts. The browser harness fixes the date and time zone for synthetic directory checks. Model and reasoning settings were unconfirmed.
 
 - Parsed workflow YAML locally and checked triggers, read-only permissions, the regression command and report retention condition.

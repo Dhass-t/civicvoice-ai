@@ -1,5 +1,9 @@
 # Production readiness · 30 December 2026
 
+See [current release checks](release.md) for the integrated candidate. Step 26 validated the static configuration against the clean checkout at `4e18303`. The packaging script checked HTML asset references, both Tamil weights, the font notice, microphone policy declarations and ZIP integrity. It packaged 40 files from the export. Header enforcement and public routes require an authorized deployment. [Release instructions](../../docs/deployment.md)
+
+## Original release preparation
+
 The owner requested Vercel preparation, a public judge experience, production checks, GitHub configuration, and local commits. Authorization to publish is pending. The checks used baseline `3f1cf7a` and deployment commit `5355502`. The existing local reply-assistance changes were included in a separate working-tree run and stayed outside the release snapshot. Model and reasoning settings were unconfirmed.
 
 | Check | Observed result |

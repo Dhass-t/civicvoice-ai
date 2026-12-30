@@ -35,11 +35,15 @@ jobs:
       - name: Complaint classification regression
         run: |
           mkdir -p test-results
-          npm run test:evaluate -- test-results/classification.json --check
+          node --experimental-strip-types evaluation/run.mjs test-results/classification.json --check
+          node --experimental-strip-types evaluation/holdout.mjs test-results/holdout.json --check
+          node --experimental-strip-types evaluation/holdout.mjs test-results/unseen.json --unseen --check
       - name: Production build
         run: npm run build
       - name: Type check with generated Next.js types
         run: npm run typecheck
+      - name: Check static routes, assets and local release archive
+        run: python scripts/package_release.py
       - name: Install browser test tools
         run: |
           python -m pip install -r tests/requirements-browser.txt
@@ -53,6 +57,8 @@ jobs:
           name: synthetic-test-reports
           path: |
             test-results/classification.json
+            test-results/holdout.json
+            test-results/unseen.json
             test-results/browser.json
           if-no-files-found: ignore
           retention-days: 7

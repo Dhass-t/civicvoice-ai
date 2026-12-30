@@ -27,3 +27,12 @@ const summary = { labels: count("correct"), rules: count("rulesCorrect"), locati
   missing: cases.filter(c => c.placeCorrect && !c.supplied).length, deadlines: count("deadline") };
 console.log(summary);
 if (process.argv[2] && !process.argv[2].startsWith("--")) writeFileSync(process.argv[2], JSON.stringify({summary, cases}, null, 2) + "\n");
+if (process.argv.includes("--check")) {
+  const floors = unseen
+    ? { labels: 20, locations: 24, missing: 17, deadlines: 4 }
+    : { labels: 32, locations: 35, missing: 21, deadlines: 6 };
+  for (const [key, minimum] of Object.entries(floors)) {
+    assert.ok(summary[key] >= minimum, `Expected at least ${minimum} matches for ${key}`);
+  }
+  assert.ok(summary.labels >= summary.rules, "Hybrid score below the rules baseline");
+}
