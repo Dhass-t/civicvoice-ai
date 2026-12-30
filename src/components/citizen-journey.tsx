@@ -159,7 +159,7 @@ export function CitizenJourney() {
 
   return (
     <>
-      <a className="skip" href="#main">{t.skip}</a>
+      <a className="skip" href="#main" tabIndex={0}>{t.skip}</a>
       <header className="site-header">
         <div className="shell header-inner">
           <button type="button" className="brand" onClick={home}>

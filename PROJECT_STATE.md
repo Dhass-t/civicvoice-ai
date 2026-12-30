@@ -1,6 +1,6 @@
 # Project state
 
-- **Current stage** · Step 26 · Vercel configuration checked locally. Three regression gates, route and font checks and loopback archive prepared. [Runbook](docs/deployment.md). Hosted Actions and publication await authorization.
+- **Current stage** · Step 27 · WebKit now focuses the skip link. Approved petitions offer a UTF-8 copy for reliable Tamil search. Focused PDF and text checks passed, along with four scenarios each on Firefox and WebKit. Final release verification in progress.
 
 Candidate `e681402` adds guided Tamil entry, commands, exclusive microphone and playback controls, and `/voice/` diagnostics. Local checks passed 62 Node tests and 19 bundled Chromium scenarios using simulated speech. The gate retained 98/100 synthetic labels and 89/89 scripted handoffs. No Tamil voice was listed in either headless desktop probe. [Android HTTPS tests](docs/real-device-testing.md) and the [physical worksheet](docs/tamil-voice-test-cases.md) are PENDING. No external deployment.
 

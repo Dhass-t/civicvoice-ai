@@ -52,6 +52,17 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
     if (article.current?.hasAttribute("data-approved")) window.print();
   }
 
+  function downloadText() {
+    if (demo || !article.current?.hasAttribute("data-approved")) return;
+    const text = article.current.innerText;
+    const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "petition.txt";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   return (
     <div className="petition-workspace">
       {!readOnly && <p className="lead petition-controls">{t.hint}</p>}
@@ -130,12 +141,15 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
             disabled={approved || saving || !canApprovePetition(petition, reviewed, playing, purpose)}
             onClick={() => setApproved(true)}><span aria-hidden="true">✓</span>{t.approve}</button>}
           {approved && <button type="button" className="button secondary" disabled={playing} onClick={print}><span aria-hidden="true">🖨</span>{t.print}</button>}
+          {approved && !demo && <button type="button" className="button secondary" disabled={playing}
+            aria-describedby="download-hint" onClick={downloadText}>{t.download}</button>}
           {onSave && <button type="button" className="button secondary" disabled={playing || saving}
             onClick={() => onSave(approved)}>{approved ? h.saveReady : h.saveDraft}</button>}
         </div>
         {onSave && <p>{h.saveHint}</p>}
         {!readOnly && <p role="status">{approved ? t.approved : ""}</p>}
         {approved && <p>{t.printHint}</p>}
+        {approved && !demo && <p id="download-hint">{t.downloadHint}</p>}
         {approved && routeId !== undefined && <SubmissionHelp language={language} petition={petition} routeId={routeId}
           demo={Boolean(demo)} print={print} />}
       </div>

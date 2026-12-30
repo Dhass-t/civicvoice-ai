@@ -65,6 +65,8 @@ def verify_petition(browser, url, tamil, artifacts):
     print_button = button("Print or save as PDF", "அச்சிடவும் அல்லது PDF ஆகச் சேமிக்கவும்")
     listen = button("Listen to petition", "மனுவைக் கேட்கவும்")
     reviewed = page.get_by_role("checkbox")
+    download = button("Download text (.txt)", "உரையைப் பதிவிறக்கவும் (.txt)")
+    expect(download).to_have_count(0)
     expect(approve).to_be_disabled()
     expect(print_button).to_have_count(0)
     expect(article.locator(".petition-address p").first).to_have_text("")
@@ -116,11 +118,20 @@ def verify_petition(browser, url, tamil, artifacts):
     expect(print_button).to_be_visible()
     page.locator("#petition-reference").fill("REF/7-43")
     expect(print_button).to_have_count(0)
+    expect(download).to_have_count(0)
     expect(reviewed).not_to_be_checked()
     reviewed.check()
     approve.click()
     print_button.click()
     page.wait_for_function("window.printCalls === 1")
+
+    with page.expect_download() as event:
+        download.click()
+    assert event.value.suggested_filename == "petition.txt"
+    text_copy = event.value.path().read_text(encoding="utf8")
+    assert "REF/7-43" in text_copy and "A&B <photo>" in text_copy
+    assert ("மாதிரி தெரு" if tamil else "Sample Street") in text_copy
+    assert ("தெருவிளக்குகள்" if tamil else "Petition regarding street lighting") in text_copy
 
     if tamil:
         assert page.evaluate("""async () => {

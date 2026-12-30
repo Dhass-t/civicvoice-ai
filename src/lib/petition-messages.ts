@@ -27,6 +27,8 @@ export const petitionMessages = {
     approve: "Approve petition",
     approved: "Petition approved for printing.",
     print: "Print or save as PDF",
+    download: "Download text (.txt)",
+    downloadHint: "For copying or searching, use the text file. Downloads stay on your device. Keep them private.",
     printHint: "Use A4 paper and turn off browser headers and footers. To download a copy, choose Save as PDF.",
   },
   "ta-IN": {
@@ -57,6 +59,8 @@ export const petitionMessages = {
     approve: "மனுவை அங்கீகரிக்கவும்",
     approved: "மனு அச்சிடுவதற்கு அங்கீகரிக்கப்பட்டுள்ளது.",
     print: "அச்சிடவும் அல்லது PDF ஆகச் சேமிக்கவும்",
+    download: "உரையைப் பதிவிறக்கவும் (.txt)",
+    downloadHint: "நகலெடுக்க அல்லது தேட உரைக் கோப்பைப் பயன்படுத்தவும். பதிவிறக்கிய கோப்பை உங்கள் சாதனத்தில் பாதுகாப்பாக வைக்கவும்.",
     printHint: "A4 தாளைத் தேர்ந்தெடுத்து, உலாவியின் தலைப்பு மற்றும் அடிக்குறிப்புகளை முடக்கவும். பதிவிறக்க PDF ஆகச் சேமிக்கவும்.",
   },
 } as const;
