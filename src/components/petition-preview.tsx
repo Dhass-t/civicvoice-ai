@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { messages } from "../lib/messages";
+import { validLocation } from "../lib/location";
 import type { Language } from "../lib/draft";
 import { canApprovePetition, evidenceItems, formatPetitionDate, petitionFields, type Petition } from "../lib/petition";
 import { petitionMessages } from "../lib/petition-messages";
@@ -8,7 +10,7 @@ import { historyMessages } from "../lib/history-messages";
 import { SpeechPlayback } from "./speech-playback";
 import { SubmissionHelp } from "./submission-help";
 
-export function PetitionPreview({ language, petition, update, onSave, saving, readOnly, initiallyApproved, demo, routeId }: {
+export function PetitionPreview({ language, petition, update, onSave, saving, readOnly, initiallyApproved, demo, routeId, localVoiceOnly, purpose = "complaint" }: {
   language: Language;
   petition: Petition;
   update?: (value: Petition) => void;
@@ -18,9 +20,13 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
   initiallyApproved?: boolean;
   demo?: boolean;
   routeId?: string;
+  localVoiceOnly?: boolean;
+  purpose?: "complaint" | "reply";
 }) {
   const [reviewed, setReviewed] = useState(false);
-  const [approved, setApproved] = useState(Boolean(initiallyApproved));
+  const locationError = purpose === "complaint" && !validLocation(petition.location);
+  const [approval, setApproved] = useState(Boolean(initiallyApproved));
+  const approved = approval && !locationError;
   const [playing, setPlaying] = useState(false);
   const article = useRef<HTMLElement>(null);
   const t = petitionMessages[language];
@@ -57,6 +63,8 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
             const props = {
               id: `petition-${field}`,
               value: petition[field],
+              "aria-invalid": field === "location" && locationError,
+              "aria-describedby": field === "location" && locationError ? "petition-location-error" : undefined,
               onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
                 setReviewed(false);
                 setApproved(false);
@@ -106,8 +114,9 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
         </div>
       </article>
       <div className="petition-controls">
-        <SpeechPlayback language={language} onBusy={setPlaying}
+        <SpeechPlayback language={language} onBusy={setPlaying} localOnly={localVoiceOnly}
           readings={[{ id: "petition", label: t.listen, text: reading }]} />
+        {locationError && <p role="alert" id="petition-location-error" className="error">{messages[language].locationHelp}</p>}
         {!readOnly && <><label className="petition-reviewed">
           <input type="checkbox" checked={reviewed} disabled={playing}
             onChange={event => { setReviewed(event.target.checked); setApproved(false); }} />
@@ -117,7 +126,7 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
         {petition.date && !date && <p className="error">{t.invalidDate}</p>}</>}
         <div className="actions">
           {!readOnly && <button type="button" className="button primary"
-            disabled={approved || saving || !canApprovePetition(petition, reviewed, playing)}
+            disabled={approved || saving || !canApprovePetition(petition, reviewed, playing, purpose)}
             onClick={() => setApproved(true)}>{t.approve}</button>}
           {approved && <button type="button" className="button secondary" disabled={playing} onClick={print}>{t.print}</button>}
           {onSave && <button type="button" className="button secondary" disabled={playing || saving}

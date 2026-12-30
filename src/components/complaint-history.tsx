@@ -8,13 +8,15 @@ import {
 import { changeSavedComplaint, listComplaints, saveNewComplaint, StaleComplaint } from "../lib/complaint-store";
 import { emptyDraft, type Language } from "../lib/draft";
 import { historyMessages } from "../lib/history-messages";
+import { replyMessages } from "../lib/reply-messages";
 import { createPetition, formatPetitionDate, petitionDate, retainedRoute } from "../lib/petition";
 import { PetitionPreview } from "./petition-preview";
 
-export function ComplaintHistory({ language, mode, initialId = "" }: {
+export function ComplaintHistory({ language, mode, initialId = "", openReply }: {
   language: Language;
   mode: Mode;
   initialId?: string;
+  openReply: (id: string) => void;
 }) {
   const t = historyMessages[language];
   const [records, setRecords] = useState<ComplaintRecord[]>();
@@ -102,6 +104,7 @@ export function ComplaintHistory({ language, mode, initialId = "" }: {
       </div>
       {record ? <RecordDetails key={`${record.id}-${record.revision}`} record={record} language={language}
         today={today} busy={busy || error === "stale"} update={update} remove={remove}
+        openReply={() => openReply(record.id)}
         close={() => { setError(""); setSelected(""); }} /> : (
         <div className="history-controls">
           {demo && <button type="button" className="button primary" disabled={busy || !records} onClick={createSample}>{t.newDemo}</button>}
@@ -123,7 +126,7 @@ export function ComplaintHistory({ language, mode, initialId = "" }: {
   );
 }
 
-function RecordDetails({ record, language, today, busy, close, update, remove }: {
+function RecordDetails({ record, language, today, busy, close, update, remove, openReply }: {
   record: ComplaintRecord;
   language: Language;
   today: string;
@@ -131,6 +134,7 @@ function RecordDetails({ record, language, today, busy, close, update, remove }:
   close: () => void;
   update: (action: HistoryAction) => void;
   remove: () => void;
+  openReply: () => void;
 }) {
   const [view, setView] = useState<"status" | "saved" | "edit" | "followUp">("status");
   const [petition, setPetition] = useState(record.petition);
@@ -180,6 +184,8 @@ function RecordDetails({ record, language, today, busy, close, update, remove }:
         }}>{t.edit}</button>}
         {record.submission && record.status !== "resolved" && <button type="button" className="button secondary"
           onClick={prepareFollowUp}>{t.followUp}</button>}
+        {record.submission && !demo && <button type="button" className="button secondary"
+          onClick={openReply}>{replyMessages[language].nav}</button>}
       </div>
       {record.status === "ready" && <ReportForm demo={demo} busy={busy} language={language} update={update} />}
       {record.submission && <TrackingForms record={record} busy={busy} language={language} update={update} />}

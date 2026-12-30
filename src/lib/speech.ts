@@ -128,9 +128,10 @@ export function playbackProvider(browser: PlaybackBrowser) {
   if (!engine || !Utterance) return null;
 
   return {
-    voice(language: Language) {
+    voice(language: Language, localOnly = false) {
       const base = language.split("-")[0];
-      const matches = engine.getVoices().filter((voice) => voice.lang.toLowerCase().split(/[-_]/)[0] === base);
+      const matches = engine.getVoices().filter((voice) => voice.lang.toLowerCase().split(/[-_]/)[0] === base &&
+        (!localOnly || voice.localService));
       const exact = (voice: SpeechSynthesisVoice) => voice.lang.toLowerCase().replace("_", "-") === language.toLowerCase();
       return matches.find((voice) => voice.localService && exact(voice))
         ?? matches.find((voice) => voice.localService)

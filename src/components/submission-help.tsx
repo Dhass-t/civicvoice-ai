@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Language } from "../lib/draft";
 import { historyMessages } from "../lib/history-messages";
 import type { Petition } from "../lib/petition";
-import { handoff } from "../lib/routing";
+import { handoff, jurisdiction } from "../lib/routing";
 import { complaintEmail, composerUrl } from "../lib/submission";
 
 export function SubmissionHelp({ language, petition, routeId, demo, print }: {
@@ -15,7 +15,9 @@ export function SubmissionHelp({ language, petition, routeId, demo, print }: {
   print: () => void;
 }) {
   const t = historyMessages[language];
-  const channel = handoff(routeId);
+  // Recheck older saved petitions before exposing their stored channel.
+  const area = jurisdiction({ ...petition, authority: petition.recipient });
+  const channel = area === "supported" ? handoff(routeId) : undefined;
   const [email, setEmail] = useState<ReturnType<typeof complaintEmail>>();
   const [open, setOpen] = useState(false);
   const recipient = demo ? "practice@example.invalid" : channel?.email?.address;

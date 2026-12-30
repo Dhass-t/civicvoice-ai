@@ -1,3 +1,6 @@
+import { jurisdiction } from "./jurisdiction.ts";
+import { validLocation } from "./location.ts";
+
 export type Language = "en-IN" | "ta-IN";
 const signals = {
   water: /\b(?:drinking water|water supply|tap water|no water(?!\s+(?:in|from|inside)\s+(?:(?:the|a|this)\s+)?vending machine\b)|(?:public|municipal) standpipes?|water (?:varala|varla|illa)|kudineer|thanni(?:r)? (?:varala|illa)|thanneer)\b|குடி\s*நீர்|தண்ணீர்|தண்ணி வர|குழாய் நீர்/i,
@@ -15,7 +18,7 @@ export const emptyDraft: Draft = {
   service: "", duration: "", reference: "", action: "",
 };
 export function missingFields(draft: Draft) {
-  return (["description", "location", "category"] as const).filter(field => !draft[field].trim());
+  return (["description", "location", "category"] as const).filter(field => field === "location" ? !validLocation(draft.location) : !draft[field].trim());
 }
 
 export function classify(text: string) {
@@ -33,13 +36,10 @@ function locationFrom(text: string) {
   if (/(?:\blocation|இடம்)\s*[:\-]/iu.test(text)) {
     return span(text, /(?:\blocation|இடம்)\s*[:\-]\s*([^,.;!?\n]{2,100})(?=[,.;!?\n]|$)/giu);
   }
-  const temporal = /^(?:(?:the |last |this |next )?(?:morning|afternoon|evening|night|noon|midnight|dawn|dusk|weekend|\p{N}+\s+(?:hours?|days?|weeks?))|(?:the )?last (?:hour|day|week|month)|(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\s+(?:morning|afternoon|evening|night))?|\d{1,2}(?::\d{2})?\s*(?:am|pm))$/iu;
-  const candidates = [...text.matchAll(/\b(?:at|near|on|in)\s+([^,.;!?\n]{2,100}?)(?=\s+(?:for|since|in|at|has|is|was|with|please|streetlights?|garbage|potholes?|drainage|no water)\b|[,.;!?\n]|$)/giu)]
+  const candidates = [...text.matchAll(/\b(?:at|near|on|in)\s+([^,.;!?\n]{2,100}?)(?=\s+(?:for|since|in|at|near|has|is|was|with|please|streetlights?|garbage|potholes?|drainage|no water)\b|[,.;!?\n]|$)/giu)]
     .map(match => match[1].trim()
-      .replace(/\s+on\s+(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\s+(?:morning|afternoon|evening|night))?$/i, "")
-      .replace(/^(\d{1,2}(?::\d{2})?\s*(?:am|pm))\s+(?:yesterday|today|tomorrow)$/i, "$1"))
-    .filter(value => !temporal.test(value.replace(/\s+(?:yesterday|today|tomorrow)$/i, '')) &&
-      !/^(?:(?:a|the|this)\s+)?vending machine$/i.test(value) && !/district|மாவட்ட|corporation|^a row$/i.test(value));
+      .replace(/\s+on\s+(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\s+(?:morning|afternoon|evening|night))?$/i, ""))
+    .filter(validLocation);
   const distinct = new Set(candidates);
   if (distinct.size) return distinct.size === 1 ? candidates[0] : "";
   return span(text, /([\p{L}\p{M}\d]+(?:\s+[\p{L}\p{M}\d]+)?\s+(?:நகரில்|(?:தெரு|நகர்|சாலை|ரோடு|road|street|nagar)(?=வில்|யில்|ல்|இல்| la\b| அருகில்)))/giu);
@@ -48,11 +48,12 @@ function locationFrom(text: string) {
 export function extract(raw: string): Draft {
   const text = raw.trim().normalize();
   const { matches } = classify(text);
+  const location = locationFrom(text);
   const labelledDistrict = span(text, /(?:district|மாவட்டம்)\s*:\s*([\p{L}\p{M}]+)/giu);
   const district = span(text, /([\p{L}\p{M}]+)\s+(?:district\b|மாவட்ட)(?!\s*:|ம்\s*:)/giu);
   return {
     ...emptyDraft, description: raw.trim(), category: matches.length === 1 ? matches[0] : "",
-    location: locationFrom(text),
+    location: validLocation(location) ? location : "",
     district: labelledDistrict && district && district !== labelledDistrict ? "" : labelledDistrict || district,
     authority: span(text, /(\bGreater Chennai Corporation\b|\bChennai Corporation\b|\bGCC\b|பெருநகர சென்னை மாநகராட்சி|[\p{L}\p{M}]+ மாநகராட்சி|[\p{L}\p{M}]+ (?:municipality|panchayat|corporation))/giu),
     duration: span(text, /((?:\d+|one|two|three|four|five|oru|rendu|moonu|ஒரு|இரண்டு|மூன்று|நான்கு|ஐந்து)\s*(?:days?\b|weeks?\b|months?\b|hours?\b|naal|நாட்களாக|நாட்கள்|நாள்|வாரமாக|மாதமாக)|since (?:yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|நேற்று முதல்)/giu),
@@ -78,11 +79,11 @@ export type Event = { type: "answer"; value: string } | { type: "edit"; field: F
 
 export function advance(state: Conversation, event: Event): Conversation {
   if (event.type === "edit") return { ...state, phase: "ask", field: event.field };
-  if (event.type === "confirm") return state.phase === "review" ? { ...state, phase: "confirmed" } : state;
+  if (event.type === "confirm") return state.phase === "review" && !missingFields(state.draft).length ? { ...state, phase: "confirmed" } : state;
   if (state.phase !== "ask") return state;
   const field = state.field;
   const value = event.value.trim();
-  if (!value && (field === "description" || field === "location")) return state;
+  if ((field === "description" && !value) || (field === "location" && !validLocation(value))) return state;
   if (field === "category" && !categories.includes(value)) return state;
   if (field === "service" && value && !services(state.draft.category).includes(value)) return state;
   let draft = { ...state.draft, [field]: value };
@@ -97,6 +98,6 @@ export function advance(state: Conversation, event: Event): Conversation {
     skipped = skipped.filter(key => key !== "service");
   }
   const next = fields.find(key => !draft[key] && !skipped.includes(key) &&
-    (key !== "service" || services(draft.category).length > 0));
+    (key !== "service" || (services(draft.category).length > 0 && jurisdiction(draft) !== "unsupported")));
   return next ? { phase: "ask", field: next, draft, skipped } : { phase: "review", draft, skipped };
 }

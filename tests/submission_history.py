@@ -192,6 +192,13 @@ def exercise_personal_report(page):
     button(page, "Save acknowledgement").click()
     status(page, "Acknowledged")
     expect(page.get_by_text("Acknowledgement number entered by you.", exact=False)).to_be_visible()
+    page.locator(".history-controls").get_by_role("button", name="Understand a reply", exact=True).click()
+    page.get_by_label("Reply text", exact=True).fill("Reference: DIFFERENT-VERIFY-456")
+    button(page, "Check reply text").click()
+    expect(page.locator("blockquote")).to_have_text("Reference: DIFFERENT-VERIFY-456")
+    button(page, "← Back").click()
+    status(page, "Acknowledged")
+    expect(page.get_by_label("Acknowledgement number", exact=True)).to_have_value("SAMPLE-123")
 
 
 def verify_submission_history(browser, url):

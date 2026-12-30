@@ -100,6 +100,8 @@ test("voice choice prefers a local language match, then an exact remote match", 
   const remote = { lang: "ta-IN", localService: false };
   assert.equal(speaker([remote, local]).provider.voice("ta-IN"), local);
   assert.equal(speaker([remote]).provider.voice("ta-IN"), remote);
+  assert.equal(speaker([remote]).provider.voice("ta-IN", true), undefined);
+  assert.equal(speaker([remote, local]).provider.voice("ta-IN", true), local);
   assert.equal(speaker([remote]).provider.voice("en-IN"), undefined);
 });
 

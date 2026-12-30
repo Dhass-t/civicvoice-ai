@@ -127,14 +127,26 @@ dd { white-space: pre-wrap; overflow-wrap: anywhere; }
 .saved-list > li { border-bottom: 1px solid var(--line); padding-block: .8rem; }
 .handoff a:not(.button) { color: var(--teal); text-decoration: underline; }
 .email-fields { margin-top: .75rem; }
+.reply-journey { max-width: 68rem; }
+.reply-workspace :is(.fields, .petition-workspace) { max-width: 49rem; }
+.reply-columns { display: grid; gap: 1rem; align-items: start; }
+.reply-columns > section { min-width: 0; overflow-wrap: anywhere; }
+.reply-columns > section > h2 { margin-bottom: .6rem; }
+.reply-findings > li { border-top: 1px solid var(--line); padding-block: .85rem; }
+.reply-findings h3 { font-weight: 650; }
+.reply-findings figure { border-inline-start: 3px solid var(--teal); margin-block: .65rem; padding-inline-start: .7rem; }
+.reply-findings figcaption { font-size: .95rem; font-weight: 600; color: var(--slate); }
+.reply-original, .reply-findings blockquote { white-space: pre-wrap; }
+.reply-draft-action { margin-top: .75rem; }
 
 @page { size: A4 portrait; margin: 20mm; }
 
 @media print {
   body:has(.petition-journey) { background: white; }
   body:has(.petition-journey) > :not(main),
-  .petition-journey > :not(.petition-workspace, .history-workspace),
+  .petition-journey > :not(.petition-workspace, .history-workspace, .reply-workspace),
   .history-controls,
+  .reply-controls,
   .petition-controls,
   .petition-paper:not([data-approved]) { display: none !important; }
   main:has(.petition-journey), .petition-journey {
@@ -143,7 +155,7 @@ dd { white-space: pre-wrap; overflow-wrap: anywhere; }
     margin: 0;
     padding: 0;
   }
-  .petition-workspace { display: block; }
+  .petition-workspace, .reply-workspace .petition-workspace { display: block; max-width: none; }
   .petition-paper {
     padding: 0;
     border: 0;
@@ -160,6 +172,7 @@ dd { white-space: pre-wrap; overflow-wrap: anywhere; }
   .hero { grid-template-columns: 1.15fr 1fr; }
   .hero-panel { min-height: 23rem; }
   .fields > .button { justify-self: start; }
+  .reply-columns { grid-template-columns: 1.2fr 1fr; }
 }
 @media (max-width: 479px) {
   .demo-entry { margin-inline-start: 0; margin-top: .75rem; }

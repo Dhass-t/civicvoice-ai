@@ -1,3 +1,4 @@
+import { validLocation } from "./location.ts";
 import type { Conversation, Language } from "./draft";
 
 export const petitionFields = [
@@ -66,7 +67,8 @@ export function evidenceItems(text: string) {
   return text.split(/\r?\n/).map(item => item.trim()).filter(Boolean);
 }
 
-export function canApprovePetition(petition: Petition, reviewed: boolean, playing: boolean) {
-  return reviewed && !playing && Boolean(petition.subject.trim() && petition.description.trim())
+export function canApprovePetition(petition: Petition, reviewed: boolean, playing: boolean, purpose: "complaint" | "reply" = "complaint") {
+  return reviewed && !playing && (purpose === "reply" || validLocation(petition.location))
+    && Boolean(petition.subject.trim() && petition.description.trim())
     && (!petition.date || Boolean(formatPetitionDate(petition.date, "en-IN")));
 }

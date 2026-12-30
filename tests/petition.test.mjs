@@ -31,7 +31,9 @@ test("Tamil template preserves multiline facts, long content and special charact
 });
 
 test("approval requires review, a subject and description, and idle playback", () => {
-  const petition = createPetition(confirmed({ description: "Lamp out", category: "lights" }), "en-IN", date);
+  const incomplete = createPetition(confirmed({ description: "Lamp out", category: "lights" }), "en-IN", date);
+  assert.equal(canApprovePetition(incomplete, true, false), false);
+  const petition = { ...incomplete, location: "Sample Street" };
   assert.equal(canApprovePetition(petition, true, false), true);
   assert.equal(canApprovePetition(petition, false, false), false);
   assert.equal(canApprovePetition(petition, true, true), false);

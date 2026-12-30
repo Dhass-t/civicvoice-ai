@@ -69,6 +69,61 @@ def missing_location(browser, url):
         page.close()
 
 
+def location_and_jurisdiction(browser, url):
+    page = local_page(browser, url)
+    try:
+        start(page, url)
+        enter(page, "description", "A streetlight failed in the rain.")
+        expect(page.locator("#location")).to_have_value("")
+        enter(page, "location", "heavy rain")
+        expect(page.locator("#location")).to_be_focused()
+        expect(page.locator("#location")).to_have_attribute("aria-describedby", "location-error")
+        enter(page, "location", "Sample Road")
+        enter(page, "district", "Bengaluru")
+        enter(page, "authority", "BBMP")
+        expect(button(page, "Greater Chennai Corporation service")).to_have_count(0)
+        expect(page.locator("#duration")).to_be_visible()
+        for _ in range(3):
+            button(page, "Skip or clear this answer").click()
+        button(page, "These details are correct").click()
+        expect(page.get_by_text("outside our Tamil Nadu directory", exact=False)).to_be_visible()
+        expect(page.locator(".voice-panel a")).to_have_count(0)
+        button(page, "Prepare petition").click()
+        page.locator("summary").click()
+        page.locator("#petition-location").fill("yesterday")
+        page.get_by_role("checkbox").check()
+        expect(button(page, "Approve petition")).to_be_disabled()
+        expect(page.locator("#petition-location-error")).to_be_visible()
+        page.locator("#petition-location").fill("Sample Road")
+        approve(page)
+        expect(button(page, "Print or save as PDF")).to_be_visible()
+        expect(button(page, "Prepare email")).to_have_count(0)
+        expect(page.locator(".handoff a")).to_have_count(0)
+    finally:
+        page.close()
+
+
+def reply_instructions(browser, url):
+    page = local_page(browser, url)
+    try:
+        page.goto(url)
+        button(page, "Understand a reply").click()
+        source = ("Your complaint has been rejected.\nPlease appeal within 10 days.\n"
+                  "Please submit the address proof by 5 January 2027, not the original.")
+        page.locator("#reply-text").fill(source)
+        button(page, "Check reply text").click()
+        assert page.locator(".reply-original").text_content() == source
+        for title in ["Rejection mentioned", "Appeal instructions", "Requested action", "Possible document request"]:
+            expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
+        expect(page.get_by_role("heading", name="Possible deadline")).to_have_count(2)
+        page.get_by_role("checkbox", name="Include in follow-up · Please appeal within 10 days.", exact=True).check()
+        button(page, "Generate follow-up draft").click()
+        expect(page.get_by_role("article")).to_contain_text("Please appeal within 10 days.")
+        expect(page.get_by_role("article")).not_to_contain_text("address proof")
+    finally:
+        page.close()
+
+
 def conflicting_operator(browser, url):
     page = local_page(browser, url)
     try:
@@ -365,6 +420,8 @@ def main():
         "tamil_pdf": lambda browser, url: verify_petition(browser, url, True, artifacts),
         "submission_and_history": verify_submission_history,
         "missing_location": missing_location,
+        "location_and_jurisdiction": location_and_jurisdiction,
+        "reply_instructions": reply_instructions,
         "conflicting_operator": conflicting_operator,
         "microphone_permission_denied": microphone_error,
         "storage_denied": inaccessible_storage,

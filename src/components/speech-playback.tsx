@@ -7,11 +7,12 @@ import { playbackProvider, type PlaybackEvent } from "../lib/speech";
 
 type Reading = { id: string; label: string; text: string };
 
-export function SpeechPlayback({ language, readings, disabled, onBusy }: {
+export function SpeechPlayback({ language, readings, disabled, onBusy, localOnly = false }: {
   language: Language;
   readings: Reading[];
   disabled?: boolean;
   onBusy?: (busy: boolean) => void;
+  localOnly?: boolean;
 }) {
   const t = messages[language];
   const [voice, setVoice] = useState<SpeechSynthesisVoice>();
@@ -23,7 +24,7 @@ export function SpeechPlayback({ language, readings, disabled, onBusy }: {
 
   useEffect(() => {
     const provider = playbackProvider(window);
-    const refresh = () => setVoice(provider?.voice(language));
+    const refresh = () => setVoice(provider?.voice(language, localOnly));
     const removeListener = provider?.onVoicesChanged(refresh);
     const initial = window.setTimeout(refresh, 0);
     return () => {
@@ -31,11 +32,11 @@ export function SpeechPlayback({ language, readings, disabled, onBusy }: {
       removeListener?.();
       stopPlayback.current?.();
     };
-  }, [language]);
+  }, [language, localOnly]);
 
   function play(reading: Reading) {
     const provider = playbackProvider(window);
-    if (!provider || !voice || !reading.text.trim() || stopPlayback.current) return;
+    if (!provider || !voice || (localOnly && !voice.localService) || !reading.text.trim() || stopPlayback.current) return;
     setLastRead(reading.id);
     setStatus("starting");
     onBusy?.(true);
@@ -68,7 +69,7 @@ export function SpeechPlayback({ language, readings, disabled, onBusy }: {
 
   return (
     <div className="speech-playback">
-      <p>{voice ? (voice.localService ? t.localVoice : t.remoteVoice) : t.noVoice}</p>
+      <p>{voice ? (voice.localService ? t.localVoice : t.remoteVoice) : localOnly ? t.noLocalVoice : t.noVoice}</p>
       <div className="actions">
         {readings.map((reading) => (
           <button key={reading.id} className="button secondary" type="button"

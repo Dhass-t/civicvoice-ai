@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { validLocation } from "../lib/location";
 import { type Field, type Language } from "../lib/draft";
 import { messages } from "../lib/messages";
 import { recognitionProvider, type RecognitionEvent } from "../lib/speech";
@@ -29,6 +30,7 @@ export function Capture({ language, field, prompt, value, update, answer }: {
   const [error, setError] = useState<AudioError>();
   const [playbackBusy, setPlaybackBusy] = useState(false);
   const [validated, setValidated] = useState(false);
+  const invalid = !value.trim() || (field === "location" && !validLocation(value));
   const required = field === "description" || field === "location";
   const active = audio === "waiting" || audio === "recording" || audio === "processing";
   const form = useRef<HTMLFormElement>(null);
@@ -104,7 +106,7 @@ export function Capture({ language, field, prompt, value, update, answer }: {
       <form ref={form} className="fields" noValidate onSubmit={(event) => {
         event.preventDefault();
         if (active) return;
-        if (!value.trim()) {
+        if (invalid) {
           setValidated(true);
           form.current?.querySelector("textarea")?.focus();
         } else answer(value);
@@ -112,11 +114,13 @@ export function Capture({ language, field, prompt, value, update, answer }: {
         <div>
           <label htmlFor={field}>{t[field]}</label>
           <textarea id={field} value={value} required={required} readOnly={active} maxLength={3000}
-            aria-invalid={validated && !value.trim()}
-            aria-describedby={validated && !value.trim() ? `${field}-error` : undefined}
+            aria-invalid={validated && invalid}
+            aria-describedby={validated && invalid ? `${field}-error` : undefined}
             rows={field === "description" ? 4 : 2}
             onChange={event => update(event.target.value)} />
-          {validated && !value.trim() && <p id={`${field}-error`} role="alert" className="error">{t.fieldRequired}</p>}
+          {validated && invalid && <p id={`${field}-error`} role="alert" className="error">
+            {field === "location" && value.trim() ? t.locationHelp : t.fieldRequired}
+          </p>}
         </div>
         <button className="button primary" disabled={active}>{t.next}</button>
         {!required && <button type="button" className="button secondary" disabled={active}
