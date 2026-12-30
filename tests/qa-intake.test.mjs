@@ -9,10 +9,18 @@ const answer = (state, value) => advance(state, { type: "answer", value });
 const confirm = state => advance(state, { type: "confirm" });
 
 test("temporal phrases do not fill location, while street names can include a weekday", () => {
-  for (const phrase of ["on Wednesday night", "at midnight", "at 7:30 pm", "in the last week"]) {
+  for (const phrase of ["on Wednesday night", "at midnight", "at 7:30 pm", "in the last week", "in the evening yesterday"]) {
     assert.equal(extract(`A street lamp flickered ${phrase}.`).location, "", phrase);
   }
   assert.equal(extract("A street lamp flickered on Friday Street.").location, "Friday Street");
+});
+
+test("a vending machine alone establishes neither municipal supply nor a street address", () => {
+  const draft = extract("There is no water in the vending machine.");
+  assert.equal(draft.category, "");
+  assert.equal(draft.location, "");
+  assert.equal(classify("No water from a vending machine. Our tap water also stopped.").outcome, "water");
+  assert.equal(extract("No water near the vending machine on Hill Street.").category, "water");
 });
 
 test("explicit English and Tamil location labels override incidental mentions and conflicting labels stay blank", () => {

@@ -1,6 +1,6 @@
 export type Language = "en-IN" | "ta-IN";
 const signals = {
-  water: /\b(?:drinking water|water supply|tap water|no water|(?:public|municipal) standpipes?|water (?:varala|varla|illa)|kudineer|thanni(?:r)? (?:varala|illa)|thanneer)\b|குடி\s*நீர்|தண்ணீர்|தண்ணி வர|குழாய் நீர்/i,
+  water: /\b(?:drinking water|water supply|tap water|no water(?!\s+(?:in|from|inside)\s+(?:(?:the|a|this)\s+)?vending machine\b)|(?:public|municipal) standpipes?|water (?:varala|varla|illa)|kudineer|thanni(?:r)? (?:varala|illa)|thanneer)\b|குடி\s*நீர்|தண்ணீர்|தண்ணி வர|குழாய் நீர்/i,
   lights: /\b(?:street[ -]?(?:lights?|lamps?)|theru (?:vilakku|lights?)|lamp post)\b|தெரு\s*விளக்|தெரு\s*லைட்|விளக்குக் கம்பம்/i,
   roads: /\b(?:pot[ -]?holes?|(?:broken|damaged|bad|repair the) roads?|road (?:has cracks|is broken|repair|damage[d]?|broken|is damaged|mosam|la kuzhi)|(?:asphalt|tarmac) (?:is (?:peeling|crumbling)|has (?:sunk|cracked))|salai pazhuthu)\b|சாலை.{0,18}(?:pothole|குழி|பள்ளம்|சேத|மோச|பழுது|சீரமை)|ரோடு.{0,15}(?:குண்டு|குழி|மோச)|குண்டும் குழியும்/i,
   garbage: /\b(?:garbage|rubbish|trash|waste collection|dustbins?|kupp(?:ai|a|ei))\b|குப்பை|திடக்கழிவு|கழிவுத்?\s*தொட்டி/i,
@@ -38,7 +38,8 @@ function locationFrom(text: string) {
     .map(match => match[1].trim()
       .replace(/\s+on\s+(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\s+(?:morning|afternoon|evening|night))?$/i, "")
       .replace(/^(\d{1,2}(?::\d{2})?\s*(?:am|pm))\s+(?:yesterday|today|tomorrow)$/i, "$1"))
-    .filter(value => !temporal.test(value) && !/district|மாவட்ட|corporation|^a row$/i.test(value));
+    .filter(value => !temporal.test(value.replace(/\s+(?:yesterday|today|tomorrow)$/i, '')) &&
+      !/^(?:(?:a|the|this)\s+)?vending machine$/i.test(value) && !/district|மாவட்ட|corporation|^a row$/i.test(value));
   const distinct = new Set(candidates);
   if (distinct.size) return distinct.size === 1 ? candidates[0] : "";
   return span(text, /([\p{L}\p{M}\d]+(?:\s+[\p{L}\p{M}\d]+)?\s+(?:நகரில்|(?:தெரு|நகர்|சாலை|ரோடு|road|street|nagar)(?=வில்|யில்|ல்|இல்| la\b| அருகில்)))/giu);

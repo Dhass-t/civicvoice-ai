@@ -86,6 +86,63 @@ def conflicting_operator(browser, url):
         page.close()
 
 
+def tamil_zero_typing(browser, url):
+    """Synthetic recognizer responses only. Never opens a microphone."""
+    page = local_page(browser, url, 390)
+    try:
+        page.add_init_script("""
+            window.SpeechRecognition = class {
+                start() {
+                    if (this.lang !== 'ta-IN') throw Error('Unexpected locale');
+                    this.onstart?.();
+                    const transcript = window.mockAnswer;
+                    setTimeout(() => this.onresult?.({results: [[{transcript}]]}), 10);
+                }
+                abort() {}
+            };
+        """)
+        page.goto(url)
+        button(page, "Start a complaint").click()
+        page.get_by_role("radio", name="தமிழ்").check()
+        button(page, "Continue").click()
+
+        def dictate(field, answer, retry=False):
+            page.evaluate("answer => { window.mockAnswer = answer; }", answer)
+            button(page, "மீண்டும் பதிவு செய்யவும்" if retry else "பதிவைத் தொடங்கவும்").click()
+            expect(page.locator("#" + field)).to_have_value(answer)
+
+        def proceed():
+            button(page, "தொடரவும்").click()
+
+        dictate("description", "தெருவிளக்கு எரியவில்லை")
+        proceed()
+        dictate("location", "மாதிரி தெரு")
+        dictate("location", "மாதிரி தெரு பள்ளி அருகில்", retry=True)
+        proceed()
+        dictate("district", "சென்னை")
+        proceed()
+        dictate("authority", "பெருநகர சென்னை மாநகராட்சி")
+        proceed()
+        button(page, "பெருநகர சென்னை மாநகராட்சி சேவை").click()
+        dictate("duration", "மூன்று நாட்களாக")
+        proceed()
+        button(page, "தவிர்க்கவும் அல்லது பதிலை நீக்கவும்").click()
+        dictate("action", "தெருவிளக்கை சரிசெய்யவும்")
+        proceed()
+        expect(button(page, "மனு தயாரிக்கவும்")).to_have_count(0)
+        button(page, "இந்த விவரங்கள் சரியானவை").click()
+        expect(page.locator(".voice-panel strong")).to_contain_text("1913")
+        button(page, "மனு தயாரிக்கவும்").click()
+        article = page.get_by_role("article")
+        expect(article).to_contain_text("மாதிரி தெரு பள்ளி அருகில்")
+        expect(article).to_contain_text("தெருவிளக்கை சரிசெய்யவும்")
+        page.get_by_role("checkbox").check()
+        button(page, "மனுவை அங்கீகரிக்கவும்").click()
+        expect(button(page, "அச்சிடவும் அல்லது PDF ஆகச் சேமிக்கவும்")).to_be_visible()
+    finally:
+        page.close()
+
+
 def microphone_error(browser, url):
     page = local_page(browser, url)
     try:
@@ -300,6 +357,7 @@ def main():
     artifacts.mkdir(parents=True, exist_ok=True)
     checks = {
         "judge_demo": judge_demo,
+        "tamil_zero_typing_mock": tamil_zero_typing,
         "insecure_microphone_fallback": insecure_microphone_fallback,
         "revised_petition": revised_petition,
         "expired_history": expired_history,
