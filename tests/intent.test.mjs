@@ -21,6 +21,7 @@ test("multiple learned signals require clarification and negated clauses are exc
 });
 
 test("new landmark, colloquial duration and request cues retain the source", () => {
+  assert.equal(extract("Bins full and street la kuppai").location, "");
   assert.equal(extract("Blocked drain opposite West School").location, "West School");
   assert.equal(extract("மூணு நாளா குப்பை").duration, "மூணு நாளா");
   assert.equal(analyseReply("Kindly attach identity proof within 8 days.").findings[1].value,"within 8 days");

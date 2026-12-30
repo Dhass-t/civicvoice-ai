@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import * as draft from "../src/lib/draft.ts";
 import { analyseReply } from "../src/lib/reply.ts";
 
-const rows = readFileSync(new URL("./holdout.tsv", import.meta.url), "utf8").trim().split(/\r?\n/);
-assert.equal(rows.length, 42);
+const unseen = process.argv.includes("--unseen");
+const rows = readFileSync(new URL(unseen ? "./unseen.tsv" : "./holdout.tsv", import.meta.url), "utf8").trim().split(/\r?\n/);
+assert.equal(rows.length, unseen ? 28 : 42);
 const seen = new Set();
 const cases = rows.map((line, index) => {
   const [language, label, target, text] = line.split("|");
@@ -25,4 +26,4 @@ const count = prop => cases.filter(c => c[prop]).length;
 const summary = { labels: count("correct"), rules: count("rulesCorrect"), locations: count("placeCorrect"),
   missing: cases.filter(c => c.placeCorrect && !c.supplied).length, deadlines: count("deadline") };
 console.log(summary);
-if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify({summary, cases}, null, 2) + "\n");
+if (process.argv[2] && !process.argv[2].startsWith("--")) writeFileSync(process.argv[2], JSON.stringify({summary, cases}, null, 2) + "\n");

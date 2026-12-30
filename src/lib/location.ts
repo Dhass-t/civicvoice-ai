@@ -6,6 +6,7 @@ const numbered = /\b(?:nh|sh|ward|sector|plot|door|pole)\s*[-–]?\s*\d+|(?:வ�
 
 export function validLocation(raw: string) {
   const text = raw.normalize().trim().replace(/\s+/gu, " ");
+  if (/\b(?:and|but|or)\s+(?:road|street|lane|park)$/iu.test(text)) return false;
   if (namedArea.test(text) || numbered.test(text)) return true;
   const cues = [...text.matchAll(new RegExp(place, "giu"))];
   const last = cues.at(-1);

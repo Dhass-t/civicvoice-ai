@@ -1,0 +1,299 @@
+{
+  "summary": {
+    "labels": 20,
+    "rules": 15,
+    "locations": 23,
+    "missing": 16,
+    "deadlines": 4
+  },
+  "cases": [
+    {
+      "id": 1,
+      "language": "en",
+      "actual": "lights",
+      "rules": "unsupported",
+      "location": "Fern Lane",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 2,
+      "language": "en",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": false,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "actual": "roads",
+      "rules": "unsupported",
+      "location": "Pepper Road",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 4,
+      "language": "en",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": false,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 5,
+      "language": "en",
+      "actual": "drainage",
+      "rules": "drainage",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 6,
+      "language": "en",
+      "actual": "ambiguous",
+      "rules": "ambiguous",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 7,
+      "language": "en",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "Thistle Street",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 8,
+      "language": "en",
+      "actual": "garbage",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 9,
+      "language": "ta",
+      "actual": "lights",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 10,
+      "language": "ta",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": false,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 11,
+      "language": "ta",
+      "actual": "garbage",
+      "rules": "garbage",
+      "location": "முல்லை தெரு",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 12,
+      "language": "ta",
+      "actual": "roads",
+      "rules": "roads",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 13,
+      "language": "ta",
+      "actual": "drainage",
+      "rules": "drainage",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 14,
+      "language": "ta",
+      "actual": "ambiguous",
+      "rules": "ambiguous",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 15,
+      "language": "ta",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 16,
+      "language": "ta",
+      "actual": "water",
+      "rules": "water",
+      "location": "தாமரை பள்ளி",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 17,
+      "language": "mix",
+      "actual": "lights",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 18,
+      "language": "mix",
+      "actual": "water",
+      "rules": "water",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 19,
+      "language": "mix",
+      "actual": "roads",
+      "rules": "roads",
+      "location": "Cedar Lane",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 20,
+      "language": "mix",
+      "actual": "garbage",
+      "rules": "garbage",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 21,
+      "language": "mix",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": false,
+      "rulesCorrect": false,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 22,
+      "language": "mix",
+      "actual": "ambiguous",
+      "rules": "ambiguous",
+      "location": "full and road",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": false,
+      "supplied": false
+    },
+    {
+      "id": 23,
+      "language": "mix",
+      "actual": "unsupported",
+      "rules": "unsupported",
+      "location": "-",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": false
+    },
+    {
+      "id": 24,
+      "language": "mix",
+      "actual": "lights",
+      "rules": "lights",
+      "location": "Flora School",
+      "correct": true,
+      "rulesCorrect": true,
+      "placeCorrect": true,
+      "supplied": true
+    },
+    {
+      "id": 25,
+      "language": "reply",
+      "deadline": true,
+      "actual": "within 11 days"
+    },
+    {
+      "id": 26,
+      "language": "reply",
+      "deadline": true,
+      "actual": "-"
+    },
+    {
+      "id": 27,
+      "language": "reply",
+      "deadline": true,
+      "actual": "18 June 2027"
+    },
+    {
+      "id": 28,
+      "language": "reply",
+      "deadline": true,
+      "actual": "8 நாட்களுக்குள்"
+    }
+  ]
+}
