@@ -1,25 +1,39 @@
-# CivicVoice AI · மக்கள் குரல்
+﻿# CivicVoice AI · மக்கள் குரல்
 
-Speak your problem. Create your petition. Track your grievance.
+CivicVoice AI helps Greater Chennai residents prepare a civic petition in Tamil or English. Describe the issue, confirm the facts, and print or save an editable A4 petition. The app suggests a verified channel for drinking water, streetlights, roads, garbage collection or drainage when the available details support one.
 
-CivicVoice AI is an independent citizen assistance project for Tamil Nadu, India. It aims to help residents describe local civic problems in Tamil or English, review a formal petition, and choose a verified way to submit it. The project is being built for the GeeksforGeeks × OpenAI Build with Codex 1-Month Build Challenge.
+Built for the GeeksforGeeks × OpenAI Build with Codex 1-Month Build Challenge. CivicVoice AI is an independent citizen assistance project.
 
-## Run the citizen interface
+## Run locally
 
-Run `npm ci` and `npm run dev`, then open `http://localhost:3000`. Enter and confirm complaint details in Tamil or English, then choose **Prepare petition**. Edit the preview, listen when a matching browser voice is available, and approve the reviewed text. **Print or save as PDF** opens the browser print dialog. Choose A4, turn off browser headers and footers, and select **Save as PDF** for a digital copy.
+Use Node.js 22.
 
-An approved petition shows the verified handoff options. CivicVoice prepares an email draft and explains how to attach the PDF. Sending and portal submission happen outside the app. Use **Save draft** or **Save approved petition** to keep a local record. **Complaint history** records your submission report, acknowledgement number, progress and follow-up date. You can prepare a follow-up petition or delete the record. **Demonstration mode** uses fictional data and keeps its practice records separate.
+```sh
+npm ci
+npm run dev
+```
 
-Use `npm run lint`, `npm run typecheck`, and `npm test` for local checks. `npm run build` writes the static production site to `out/`. With Python, Playwright, pypdf and Chrome installed, run `npm run test:e2e` against that build. Set `CIVICVOICE_BROWSER=msedge` to use Edge. The tests use fictional data and save synthetic PDFs under the ignored `test-results/` folder.
+Open [the app](http://localhost:3000/) or [the guided demo](http://localhost:3000/demo/). The demo uses a fictional streetlight complaint, a marked sample petition and a simulated receipt. It requires no registration, microphone or API key.
 
-## Stage 1 · Understand
+In the citizen flow, you can speak when recognition is available or type the details. Check extracted facts before preparing a petition. To export a digital copy, select **Print or save as PDF**, choose A4, turn off browser headers and footers, and select **Save as PDF**. Portal use and sending email happen through the external service. Optional browser history lets you record your own handoff or an acknowledgement you received, set a follow-up date, and delete the saved record.
 
-The proposed pilot covers Greater Chennai Corporation limits and begins with streetlight outages and garbage collection. The core experience aims to let a resident speak, answer one question at a time, listen to and correct the draft, and download a printable petition without typing. The pilot would guide the citizen to an official channel and keep any follow-up status attributable to the citizen or an acknowledgement.
+Browser speech support varies by language and device, and recognition may use the browser vendor's service. Saved complaints can be read by others using the same browser profile. The judge walkthrough uses only tab memory.
 
-- [Problem research and MVP scope](docs/problem-research.md)
-- [Competitor analysis](docs/competitor-analysis.md)
-- [Proposed user personas](docs/user-personas.md)
-- [Citizen interview questions](docs/user-interview-questions.md)
-- [Proposed success metrics](docs/success-metrics.md)
-- [Project state](PROJECT_STATE.md)
-- [Codex Evidence Pack](codex-evidence/README.md)
+## Verify the release
+
+```sh
+npm run lint
+npm test
+npm run build
+npm run typecheck
+python -m pip install -r tests/requirements-browser.txt
+npm run test:e2e
+```
+
+The browser suite defaults to installed Chrome. See the CI runbook for bundled Chromium, fixed test dates and the synthetic classification gate. The static export is in `out/`. Vercel is configured for an owner-authorized deployment. Hosted checks remain pending.
+
+- [Submission brief](SUBMISSION.md) and [judge demo script](DEMO_SCRIPT.md)
+- [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md), [model ledger](codex-evidence/model-usage.md) and [project state](PROJECT_STATE.md)
+- [Architecture](docs/architecture.md), [problem research](docs/problem-research.md) and [competitor analysis](docs/competitor-analysis.md)
+- [Test report](docs/test-report.md), [classification evaluation](docs/ai-evaluation.md) and [engineering review](docs/engineering-review.md)
+- [Deployment runbook](docs/deployment.md) and [CI runbook](docs/ci.md)

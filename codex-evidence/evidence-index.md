@@ -5,7 +5,7 @@ Stages and names are provisional until the workshop details are supplied.
 | Stage | Status | Evidence |
 | --- | --- | --- |
 | 01 Understand | Desk-research milestone complete. Field validation pending. | [Stage 01 record](01-understand/record.md), [problem research](../docs/problem-research.md), [competitor analysis](../docs/competitor-analysis.md), [personas](../docs/user-personas.md), [interview guide](../docs/user-interview-questions.md), [success metrics](../docs/success-metrics.md) |
-| 02 Plan | Pending | |
+| 02 Plan | Roadmap and scope artifacts exist. No separate historical stage record. | [Roadmap](../docs/development-roadmap.md), [architecture evidence](03-design/record.md) |
 | 03 Design | Architecture and citizen experience specified | [Design record](03-design/record.md), [architecture](../docs/architecture.md), [citizen experience evidence](03-design/citizen-experience.md) |
 | 04 Build | Production intake, browser speech, bilingual petitions, submission assistance and local history | [Feasibility record](04-build/feasibility.md), [citizen interface](04-build/citizen-interface.md), [browser speech](04-build/browser-speech.md), [complaint intelligence](04-build/complaint-intelligence.md), [petition generation](04-build/petition-generation.md), [submission and history](04-build/submission-history.md) |
 | 05 Test | Synthetic evaluation and production-export QA complete. Human and device validation pending. | [QA evidence](05-test/record.md), [test report](../docs/test-report.md), [complaint intelligence evaluation](../docs/ai-evaluation.md) |
@@ -13,4 +13,4 @@ Stages and names are provisional until the workshop details are supplied.
 | 07 Deploy | Locally verified. Publication awaits owner authorization. | [Readiness record](07-deploy/record.md), [deployment runbook](../docs/deployment.md) |
 | 08 Automate | CI configured and verified locally. Hosted results pending. | [Automation evidence](08-automate/record.md), [CI runbook](../docs/ci.md) |
 
-See the [model and reasoning ledger](model-usage.md) for settings and verification status.
+See the [rubric audit](../CODEX_EVIDENCE_PACK.md) and the [model and reasoning ledger](model-usage.md) for settings and verification status.

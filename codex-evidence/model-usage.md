@@ -11,7 +11,7 @@ The displayed model and reasoning effort for each session are pending owner conf
 
 ## Application AI
 
-Provider and model selection are pending. Stage 1 involved no application API calls.
+The release runs deterministic complaint rules and optional browser-provided speech. Stage 1 involved no application API calls. The experimental Whisper worker is outside the production export.
 
 ## Architecture session · 2026-12-29
 
@@ -42,3 +42,14 @@ Recommended a Codex coding model at medium reasoning effort, with focused tests 
 ## Submission assistance and history · 2026-12-29
 
 Recommended a Codex coding model at high reasoning effort for verified handoffs, local storage and status rules. Actual model and effort are unverified. Verification uses official channel sources, transition tests and simulated browser checks. No application model or paid inference was used. See [submission and history evidence](04-build/submission-history.md).
+
+## Later sessions ? environment-reported models
+
+| Milestone | Actual model reported by the session | Recommended effort and rationale | Actual effort |
+| --- | --- | --- | --- |
+| Engineering review | `gpt-6.3-astra` | High for privacy, routing correctness and release risks. Verify with browser reproductions and regression checks. | Unverified |
+| Deployment preparation | `gpt-6.2-sol` | Medium for configuration and release testing. Verify clean install and local production build. | Unverified |
+| GitHub automation | `gpt-6.2-sol` | Medium for deterministic fixtures and regression enforcement. Verify positive and negative gate outcomes. | Unverified |
+| Evidence-pack audit | `gpt-6.2-sol` | Medium for evidence reconciliation across milestones. Verify links, commits, results and public-data hygiene. | Unverified |
+
+These model names are session metadata. Owner-visible settings, token totals and spend were not independently recorded.

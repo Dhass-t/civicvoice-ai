@@ -24,6 +24,8 @@ Greater Chennai Corporation limits. The owner has expanded the MVP to drinking w
 
 ## Next milestone
 
+The rubric audit and judge materials are available in the [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md), [submission brief](SUBMISSION.md) and [demo script](DEMO_SCRIPT.md).
+
 The local automation milestone adds a GitHub classification regression gate and reproducible browser checks. Hosted workflow results are pending. [CI runbook](docs/ci.md) · [Automation evidence](codex-evidence/08-automate/record.md)
 
 The Vercel configuration, GitHub checks and standalone bilingual judge route are prepared. The judge route is `/demo/` and uses a fictional complaint and simulated receipt. [Deployment runbook](docs/deployment.md) · [Production readiness evidence](codex-evidence/07-deploy/record.md)

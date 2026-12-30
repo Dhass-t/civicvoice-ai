@@ -3,6 +3,8 @@
 This pack documents the work performed for the GeeksforGeeks × OpenAI Build with Codex 1-Month Build Challenge. The project owner is the sole participant. Codex assists with scoped engineering tasks.
 
 - [Evidence index](evidence-index.md)
+- [Rubric audit and submission evidence](../CODEX_EVIDENCE_PACK.md)
+- [Submission audit checks](submission-audit.md)
 - [Development model and effort ledger](model-usage.md)
 - [Stage 01 discovery record](01-understand/record.md)
 
