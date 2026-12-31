@@ -4,11 +4,17 @@
 
 Start with the [submission brief](SUBMISSION.md), [demo script](DEMO_SCRIPT.md) and [evidence index](codex-evidence/evidence-index.md). Older [judge results](codex-evidence/judge-review.md) describe earlier commits. The current branch includes the government reply feature, voice diagnostics and the local classifier.
 
+[Live app](https://civicvoice-ai.vercel.app/) · [Tamil and English demo](https://civicvoice-ai.vercel.app/demo/) · [GitHub](https://github.com/Dhass-t/civicvoice-ai) · [Passed CI run](https://github.com/Dhass-t/civicvoice-ai/actions/runs/52953861075)
+
+All 11 automated production checks passed. The Tamil voice journey used simulated transcripts. Live microphone, playback and mobile printing still need device testing. [Production evidence](codex-evidence/07-deploy/publication.md)
+
+**Updated estimate · 80/100** · [Score breakdown](codex-evidence/07-deploy/publication.md#updated-judging-estimate)
+
 ## Latest changes
 
 The [publication record](codex-evidence/07-deploy/publication.md) tracks GitHub, hosted CI and Vercel verification. The [model and reasoning ledger](codex-evidence/model-usage.md) now includes settings recovered from local turn metadata.
 
-**Release `5765f91`** · [Final checks and score rationale](codex-evidence/05-test/final.md) · [Reproduction and packaging](codex-evidence/07-deploy/release.md) · [CI](docs/ci.md). No external publication or government submission.
+**Release `5765f91`** · [Final checks and score rationale](codex-evidence/05-test/final.md) · [Reproduction and packaging](codex-evidence/07-deploy/release.md) · [CI](docs/ci.md). The hosted demo simulates submission.
 
 The owner asked for multilingual improvements with a fresh comparison, browser QA and release preparation at ₹0 additional cost. Git snapshots and the [evaluation runner](evaluation/holdout.mjs) separate baseline labels from rule and model results. [Comparison and failures](docs/ai-evaluation.md) · [Planning provenance](codex-evidence/02-plan/record.md)
 
@@ -25,10 +31,10 @@ CivicVoice AI helps residents turn a Tamil or English account of a local problem
 
 | Criterion | Weight | Assessment and strongest evidence | Missing evidence |
 | --- | ---: | --- | --- |
-| Lifecycle Coverage and Depth | 30 | All eight stages have artifacts. Build, test and review have implementations, failure records and retests. Planning is evidenced by the contemporaneous roadmap and architecture milestone. | The workshop stage labels are provisional. Planning has no standalone historical log. Citizen validation, publication and hosted automation remain open. |
+| Lifecycle Coverage and Depth | 30 | All eight stages have artifacts. Build, test and review have implementations, failure records and retests. Planning is evidenced by the contemporaneous roadmap and architecture milestone. | The workshop stage labels are provisional. Planning has no standalone historical log. Citizen validation remains open. |
 | Codex Capability Use and Fit | 25 | Public-source research supported design and routing. Workspace edits, Git, shell verification and browser automation produced and checked the implementation. The concrete outputs and prompts are traceable below. | Historical tool transcripts are incomplete. Several stages have safe prompt summaries with links to the underlying records. |
-| Model and Reasoning-Effort Discipline | 20 | Session-reported model names are separated from effort recommendations and from app inference. Higher effort was recommended for privacy, multilingual rules and architecture, with targeted or browser checks. | Actual effort settings, token totals and Codex session costs are unverified. Several development stages lack a confirmed model name. |
-| Working Result and Engineering Craft | 15 | The committed static app, bilingual judge walkthrough, 100-case regression gate, browser results and review fixes can be reproduced locally. | The browser tests use synthetic data and desktop emulation. Live device speech, Tamil PDF text extraction and hosted checks remain open. |
+| Model and Reasoning-Effort Discipline | 20 | Session-reported model names are separated from effort recommendations and from app inference. Higher effort was recommended for privacy, multilingual rules and architecture, with targeted or browser checks. | Six requests have recovered effort settings. Earlier gaps and unverified usage totals remain. Several development stages lack a confirmed model name. |
+| Working Result and Engineering Craft | 15 | The committed static app, bilingual judge walkthrough, 100-case regression gate, browser results and review fixes can be reproduced locally. | The browser tests use synthetic data and desktop emulation. Live speech and Tamil PDF text extraction remain open. |
 | Problem Worth Solving and Originality | 10 | Desk research identified local intake friction and existing multilingual services. The project combines resident-checked facts, a reusable Tamil petition and a sourced municipal handoff. | Demand, relative usability and acceptance of printed petitions need resident interviews and receiving-office checks. |
 
 These are the rubric weights recorded in the repository. A separate official score sheet is unavailable here.
@@ -56,8 +62,8 @@ The historical comparison covers additional services and distinguishes operator 
 | Build | Implemented browser speech, intake, rule-based routing, bilingual A4 petitions and on-device history. [Build records](codex-evidence/evidence-index.md) | `b5a5c9d`, `53ab8ea`, `3f0d2ac`, `b5e3fd9` |
 | Test | Compared baseline and repaired behaviour on 100 synthetic complaints. Ran Node, Playwright, axe and PDF checks. [QA record](codex-evidence/05-test/record.md) | `534eaca`, `27592bf` |
 | Review | Reproduced and corrected stale handoffs after editing and an expiry bug in older stored records. [Review](docs/engineering-review.md) | `d36ebeb`, `3f1cf7a` |
-| Deploy | Built an isolated production export, tested Chrome and Edge, and prepared Vercel configuration and `/demo/`. Publication remains pending. [Readiness](codex-evidence/07-deploy/record.md) | `5355502`, `107f326` |
-| Automate | Configured GitHub checks and report retention. Pinned the browser fixture date and verified the classification gate rejects a regression. Hosted execution remains unverified. [Automation](codex-evidence/08-automate/record.md) | `2363822` |
+| Deploy | Built an isolated production export, tested Chrome and Edge, and prepared Vercel configuration and `/demo/`. The static release is live on Vercel Hobby. [Readiness](codex-evidence/07-deploy/record.md) | `5355502`, `107f326` |
+| Automate | Configured GitHub checks and report retention. Pinned the browser fixture date and verified the classification gate rejects a regression. Hosted execution passed. [Automation](codex-evidence/08-automate/record.md) | `2363822` |
 
 ## Codex capabilities and owner prompts
 
@@ -68,7 +74,7 @@ The historical comparison covers additional services and distinguishes operator 
 
 ### Actual model use and effort rationale
 
-The session environment reported `gpt-6-astra` for architecture and `gpt-6.2-sol` for feasibility, citizen experience design, interface build and browser speech. It reported `gpt-6.3-astra` for engineering review and `gpt-6.2-sol` for deployment preparation, CI and the historical audit. Other milestones are marked unverified in the ledger. No confirmed effort values or Codex usage totals were available.
+The session environment reported `gpt-6-astra` for architecture and `gpt-6.2-sol` for feasibility, citizen experience design, interface build and browser speech. It reported `gpt-6.3-astra` for engineering review and `gpt-6.2-sol` for deployment preparation, CI and the historical audit. Other milestones are marked unverified in the ledger. Subsequent recovery confirmed six request settings. Usage totals remain unavailable.
 
 High effort was recommended for architecture and engineering review because those tasks combined privacy, platform and multilingual decisions. Medium was recommended for browser implementation, CI and the historical audit, where focused checks and source cross-checks could verify outcomes. These are recommendations. The app combines a local example-based classifier with deterministic complaint rules and optional browser speech with provider-dependent behaviour. The experimental Whisper worker is outside the production export. [Model ledger](codex-evidence/model-usage.md) · [Feasibility](docs/feasibility-report.md)
 
@@ -93,4 +99,4 @@ Automated coverage included selected WCAG rules, keyboard and focus checks, Tami
 
 ## Release status and missing evidence
 
-The local judge route is `/demo/`. It uses fictional details, tab memory and a simulated receipt. Production deployment and a public URL await owner authorization. There is no hosted CI result, real submission evidence or citizen interview result. Live Tamil and mixed speech, real phones, office acceptance, directory freshness and an independently labelled evaluation set remain open. Reply assistance is in Git from `3d55e16`. [Submission brief](SUBMISSION.md) · [Demo script](DEMO_SCRIPT.md) · [Deployment evidence](codex-evidence/07-deploy/record.md)
+The local judge route is `/demo/`. It uses fictional details, tab memory and a simulated receipt. Public HTTPS and hosted CI passed. Government filing and citizen interviews remain outside the verified results. Live Tamil and mixed speech, real phones, office acceptance, directory freshness and an independently labelled evaluation set remain open. Reply assistance is in Git from `3d55e16`. [Submission brief](SUBMISSION.md) · [Demo script](DEMO_SCRIPT.md) · [Deployment evidence](codex-evidence/07-deploy/record.md)

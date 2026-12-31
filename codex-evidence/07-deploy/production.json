@@ -1,0 +1,27 @@
+{
+  "url": "https://civicvoice-ai.vercel.app/",
+  "browser": "145.0.7632.6",
+  "checks": [
+    "accessibility",
+    "judge_demo",
+    "microphone_error",
+    "voice_diagnostics",
+    "location_and_jurisdiction",
+    "tamil_zero_typing",
+    "verify_submission_history",
+    "reply_instructions",
+    "verify_reply_assistance",
+    "english_pdf",
+    "tamil_pdf"
+  ],
+  "actualHeadlessCapabilities": {
+    "recognition": true,
+    "speechSynthesis": true,
+    "mediaDevices": true,
+    "microphone": "prompt",
+    "tamilVoiceDetected": false
+  },
+  "speechFixtures": "simulated permission denial and diagnostic events",
+  "deviceSpeechTested": false,
+  "failures": []
+}

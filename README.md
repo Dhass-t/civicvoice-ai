@@ -4,6 +4,10 @@ CivicVoice AI helps Greater Chennai residents prepare a civic petition in Tamil 
 
 Built for the GeeksforGeeks × OpenAI Build with Codex 1-Month Build Challenge. CivicVoice AI is an independent citizen assistance project.
 
+[Live app](https://civicvoice-ai.vercel.app/) · [Tamil and English demo](https://civicvoice-ai.vercel.app/demo/) · [GitHub](https://github.com/Dhass-t/civicvoice-ai) · [Passed CI run](https://github.com/Dhass-t/civicvoice-ai/actions/runs/52953861075)
+
+All 11 automated production checks passed. The Tamil voice journey used simulated transcripts. Live microphone, playback and mobile printing still need device testing. [Production evidence](codex-evidence/07-deploy/publication.md)
+
 ## Run locally
 
 Use Node.js 22.
@@ -36,7 +40,7 @@ python -m pip install -r tests/requirements-browser.txt
 npm run test:e2e
 ```
 
-The browser suite defaults to installed Chrome. See the CI runbook for bundled Chromium, fixed test dates and the synthetic classification gate. The static export is in `out/`. Vercel is configured for an owner-authorized deployment. Hosted checks remain pending.
+The browser suite defaults to installed Chrome. See the CI runbook for bundled Chromium, fixed test dates and the synthetic classification gate. The static export is in `out/`. The static release runs on Vercel Hobby. GitHub Actions checks pushes to main.
 
 - [Submission brief](SUBMISSION.md) and [judge demo script](DEMO_SCRIPT.md)
 - [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md), [model ledger](codex-evidence/model-usage.md) and [project state](PROJECT_STATE.md)

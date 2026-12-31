@@ -1,16 +1,22 @@
 # Project state
 
-**Publication status** · The public GitHub destination is verified. The release archive is staged for Vercel. See the [publication record](codex-evidence/07-deploy/publication.md) and [physical-device checklist](docs/pilot-acceptance.md).
+**Publication status** · Released on Vercel Hobby on 31 December 2026.
 
-- **Current stage** · Step 27 · Local release `5765f91` verified. [Final report](codex-evidence/05-test/final.md) · [Submission](SUBMISSION.md) · [Release guide](docs/deployment.md)
+[Live app](https://civicvoice-ai.vercel.app/) · [Tamil and English demo](https://civicvoice-ai.vercel.app/demo/) · [GitHub](https://github.com/Dhass-t/civicvoice-ai) · [Passed CI run](https://github.com/Dhass-t/civicvoice-ai/actions/runs/52953861075)
 
-Steps 22–27 added local example-based complaint suggestions, bilingual demo corrections, WebKit keyboard support, approved UTF-8 downloads, clean checkout checks and a runnable ZIP. 65 Node tests, 19 scenarios per Chromium-family browser, four focused checks each on Firefox and WebKit. Original classification 98/100, second synthetic set 20/24. No deployment, push, real complaint or paid app API call. Live Tamil, participants, hosted results and accurate PDF text extraction remain open.
+All 11 automated production checks passed. The Tamil voice journey used simulated transcripts. Live microphone, playback and mobile printing still need device testing. [Production evidence](codex-evidence/07-deploy/publication.md)
+
+Use the [physical-device checklist](docs/pilot-acceptance.md) for field acceptance.
+
+- **Current stage** · Public release · App `5765f91` verified. [Final report](codex-evidence/05-test/final.md) · [Submission](SUBMISSION.md) · [Release guide](docs/deployment.md)
+
+Steps 22–27 added local example-based complaint suggestions, bilingual demo corrections, WebKit keyboard support, approved UTF-8 downloads, clean checkout checks and a runnable ZIP. 65 Node tests, 19 scenarios per Chromium-family browser, four focused checks each on Firefox and WebKit. Original classification 98/100, second synthetic set 20/24. Live Tamil, participant validation and Tamil PDF text extraction remain open.
 
 ## Earlier milestones
 
 Candidate `e681402` adds guided Tamil entry, commands, exclusive microphone and playback controls, and `/voice/` diagnostics. Local checks passed 62 Node tests and 19 bundled Chromium scenarios using simulated speech. The gate retained 98/100 synthetic labels and 89/89 scripted handoffs. No Tamil voice was listed in either headless desktop probe. [Android HTTPS tests](docs/real-device-testing.md) and the [physical worksheet](docs/tamil-voice-test-cases.md) are PENDING. No external deployment.
 
-Earlier [correctness candidate](codex-evidence/06-review/correctness.md) `3d55e16` passed 56 Node tests and 17 Chromium scenarios, including mocked Tamil speech through petition approval. The reused gate matched 98/100 labels. Live Tamil validation, hosted CI and authorized deployment remain pending.
+Earlier [correctness candidate](codex-evidence/06-review/correctness.md) `3d55e16` passed 56 Node tests and 17 Chromium scenarios, including mocked Tamil speech through petition approval. The reused gate matched 98/100 labels. Hosted CI and deployment followed in the publication milestone.
 
 The production App Router application supports Tamil and English intake, confirmation and editable A4 petitions. The [complaint engine](codex-evidence/04-build/complaint-intelligence.md) guides corrections and suggests verified channels for the Greater Chennai pilot. Complaint approval now requires a usable location. Handoffs require evidence of a supported jurisdiction. Approved petitions show verified portal guidance, an email draft where available, and print instructions. Residents can explicitly save the petition on-device, record a submission they made, enter an acknowledgement number, track progress, set in-app follow-up reminders, and delete local records. A separate demonstration uses fictional data. Real-world classification, asset ownership, speech accuracy and assistive technology checks remain pending. [Submission and history evidence](codex-evidence/04-build/submission-history.md), [Petition evidence](codex-evidence/04-build/petition-generation.md), [Browser speech](codex-evidence/04-build/browser-speech.md)
 
@@ -38,7 +44,7 @@ Greater Chennai Corporation limits. The owner has expanded the MVP to drinking w
 
 The rubric audit and judge materials are available in the [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md), [submission brief](SUBMISSION.md) and [demo script](DEMO_SCRIPT.md).
 
-The local automation milestone adds a GitHub classification regression gate and reproducible browser checks. Hosted workflow results are pending. [CI runbook](docs/ci.md) · [Automation evidence](codex-evidence/08-automate/record.md)
+The local automation milestone adds a GitHub classification regression gate and reproducible browser checks. Hosted verification is recorded above. [CI runbook](docs/ci.md) · [Automation evidence](codex-evidence/08-automate/record.md)
 
 The Vercel configuration, GitHub checks and standalone bilingual judge route are prepared. The judge route is `/demo/` and uses a fictional complaint and simulated receipt. [Deployment runbook](docs/deployment.md) · [Production readiness evidence](codex-evidence/07-deploy/record.md)
 
