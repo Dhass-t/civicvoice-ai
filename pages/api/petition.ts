@@ -14,7 +14,7 @@ export default async function petition(req:NextApiRequest,res:NextApiResponse){
   const allowed=host && (origin==="https://"+host || (local && origin==="http://"+host));
   const provider=configured(env);
   const shared=Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
-  const ready=provider!=="deterministic" && (local || (shared && provider==="gemini"));
+  const ready=provider!=="deterministic" && (local || provider==="gemini");
   if(req.method==="GET") return res.json({configured:ready?provider:"deterministic",available:ready,liveVerified:false});
   if(req.method!=="POST" || !allowed || req.headers["sec-fetch-site"]==="cross-site" || !req.headers["content-type"]?.startsWith("application/json")) return res.status(403).end();
   const {stage,input,transcript,consent}=req.body||{};
@@ -24,7 +24,7 @@ export default async function petition(req:NextApiRequest,res:NextApiResponse){
   try{data=prepare(stage,input);}catch{return res.status(400).json({reason:"invalid-input"});}
   if(stage==="authority")return res.json(data);
   const identity=(req.headers["x-forwarded-for"] as string||req.socket.remoteAddress||"unknown").split(",")[0].trim();
-  if(!local){
+  if(!local && shared){
     if(!await allowCloud(identity).catch(()=>false))return res.status(429).json({provider:"deterministic",reason:"rate-limited"});
   }else{
   const current=calls.get(identity);
