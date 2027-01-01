@@ -1,3 +1,5 @@
+> Step 29 cloud update. Production uses Next.js and Gemini. Earlier static hosting and loopback instructions apply to previous releases or development. [Current deployment guide](docs/VERCEL_AI_DEPLOYMENT.md)
+
 # CivicVoice AI · Codex Evidence Pack
 
 **Greater Chennai civic petition assistant · [Voice candidate `e681402`](codex-evidence/05-test/voice-validation.md) · [Correctness and reply assistance](codex-evidence/06-review/correctness.md)**
@@ -106,3 +108,6 @@ The local judge route is `/demo/`. It uses fictional details, tab memory and a s
 ## Step 29 local integration
 
 [Implementation and reproduction](docs/STEP_29_LLM_INTEGRATION.md) · [Architecture and sources](docs/AI_ARCHITECTURE.md) · [Validation, failures and repairs](docs/PETITION_VALIDATION_REPORT.md) · [Voice acceptance](docs/VOICE_TEST_RESULTS.md)
+## Cloud correction evidence for bf1ebad
+
+350 Node tests passed. The Next production build emitted the dynamic petition API, lint and type checking passed, and a local production server rejected absent consent and cross-origin input. Missing credentials selected deterministic mode. Chromium at 390 pixels downloaded five synthetic petitions and pypdf extracted English and Tamil sample text. Google SDK transport, quota errors and shared rate limiting used test doubles. Hosted HTTPS, live keys, distributed counters and physical microphone testing await acceptance. The earlier Qwen test is development evidence only.

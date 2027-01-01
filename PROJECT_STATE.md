@@ -1,5 +1,7 @@
 # Project state
 
+**Step 29 cloud deployment candidate** uses the official Google SDK behind a same-origin Vercel Function. The default build is a full Next.js build, and offline release checks opt into static export. Public Gemini execution and hosted verification await a key and deployment. [Deployment guide](docs/VERCEL_AI_DEPLOYMENT.md)
+
 **Step 29 local development** adds an optional loopback LLM workflow, independent petition review, multi-issue intake and searchable PDF downloads. Step 28 commit `78dec7c` is the last verified Vercel deployment. [Local integration](docs/STEP_29_LLM_INTEGRATION.md) · [Validation and acceptance](docs/PETITION_VALIDATION_REPORT.md)
 
 **Step 28 baseline** · 232 Node tests passed. Chromium, Chrome and Edge passed 19 regression scenarios each. Thirty directly downloaded PDFs across Chromium and WebKit parsed and rendered. Genuine phone speech, native file opening and fluent Tamil acceptance remain open. [Acceptance report](docs/real-world-acceptance.md)

@@ -1,3 +1,5 @@
+> Step 29 cloud update. Production uses Next.js and Gemini. Earlier static hosting and loopback instructions apply to previous releases or development. [Current deployment guide](VERCEL_AI_DEPLOYMENT.md)
+
 # CivicVoice AI production deployment
 
 The release is a static Next.js export. The production application is at `/` and the public judge walkthrough is at `/demo/`. Share the production domain with `/demo/` appended after the owner authorizes deployment and the anonymous-access check passes.

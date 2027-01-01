@@ -1,3 +1,5 @@
+> Step 29 cloud update. Production uses Next.js and Gemini. Earlier static hosting and loopback instructions apply to previous releases or development. [Current deployment guide](VERCEL_AI_DEPLOYMENT.md)
+
 # Petition assistant
 
 The initial implementation used deterministic extraction, example similarity and bilingual templates. The optional Next.js Pages API now exposes three bounded tasks to a loopback Next server. With static export or no model configured, the browser runs local rules.

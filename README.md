@@ -1,3 +1,5 @@
+> Step 29 cloud update. Production uses Next.js and Gemini. Earlier static hosting and loopback instructions apply to previous releases or development. [Current deployment guide](docs/VERCEL_AI_DEPLOYMENT.md)
+
 # CivicVoice AI · மக்கள் குரல்
 
 CivicVoice AI helps Greater Chennai residents prepare a civic petition in Tamil or English. Describe the issue, confirm the facts, and print or save an editable A4 petition. The app suggests a verified channel for drinking water, streetlights, roads, garbage collection or drainage when the available details support one.
