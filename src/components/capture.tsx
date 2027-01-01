@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { commandFor, type Command, type Prompt } from "../lib/voice";
+import { unclearDuration } from "../lib/spoken-facts";
 import { validLocation } from "../lib/location";
 import { type Field, type Language } from "../lib/draft";
 import { messages } from "../lib/messages";
@@ -148,10 +149,12 @@ export function Capture({ language, field, prompt, value, update, answer, back }
   const t = messages[language];
   const [active, setActive] = useState(false);
   const [validated, setValidated] = useState(false);
-  const invalid = !value.trim() || (field === "location" && !validLocation(value));
+  const durationError = field === "duration" && unclearDuration(value);
+  const invalid = durationError || !value.trim() || (field === "location" && !validLocation(value));
   const required = field === "description" || field === "location";
   const form = useRef<HTMLFormElement>(null);
-  const question = [validated && invalid ? (field === "location" ? t.locationHelp : t.fieldRequired) : "",
+  const durationHint = language === "ta-IN" ? "கால அளவையும் அலகையும் கூறவும்." : "Say the duration with its unit, for example three to four years.";
+  const question = [validated && durationError ? durationHint : validated && invalid ? (field === "location" ? t.locationHelp : t.fieldRequired) : "",
     prompt, field === "description" ? t.welcomeVoice : "", t.answerHint,
     field === "description" ? t.commandHint : "", required ? "" : t.skipHint].filter(Boolean).join(". ");
 
@@ -167,7 +170,7 @@ export function Capture({ language, field, prompt, value, update, answer, back }
           } else if (command === "next" || command === "yes") {
             if (invalid) {
               setValidated(true);
-              return field === "location" ? t.locationHelp : t.fieldRequired;
+              return durationError ? durationHint : field === "location" ? t.locationHelp : t.fieldRequired;
             }
             answer(value);
           } else return t.commandRetry;
@@ -193,7 +196,7 @@ export function Capture({ language, field, prompt, value, update, answer, back }
             rows={field === "description" ? 4 : 2}
             onChange={event => update(event.target.value)} />
           {validated && invalid && <p id={`${field}-error`} role="alert" className="error">
-            {field === "location" && value.trim() ? t.locationHelp : t.fieldRequired}
+            {durationError ? (language === "ta-IN" ? "கால அளவையும் அலகையும் கூறவும். எடுத்துக்காட்டு: 3 முதல் 4 ஆண்டுகள்." : "Include the unit or range, for example 3 to 4 years.") : field === "location" && value.trim() ? t.locationHelp : t.fieldRequired}
           </p>}
         </div>
         <button className="button primary" disabled={active}><span aria-hidden="true">→</span>{t.next}</button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { advance, categories, classify, initial, services, fields, type Conversation, type Event, type Field, type Language } from "../lib/draft";
+import { advance, reviewCorrection, categories, classify, initial, services, fields, type Conversation, type Event, type Field, type Language } from "../lib/draft";
 import { jurisdiction, route } from "../lib/routing";
 import { messages } from "../lib/messages";
 import { createPetition, petitionDate, retainedRoute, type Petition } from "../lib/petition";
@@ -9,6 +9,9 @@ import { petitionMessages } from "../lib/petition-messages";
 import { saveNewComplaint } from "../lib/complaint-store";
 import { historyMessages } from "../lib/history-messages";
 import { replyMessages } from "../lib/reply-messages";
+import { correctedAddress, correctedAnswer } from "../lib/spoken-facts";
+import { authorityKinds } from "../lib/authority-kind";
+import { municipalCandidate } from "../lib/municipal";
 import { StreetScene } from "./street-scene";
 import Link from "next/link";
 import { GuidedSpeech } from "./speech-playback";
@@ -21,6 +24,7 @@ import { spokenChoice } from "../lib/voice";
 type Screen = "home" | "language" | "capture" | "review" | "confirmed" | "petition" | "history" | "demo" | "reply";
 
 export function CitizenJourney() {
+  const [senderField, setSenderField] = useState<"name"|"address">();
   const [guided, setGuided] = useState(false);
   const [screen, setScreen] = useState<Screen>("home");
   const [language, setLanguage] = useState<Language>("en-IN");
@@ -81,6 +85,7 @@ export function CitizenJourney() {
   }
 
   function show(next: Conversation) {
+    setSenderField(undefined);
     setPetitions({});
     setConversation(next);
     setValue(next.phase === "ask" ? next.draft[next.field] : "");
@@ -128,6 +133,10 @@ export function CitizenJourney() {
   function display(key: Field, input: string) {
     if (!input) return t.blank;
     if (key === "category") return t.issues[categories.indexOf(input)];
+    if (key === "service" && input === "municipal") {
+      const office = municipalCandidate(draft.authority);
+      return [office && (language === "ta-IN" ? office.ta : office.name), t.operators[input]].filter(Boolean).join(" · ");
+    }
     if (key === "service") return t.operators[input];
     return input;
   }
@@ -143,11 +152,12 @@ export function CitizenJourney() {
     } else if (screen === "review") dispatch({type:"edit", field:"description"});
     else home();
   }
-  const options = field === "category" ? categories : field === "service" ? services(draft.category) : [];
+  const options = field === "category" ? categories : field === "service" ? services(draft.category, draft.authority) : [];
   const matches = classify(draft.description).matches;
-  const hint = field === "description" ? (draft.description ? t.resetHint : t.captureHint)
+  const officeLabels = authorityKinds(draft.description).map(row => row[language === "ta-IN" ? 2 : 1]);
+  const hint = field === "authority" && officeLabels.length ? (language === "ta-IN" ? "குறிப்பிட்ட அமைப்பு. பராமரிப்பவர் யார் என்பதை உறுதிப்படுத்தவும். " : "You mentioned this authority. Confirm who maintains the affected service. ") + officeLabels.join(", ") : field === "description" ? (draft.description ? t.resetHint : t.captureHint)
     : field === "category" ? (matches.length > 1 ? t.ambiguous : matches.length ? "" : t.unsupported) : "";
-  const visible = fields.filter(key => key !== "service" || (area !== "unsupported" && services(draft.category).length));
+  const visible = fields.filter(key => key !== "service" || (area !== "unsupported" && services(draft.category, draft.authority).length));
   const routeNotice = destination ? [destination.id === "general" ? t.general : t.contact,
     language === "ta-IN" ? destination.ta : destination.name, destination.phone].join(". ")
     : area === "unsupported" ? t.unsupportedArea : area === "missing" ? t.missingArea :
@@ -297,8 +307,10 @@ export function CitizenJourney() {
                 <VoiceGuide key={screen + language} language={language} readings={[{
                   id: "review", label: t.listenComplaint,
                   text: screen === "confirmed" ? routeNotice + ". " + t.departmentVoice :
-                    [...visible.map((key,i) => (i + 1) + ". " + t[key] + ". " + display(key,draft[key])), t.reviewVoice].join(". "),
+                    [...visible.map((key,i) => (i + 1) + ". " + t[key] + ". " + display(key,draft[key])), draft.name, draft.address, t.reviewVoice].filter(Boolean).join(". "),
                 }]} onCommand={(command, text) => {
+                  const corrected = reviewCorrection(conversation,text);
+                  if (corrected) { show(corrected); return ""; }
                   const index = spokenChoice(text, visible.map(key => t[key]));
                   if (index >= 0) dispatch({type:"edit", field:visible[index]});
                   else if (command === "back" || (screen === "confirmed" && (command === "correct" || command === "no"))) back();
@@ -309,6 +321,23 @@ export function CitizenJourney() {
                   } else return t.commandRetry;
                   return "";
                 }} />
+                {screen === "review" && <fieldset className="fields">
+                  <legend>{language === "ta-IN" ? "அனுப்புநர் விவரங்கள் (விருப்பம்)" : "Sender details (optional)"}</legend>
+                  {(["name","address"] as const).map(key => <label key={key}>
+                    {key === "name" ? (language === "ta-IN" ? "உங்கள் பெயர்" : "Your name") :
+                      (language === "ta-IN" ? "உங்கள் வீட்டு முகவரி" : "Residential postal address")}
+                    <input value={draft[key] ?? ""} onFocus={() => setSenderField(key)}
+                      onChange={event => setConversation({...conversation, draft:{...draft,[key]:event.target.value}})} />
+                  </label>)}
+                  <button type="button" className="button secondary" onClick={() => setSenderField(senderField || (!draft.name ? "name" : "address"))}>
+                    {language === "ta-IN" ? "அனுப்புநர் விவரங்களைக் கூறவும்" : "Dictate sender details"}
+                  </button>
+                  {senderField && <VoiceGuide key={senderField} language={language} readings={[{id:"sender",label:t.listenInstructions,
+                    text: senderField === "name" ? (language === "ta-IN" ? "உங்கள் பெயரைக் கூறவும்" : "Say your name") :
+                      (language === "ta-IN" ? "வீட்டு முகவரியைக் கூறவும்" : "Say your residential postal address")}]}
+                    update={raw => {setConversation({...conversation,draft:{...draft,[senderField]:senderField === "address" ? correctedAddress(draft.address || "",raw) : correctedAnswer(raw).replace(/^(?:என் பெயர்|my name is)\s+/iu,"")}});
+                      setSenderField(senderField === "name" ? "address" : undefined);}} />}
+                </fieldset>}
                 <dl>{visible.map((key,i) => (
                   <div key={key}><dt><span aria-hidden="true">{i+1}. </span>{t[key]}</dt><dd>{display(key,draft[key])}</dd>
                     <button className="back" aria-label={t.edit + " · " + t[key]}

@@ -24,6 +24,7 @@ export function SubmissionHelp({ language, petition, routeId, demo, print }: {
   const link = !demo && recipient && email ? composerUrl(recipient, email.subject, email.body) : undefined;
   const instructions = {
     gcc: t.gcc, metro: t.metro, general: t.general,
+    melur: language === "ta-IN" ? "அலுவலகத் தொடர்பு விவரங்களைப் பார்க்கவும்." : "See the municipal office contact details.",
   };
   const portal = channel?.department.portal;
   const paper = channel?.department.paper;

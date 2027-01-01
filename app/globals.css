@@ -198,12 +198,14 @@ dd { white-space: pre-wrap; overflow-wrap: anywhere; }
     margin: 0;
     padding: 0;
   }
+  .petition-paper > * + * { margin-top: .5em; }
   .petition-workspace, .reply-workspace .petition-workspace { display: block; max-width: none; }
   .petition-paper {
     padding: 0;
     border: 0;
     color: black;
     font-size: 11.5pt;
+    line-height: 1.36;
     orphans: 3;
     widows: 3;
   }

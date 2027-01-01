@@ -11,7 +11,7 @@ export function complaintEmail(petition: Petition, language: Language, demo = fa
   const label = language === "ta-IN" ? "செயல்விளக்கம்" : "DEMONSTRATION";
   return {
     subject: (demo ? `[${label}] ` : "") + petition.subject.replace(/[\x00-\x1F\x7F]/g, " ").trim(),
-    body: [demo ? label : "", t.salutation, petition.description, ...fields, listed, t.closing, petition.sender]
+    body: [demo ? label : "", petition.date, petition.recipient, t.salutation, petition.subject, petition.description, ...fields, listed, t.closing, petition.sender]
       .filter(part => part.trim()).join("\n\n"),
   };
 }

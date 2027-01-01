@@ -2,6 +2,57 @@
   "version": "2026-12-29.2",
   "entries": [
     {
+      "id": "melur",
+      "name": "Melur Municipality",
+      "ta": "மேலூர் நகராட்சி",
+      "authorityType": "municipality",
+      "district": "Madurai",
+      "districtAliases": [
+        "Madurai",
+        "மதுரை"
+      ],
+      "jurisdiction": "Melur municipal limits",
+      "aliases": [
+        "Melur Municipality",
+        "Melur Corporation",
+        "Melur Nagaratchi",
+        "Mellur Municipality",
+        "மேலூர் நகராட்சி",
+        "மேலூர் கார்ப்பரேஷன்",
+        "மேலூர் மாநகராட்சி"
+      ],
+      "designation": "Municipal Commissioner",
+      "routes": [
+        "lights:municipal",
+        "roads:municipal",
+        "water:municipal",
+        "garbage:municipal",
+        "drainage:municipal"
+      ],
+      "method": "phone",
+      "phone": "0452-2415239",
+      "source": "https://www.tnurbantree.tn.gov.in/melur/ta/contact-us-2/",
+      "portal": {
+        "url": "https://www.tnurbantree.tn.gov.in/melur/ta/contact-us-2/",
+        "source": "https://www.tnurbantree.tn.gov.in/melur/ta/contact-us-2/"
+      },
+      "paper": {
+        "en": "Municipal Commissioner\nMelur Municipality\nThiruvathavur Road\nMelur, Madurai District\nTamil Nadu 625106",
+        "ta": "நகராட்சி ஆணையர்\nமேலூர் நகராட்சி\nதிருவாதவூர் சாலை\nமேலூர், மதுரை மாவட்டம்\nதமிழ்நாடு 625106",
+        "source": "https://www.tnurbantree.tn.gov.in/melur/ta/contact-us-2/"
+      },
+      "email": {
+        "address": "commr.melur@tn.gov.in",
+        "source": "https://www.tnurbantree.tn.gov.in/melur/ta/contact-us-2/"
+      },
+      "scope": "https://www.tnurbantree.tn.gov.in/melur/engineering/",
+      "status": "verified",
+      "checkedAt": "2026-12-31",
+      "reviewDueAt": "2027-03-31"
+    },
+    {
+      "authorityType": "corporation", "district": "Chennai",
+      "aliases": ["GCC","Chennai Corporation","பெருநகர சென்னை மாநகராட்சி"], "designation": "Commissioner",
       "id": "gcc", "name": "Greater Chennai Corporation", "ta": "பெருநகர சென்னை மாநகராட்சி",
       "jurisdiction": "Chennai GCC", "routes": ["lights:gcc", "roads:gcc", "garbage:gcc", "drainage:storm"],
       "method": "phone", "phone": "1913",
@@ -16,6 +67,8 @@
       "status": "verified", "checkedAt": "2026-12-29", "reviewDueAt": "2027-03-29"
     },
     {
+      "authorityType": "water-board", "district": "Chennai",
+      "aliases": ["CMWSSB","Chennai Metrowater","சென்னை மெட்ரோ குடிநீர்"], "designation": "Board grievance office",
       "id": "metro", "name": "Chennai Metropolitan Water Supply and Sewerage Board", "ta": "சென்னைப் பெருநகர் குடிநீர் வழங்கல் மற்றும் கழிவுநீரகற்று வாரியம்",
       "jurisdiction": "Chennai GCC", "routes": ["water:metro", "drainage:sewer"],
       "method": "phone", "phone": "044 45674567",
@@ -25,6 +78,8 @@
       "status": "verified", "checkedAt": "2026-12-29", "reviewDueAt": "2027-03-29"
     },
     {
+      "authorityType": "state-grievance", "district": "Tamil Nadu",
+      "aliases": ["CM Helpline","1100","முதல்வரின் முகவரி"], "designation": "Grievance office",
       "id": "general", "name": "Tamil Nadu CM Helpline", "ta": "தமிழ்நாடு முதல்வரின் முகவரி",
       "jurisdiction": "Tamil Nadu", "routes": [],
       "method": "phone", "phone": "1100",

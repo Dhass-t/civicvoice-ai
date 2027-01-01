@@ -17,7 +17,7 @@ interface Recognition {
   lang: string;
   interimResults: boolean;
   onstart: (() => void) | null;
-  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }> & {isFinal?: boolean}> }) => void) | null;
   onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
   start(): void;
@@ -71,6 +71,7 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
         if (!closed && !stopping) notify({ type: "recording" });
       };
       recognition.onresult = ({ results }) => {
+        if (Array.from(results).some(result => result.isFinal === false)) return;
         const text = Array.from(results, (result) => result[0]?.transcript.trim()).filter(Boolean).join(" ");
         if (closed) return;
         // End capture before a command can trigger spoken feedback.

@@ -103,7 +103,7 @@ def verify_petition(browser, url, tamil, artifacts):
     description = "\n".join(lines)
     page.locator("#petition-description").fill(description)
     assert article.get_by_role("listitem").all_text_contents() == ["A&B <photo>", "Ward-7 “inspection”"]
-    assert article.locator("section p").first.text_content() == description
+    assert article.locator("section[aria-label] > p").first.text_content() == description
     assert article.evaluate("node => node.scrollWidth <= node.clientWidth")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 

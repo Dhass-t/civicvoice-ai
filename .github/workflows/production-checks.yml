@@ -50,6 +50,10 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Browser integration and automated accessibility
         run: npm run test:e2e
+      - name: Verify directory and downloaded petition files
+        run: |
+          python scripts/directory_review.py
+          python -X utf8 tests/step28_browser.py
       - name: Retain synthetic test reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -60,5 +64,6 @@ jobs:
             test-results/holdout.json
             test-results/unseen.json
             test-results/browser.json
+            test-results/step28-pdf/results.json
           if-no-files-found: ignore
           retention-days: 7

@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { messages } from "../lib/messages";
+import { unclearDuration } from "../lib/spoken-facts";
 import { validLocation } from "../lib/location";
 import type { Language } from "../lib/draft";
 import { canApprovePetition, evidenceItems, formatPetitionDate, petitionFields, type Petition } from "../lib/petition";
@@ -46,6 +47,29 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
     ...(evidence.length ? [[t.evidence, ...evidence]] : []),
     [t.closing], [t.signature],
   ].map(parts => parts.filter(Boolean).join(". ")).join("\n");
+
+  const [pdfState,setPdfState] = useState<"idle"|"busy"|"error">("idle");
+  const [download,setDownload] = useState<{url:string; petition:Petition}>();
+  useEffect(() => () => { if (download) URL.revokeObjectURL(download.url); }, [download]);
+  async function savePdf() {
+    const node = article.current;
+    if (!node?.hasAttribute("data-approved")) return;
+    const text = node.innerText;
+    setPdfState("busy");
+    try {
+      const {petitionPdf} = await import("../lib/pdf-download");
+      const blob = await petitionPdf(text);
+      if (article.current === node && node.hasAttribute("data-approved") && node.innerText === text) {
+        const url = URL.createObjectURL(blob);
+        setDownload({url,petition});
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "petition.pdf";
+        link.click();
+      }
+      setPdfState("idle");
+    } catch { setPdfState("error"); }
+  }
 
   async function print() {
     await document.fonts.ready;
@@ -96,6 +120,10 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
       <article className="petition-paper" lang={language} aria-label={t.title} ref={article}
         data-approved={approved ? "" : undefined}>
         {demo && <p className="demo-banner">{h.demoPrint}</p>}
+        <h2>{purpose === "reply" ? t.subject : language === "ta-IN" ? "கோரிக்கை மனு" : "Grievance petition"}</h2>
+        <p><strong>{t.date}</strong>{date && <> · <time dateTime={petition.date}>{date}</time></>}</p>
+        {purpose === "complaint" && petition.sender.trim().split(/\n/).filter(Boolean).length < 2 &&
+          <p>{language === "ta-IN" ? "வரைவு · அனுப்புநர் பெயர் மற்றும் முகவரியை நிரப்பவும்" : "Incomplete draft · Add sender name and postal address"}</p>}
         <div className="petition-address">
           <h2>{t.sender}</h2>
           <p>{petition.sender}</p>
@@ -104,9 +132,9 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
           <h2>{t.recipient}</h2>
           <p>{petition.recipient}</p>
         </div>
-        <p><strong>{t.date}</strong>{date && <> · <time dateTime={petition.date}>{date}</time></>}</p>
-        <p className="petition-subject"><strong>{t.subject}</strong>{petition.subject && ` · ${petition.subject}`}</p>
         <p className="petition-salutation">{t.salutation}</p>
+        <p className="petition-subject"><strong>{t.subject}</strong>{petition.subject && ` · ${petition.subject}`}</p>
+        {reference && <section><h2>{t.reference}</h2><p>{reference}</p></section>}
         <section aria-label={t.description}>
           <p>{petition.description}</p>
           {details.length > 0 && <dl className="petition-facts">
@@ -114,20 +142,22 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
           </dl>}
         </section>
         {action && <section><h2>{t.action}</h2><p>{action}</p></section>}
-        {reference && <section><h2>{t.reference}</h2><p>{reference}</p></section>}
         {evidence.length > 0 && <section>
           <h2>{t.evidence}</h2>
           <ol>{evidence.map((item, index) => <li key={index}>{item}</li>)}</ol>
         </section>}
         <div className="petition-signature">
           <p>{t.closing}</p>
+          <p>{language === "ta-IN" ? "இடம்" : "Place"} __________________</p>
           <p className="signature-line">{t.signature}</p>
+          <p>{petition.sender.split("\n")[0]}</p>
         </div>
       </article>
       <div className="petition-controls">
         <SpeechPlayback language={language} onBusy={setPlaying} localOnly={localVoiceOnly}
           adjustable={!demo} guideHint={!readOnly && purpose === "complaint" ? messages[language].petitionHelp : undefined}
           readings={[{ id: "petition", label: t.listen, text: readOnly ? reading : reading + "\n" + messages[language].approveVoice }]} />
+        {unclearDuration(petition.duration) && <p role="alert">{language === "ta-IN" ? "கால அளவை அலகுடன் சரிபார்க்கவும்." : "Edit the duration and include its unit."}</p>}
         {locationError && <p role="alert" id="petition-location-error" className="error">{messages[language].locationHelp}</p>}
         {!readOnly && <><label className="petition-reviewed">
           <input type="checkbox" checked={reviewed} disabled={playing}
@@ -141,6 +171,10 @@ export function PetitionPreview({ language, petition, update, onSave, saving, re
             disabled={approved || saving || !canApprovePetition(petition, reviewed, playing, purpose)}
             onClick={() => setApproved(true)}><span aria-hidden="true">✓</span>{t.approve}</button>}
           {approved && <button type="button" className="button secondary" disabled={playing} onClick={print}><span aria-hidden="true">🖨</span>{t.print}</button>}
+          {approved && <button type="button" className="button secondary" disabled={playing || pdfState === "busy"} onClick={savePdf}>
+            {language === "ta-IN" ? "PDF பதிவிறக்கம்" : "Download PDF"}</button>}
+          {approved && download?.petition === petition && <a href={download.url} download="petition.pdf">{language === "ta-IN" ? "PDF கோப்பைச் சேமிக்கவும்" : "Save generated PDF"}</a>}
+          {pdfState === "error" && <p role="alert">{language === "ta-IN" ? "PDF உருவாக்க முடியவில்லை. மீண்டும் முயலவும் அல்லது அச்சிடவும்." : "PDF generation failed. Retry or use Print."}</p>}
           {approved && !demo && <button type="button" className="button secondary" disabled={playing}
             aria-describedby="download-hint" onClick={downloadText}>{t.download}</button>}
           {onSave && <button type="button" className="button secondary" disabled={playing || saving}
