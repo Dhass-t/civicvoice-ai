@@ -83,6 +83,10 @@ Owner request summarized · improve local multilingual accuracy and product qual
 
 The application classifier runs against fixed synthetic examples on the device. It has no reasoning-effort parameter. Reply extraction, petition templates and authority selection remain deterministic. Browser speech may involve vendor services.
 
+## Step 28 · multilingual intake and local PDF export
+
+Project turn metadata on 31 December 2026 records `gpt-6.2-astra` with high reasoning effort. High effort was recommended for contextual numbers, authority provenance, multilingual layout and diagnosis of reported failures. Local verification included negative routing tests, speech event fixtures, genuine file downloads and independent PDF parsing. Application inference remains local and separate from this development setting. No paid service was used.
+
 ## Recovered local turn metadata
 
 Read the repository's local Codex session records for the model and effort fields in turn metadata associated with the matching owner requests. This table records configured settings near the start of each request. A session can switch settings during execution. Historical recommendations remain in the earlier entries. No raw transcript, session identifier, approval-review setting, private reasoning or usage total is included.

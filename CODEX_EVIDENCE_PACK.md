@@ -12,6 +12,8 @@ All 11 automated production checks passed. The Tamil voice journey used simulate
 
 ## Latest changes
 
+Step 28 is a local candidate. See the [baseline, repairs and acceptance limits](docs/real-world-acceptance.md), [government research](docs/government-petition-research.md), [speech audit](docs/speech-recognition-audit.md), [authority coverage](docs/authority-resolution.md), [writing standard](docs/petition-writing-standard.md) and [PDF verification](docs/pdf-reliability.md).
+
 The [publication record](codex-evidence/07-deploy/publication.md) tracks GitHub, hosted CI and Vercel verification. The [model and reasoning ledger](codex-evidence/model-usage.md) now includes settings recovered from local turn metadata.
 
 **Release `5765f91`** · [Final checks and score rationale](codex-evidence/05-test/final.md) · [Reproduction and packaging](codex-evidence/07-deploy/release.md) · [CI](docs/ci.md). The hosted demo simulates submission.

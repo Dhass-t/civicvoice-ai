@@ -1,5 +1,7 @@
 # Project state
 
+**Step 28 local candidate** · 232 Node tests passed. Chromium, Chrome and Edge passed 19 regression scenarios each. Thirty directly downloaded PDFs across Chromium and WebKit parsed and rendered. Genuine phone speech, native file opening and fluent Tamil acceptance remain open. Production uses the previous release. [Acceptance report](docs/real-world-acceptance.md)
+
 **Publication status** · Released on Vercel Hobby on 31 December 2026.
 
 [Live app](https://civicvoice-ai.vercel.app/) · [Tamil and English demo](https://civicvoice-ai.vercel.app/demo/) · [GitHub](https://github.com/Dhass-t/civicvoice-ai) · [Passed CI run](https://github.com/Dhass-t/civicvoice-ai/actions/runs/52953861075)
