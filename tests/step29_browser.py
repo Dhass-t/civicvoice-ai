@@ -17,12 +17,38 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(StaticHandler, directory="out
     browser = pw.chromium.launch()
     for index, complaint in enumerate(cases):
         page = browser.new_page(viewport={"width":390,"height":844})
+        page.add_init_script("""window.SpeechRecognition = class {
+            continuous = false;
+            start() { window.mic = this; this.onstart(); }
+            stop() { this.onend(); }
+            abort() {}
+            hear(words, final=true) {
+                this.onresult({results:words.map((transcript,i) =>
+                    Object.assign([{transcript}],{isFinal:final || i < words.length-1}))});
+            }
+        }""")
         page.clock.set_fixed_time("2027-01-01T09:00:00Z")
         page.goto(f"http://127.0.0.1:{server.server_port}/assistant/")
         ta = index == 4
         if ta:
             page.get_by_label("Language",exact=True).select_option("ta")
-        page.get_by_label("அசல் புகார்" if ta else "Original complaint",exact=True).fill(complaint)
+        box = page.get_by_role("textbox",name="அசல் புகார்" if ta else "Original complaint",exact=True)
+        if index in (0,4):
+            record = page.locator(".mic-button")
+            record.click()
+            assert page.evaluate("mic.continuous && mic.lang") == ("ta-IN" if ta else "en-IN")
+            first, second = complaint.split(" ",1)
+            page.evaluate("s=>mic.hear([s])",first)
+            page.evaluate("s=>mic.hear([s,'incorrect'],false)",first)
+            page.evaluate("parts=>mic.hear(parts)",[first,second])
+            expect(box).to_be_disabled()
+            record.click()
+            expect(box).to_have_value(complaint)
+            record.click()
+            page.evaluate("mic.hear(['extra'])")
+            record.click()
+            expect(box).to_have_value(complaint+" extra")
+        box.fill(complaint)
         page.get_by_role("button",name="விவரங்களைச் சரிபார்" if ta else "Review facts",exact=True).click()
         entries = [
             ("முழுப் பெயர்","Applicant full name","மாதிரி குடியிருப்பாளர்" if ta else "Sample Resident"),

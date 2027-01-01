@@ -18,6 +18,38 @@ function microphone() {
   };
 }
 
+test("dictation resumes after a pause and accepts final corrections during stop", async () => {
+  let mic, starts=0;
+  class Mock {
+    continuous=false;
+    start(){mic=this; starts++;}
+    stop(){}
+    abort(){}
+  }
+  const events=[];
+  const session=recognitionProvider({SpeechRecognition:Mock}).start("ta-IN",e=>events.push(e),5000,()=>{},true);
+  const hear=(transcript,isFinal=true)=>mic.onresult({results:[Object.assign([{transcript}],{isFinal})]});
+  hear("மாதிரி தெரு");
+  mic.onend();
+  await new Promise(resolve=>setTimeout(resolve,300));
+  assert.equal(starts,2);
+  hear("wrong",false);
+  session.stop();
+  hear("விளக்கு இல்லை");
+  mic.onend();
+  assert.deepEqual(events,[{type:"result",text:"மாதிரி தெரு விளக்கு இல்லை"}]);
+});
+
+test("a network failure retains only finalized dictation",()=>{
+  let mic;
+  class Mock { continuous=false; start(){mic=this;} }
+  const events=[];
+  recognitionProvider({SpeechRecognition:Mock}).start("en-IN",e=>events.push(e),5000,()=>{},true);
+  mic.onresult({results:[Object.assign([{transcript:"Road"}],{isFinal:true}),Object.assign([{transcript:"wrong"}],{isFinal:false})]});
+  mic.onerror({error:"network"});
+  assert.deepEqual(events,[{type:"error",reason:"network",partial:"Road"}]);
+});
+
 function speaker(voices) {
   let latest;
   let cancellations = 0;

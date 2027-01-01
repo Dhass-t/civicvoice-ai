@@ -19,7 +19,8 @@ export function Microphone() {
 
 type Reading = {id: string; label: string; text: string; prompt?: Prompt};
 
-export function VoiceGuide({ language, readings, update, onCommand, onBusy }: {
+export function VoiceGuide({ language, readings, update, onCommand, onBusy, complaint }: {
+  complaint?: string;
   language: Language;
   readings: Reading[];
   update?: (answer: string) => void;
@@ -27,6 +28,8 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy }: {
   onBusy?: (busy: boolean) => void;
 }) {
   const t = messages[language];
+  const longAnswer = complaint !== undefined;
+  const tamil = language === "ta-IN";
   const session = useRef<Session | null>(null);
   const [available, setAvailable] = useState<boolean | null>(null);
   const [audio, setAudio] = useState<AudioState>();
@@ -78,7 +81,11 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy }: {
         if (event.type === "recording") return setAudio("recording");
         completed = true;
         session.current = null;
-        if (event.type === "error") return fail(event.reason);
+        const write = (text:string) => update?.([complaint?.trimEnd(),text].filter(Boolean).join(" "));
+        if (event.type === "error") {
+          if (event.partial) write(event.partial);
+          return fail(event.reason);
+        }
         if (command) {
           const action = commandFor(event.text);
           setAudio(undefined);
@@ -87,10 +94,10 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy }: {
           else setFeedback(onCommand?.(action, event.text) ?? t.commandRetry);
           return;
         }
-        update?.(event.text);
+        write(event.text);
         setDictated(true);
         setAudio("ready");
-      },45000,setInterim);
+      },longAnswer && !command ? 300000 : 45000,setInterim,longAnswer && !command);
       if (!completed) session.current = current;
     } catch (failure) {
       fail(failure instanceof DOMException && (failure.name === "NotAllowedError" || failure.name === "SecurityError")
@@ -116,12 +123,15 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy }: {
   const locked = !available || playbackBusy || audio === "waiting" || audio === "processing";
   return <section className="voice-panel" aria-label={t.listenInstructions}>
     <p id="microphone-disclosure">{t.permission}</p>
+    {longAnswer && <p>{tamil
+      ? "தமிழில் பேசுங்கள். முடித்ததும் பதிவை நிறுத்தவும். புதிய பதிவு ஏற்கெனவே உள்ள உரையுடன் சேரும். மாற்ற வேண்டிய உரையை முதலில் நீக்கவும்."
+      : "Speak in English. Tap Stop recording when finished. New speech adds to your text. Delete any words you want to replace first."}</p>}
     <div className="mic-actions">
       {update && <button type="button" className="mic-button" aria-describedby="microphone-disclosure"
         data-recording={active && !commandMode} disabled={locked || (active && commandMode)}
         onClick={() => active ? stop() : start()}>
         <span className="mic-disc">{active && !commandMode ? <span aria-hidden="true">■</span> : <Microphone />}</span>
-        {active && !commandMode ? t.stop : error || dictated ? t.retry : t.mic}
+        {active && !commandMode ? t.stop : complaint?.trim() ? (tamil ? "தொடர்ந்து பேசவும்" : "Continue recording") : error || dictated ? t.retry : t.mic}
       </button>}
       {onCommand && <button type="button" className="button secondary" aria-describedby="microphone-disclosure"
         data-recording={active && commandMode} disabled={locked || (active && !commandMode)}
@@ -163,13 +173,13 @@ export function Capture({ language, field, prompt, value, update, answer, back }
 
   return (
     <div className="workspace">
-      <VoiceGuide language={language} update={update} onBusy={setActive}
+      <VoiceGuide language={language} update={update} onBusy={setActive} complaint={field === "description" ? value : undefined}
         onCommand={command => {
           if (command === "back") back();
           else if (command === "skip" && !required) answer("");
           else if (command === "correct" || command === "no") {
             form.current?.parentElement?.querySelector<HTMLButtonElement>(".mic-button")?.focus();
-            return t.correctionHint;
+            return field === "description" ? (language === "ta-IN" ? "தவறான உரையை நீக்கிவிட்டு மீண்டும் பேசவும்." : "Delete the incorrect text before recording again.") : t.correctionHint;
           } else if (command === "next" || command === "yes") {
             if (invalid) {
               setValidated(true);

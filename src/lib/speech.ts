@@ -14,6 +14,7 @@ function claimAudio() {
 }
 
 interface Recognition {
+  continuous?: boolean;
   lang: string;
   interimResults: boolean;
   onstart: (() => void) | null;
@@ -33,15 +34,21 @@ type RecognitionBrowser = {
 export type RecognitionEvent =
   | { type: "recording" }
   | { type: "result"; text: string }
-  | { type: "error"; reason: "denied" | "network" | "noMicrophone" | "noSpeech" | "failed" | "languageUnavailable" };
+  | { type: "error"; partial?: string; reason: "denied" | "network" | "noMicrophone" | "noSpeech" | "failed" | "languageUnavailable" };
 
 export function recognitionProvider(browser: RecognitionBrowser = window as Window & RecognitionBrowser) {
   const Constructor = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
   if (!Constructor) return null;
 
   return {
-    start(language: Language, notify: (event: RecognitionEvent) => void, timeoutMs = 45000, interim?: (text:string)=>void) {
+    start(language: Language, notify: (event: RecognitionEvent) => void, timeoutMs = 45000, interim?: (text:string)=>void, dictation = false) {
       const recognition = new Constructor();
+      const continuous = dictation && "continuous" in recognition;
+      if (continuous) recognition.continuous = true;
+      let previous = "", current = "";
+      let retry: ReturnType<typeof setTimeout> | undefined;
+      let silentEnds = 0;
+      const transcript = () => [previous,current].filter(Boolean).join(" ");
       recognition.lang = language;
       recognition.interimResults = Boolean(interim);
       const release = claimAudio();
@@ -51,6 +58,7 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
       function close() {
         closed = true;
         clearTimeout(timer);
+        clearTimeout(retry);
         release();
         recognition.onstart = recognition.onresult = recognition.onerror = recognition.onend = null;
       }
@@ -64,7 +72,7 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
       function finish(event: RecognitionEvent) {
         if (closed) return;
         close();
-        notify(event);
+        notify(event.type === "error" && transcript() ? {...event,partial:transcript()} : event);
       }
 
       recognition.onstart = () => {
@@ -72,6 +80,13 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
       };
       recognition.onresult = ({ results }) => {
         if (closed) return;
+        if (continuous) {
+          // Each event replaces the browser's cumulative list for this session.
+          const parts = Array.from(results);
+          current = parts.filter(r => r.isFinal !== false).map(r => r[0]?.transcript.trim()).filter(Boolean).join(" ");
+          interim?.([previous,...parts.map(r => r[0]?.transcript.trim())].filter(Boolean).join(" "));
+          return;
+        }
         if (Array.from(results).some(result => result.isFinal === false)) {
           interim?.(Array.from(results,r=>r[0]?.transcript.trim()).filter(Boolean).join(" "));
           return;
@@ -83,6 +98,7 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
         notify(text ? { type: "result", text } : { type: "error", reason: "noSpeech" });
       };
       recognition.onerror = ({ error }) => {
+        if (continuous && error === "no-speech") return; // end handles pauses
         const reason = ["not-allowed", "service-not-allowed"].includes(error) ? "denied"
           : error === "network" ? "network"
           : error === "audio-capture" ? "noMicrophone"
@@ -91,11 +107,30 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
           : "failed";
         finish({ type: "error", reason });
       };
-      recognition.onend = () => finish({ type: "error", reason: "noSpeech" });
-      const timer = setTimeout(() => {
+      function complete() {
+        const text = transcript();
+        finish(text ? {type:"result",text} : {type:"error",reason:"noSpeech"});
+      }
+      recognition.onend = () => {
+        if (closed || retry) return;
+        if (!continuous || stopping) return complete();
+        silentEnds = current ? 0 : silentEnds + 1;
+        if (silentEnds >= 3) return complete();
+        previous = transcript();
+        current = "";
+        retry = setTimeout(() => {
+          retry = undefined;
+          if (closed || stopping) return;
+          try { recognition.start(); } catch { finish({type:"error",reason:"failed"}); }
+        }, 200);
+      };
+      function timeout() {
+        if (closed) return;
+        const text = transcript();
         abort();
-        notify({ type: "error", reason: "failed" });
-      }, timeoutMs);
+        notify(text ? {type:"result",text} : { type: "error", reason: "failed" });
+      }
+      let timer = setTimeout(timeout, timeoutMs);
 
       try {
         recognition.start();
@@ -108,11 +143,15 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
         stop() {
           if (closed || stopping) return;
           stopping = true;
+          if (retry) return complete();
+          if (continuous) {
+            clearTimeout(timer);
+            timer = setTimeout(timeout, 3000);
+          }
           try {
             recognition.stop();
           } catch {
-            abort();
-            notify({ type: "error", reason: "failed" });
+            timeout();
           }
         },
         cancel: abort,

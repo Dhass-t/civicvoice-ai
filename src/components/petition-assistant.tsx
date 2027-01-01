@@ -11,6 +11,7 @@ function save(blob:Blob,name:string){
   link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 export function PetitionAssistant(){
+  const [voiceBusy,setVoiceBusy]=useState(false);
   const [ta,setTa]=useState(false),[raw,setRaw]=useState(""),[facts,setFacts]=useState<Facts>(),[field,setField]=useState<Key>("complaint");
   const [configured,setConfigured]=useState("deterministic"),[consent,setConsent]=useState(false),[asset,setAsset]=useState(false);
   const [confirmed,setConfirmed]=useState(false),[approved,setApproved]=useState(false),[preview,setPreview]=useState(""),[busy,setBusy]=useState(false);
@@ -18,7 +19,6 @@ export function PetitionAssistant(){
   const [warnings,setWarnings]=useState<string[]>([]);
   const controls=useRef<HTMLElement>(null);
   const [hints,setHints]=useState<string[]>([]);
-  const appendComplaint=useRef(false);
   const [durationChecked,setDurationChecked]=useState(false);
   const t=(en:string,tm:string)=>ta?tm:en;
   useEffect(()=>{
@@ -77,6 +77,7 @@ export function PetitionAssistant(){
   return <main className="assistant-page" lang={ta?"ta":"en"}><section ref={controls} className="assistant-controls">
     <Link href="/">← CivicVoice AI</Link><h1>{title}</h1>
     <fieldset disabled={busy}><legend>{t("Petition language","மனு மொழி")}</legend>
+    <fieldset disabled={voiceBusy}>
     <select aria-label="Language" disabled={!!preview} value={ta?"ta":"en"} onChange={e=>{setTa(e.target.value==="ta");setConfirmed(false);}}><option value="en">English</option><option value="ta">தமிழ்</option></select>
     {configured!=="deterministic"&&<label><input type="checkbox" checked={consent} disabled={!!facts} onChange={e=>setConsent(e.target.checked)}/> {t("Send this transcript and complaint details to "+configured+" for translation, drafting and review. Omit private details. Google may use free tier inputs for product improvement.","மொழிபெயர்ப்பு, மனு தயாரிப்பு மற்றும் சரிபார்ப்புக்கு புகாரை "+configured+" சேவைக்கு அனுப்ப ஒப்புக்கொள்கிறேன். தனிப்பட்ட தகவல்களைத் தவிர்க்கவும். இலவச சேவையில் Google தகவல்களைப் பயன்படுத்தலாம்.")}</label>}
     <p role="status">{status||"Deterministic"}{tokens>0&&" · "+tokens+" tokens"}</p>
@@ -96,15 +97,18 @@ export function PetitionAssistant(){
       <button onClick={compose} disabled={!confirmed}>{t("Prepare petition","மனுவைத் தயாரி")}</button>
       <button onClick={()=>save(new Blob(["DRAFT\n"+JSON.stringify({original:raw,facts},null,2)],{type:"text/plain"}),"petition-draft.txt")}>{t("Save incomplete draft","வரைவைச் சேமி")}</button>
     </>}
+    </fieldset>
     {warnings.map((s,i)=><p key={i}>{s}</p>)}
+    {!facts && !ta && <p>Speaking Tamil? Select தமிழ் under Petition language before recording.</p>}
+    {!facts && ta && <p>ஆங்கிலத்தில் பேச விரும்பினால் மனு மொழியில் English என்பதைத் தேர்ந்தெடுக்கவும்.</p>}
     <VoiceGuide language={ta?"ta-IN":"en-IN"} readings={(preview?[preview,...preview.split("\n\n")]:[facts?(ta?tamilLabels[field]:labels[field]):title]).map((text,i)=>({text,id:String(i),label:i?String(i):title}))}
+      onBusy={setVoiceBusy} complaint={!facts ? raw : !preview && field==="complaint" ? facts.complaint : undefined}
       update={preview?undefined:facts?v=>{
-        const value=appendComplaint.current?facts.complaint+" "+v:v;
-        appendComplaint.current=false;edit(field,value);setField(missing({...facts,[field]:value})[0]||field);
+        edit(field,v);setField(missing({...facts,[field]:v})[0]||field);
       }:setRaw} onCommand={(command,text)=>{
         if(/^(start again|மீண்டும் தொடங்கு)$/iu.test(text)){location.reload();return title;}
         if(preview&&/^(read petition|மனுவை வாசி)$/iu.test(text)){window.setTimeout(()=>controls.current?.querySelector<HTMLButtonElement>(".speech-playback button")?.click(),250);return title;}
-        if(facts&&/^(add another complaint|மற்றொரு புகார் சேர்)$/iu.test(text)){setPreview("");setConfirmed(false);setApproved(false);appendComplaint.current=true;setField("complaint");return title;}
+        if(facts&&/^(add another complaint|மற்றொரு புகார் சேர்)$/iu.test(text)){setPreview("");setConfirmed(false);setApproved(false);setField("complaint");return title;}
         if(preview&&/^(?:download|பதிவிறக்கு)$/iu.test(text)&&approved){void download();return title;}
         if(preview&&recipient?.address&&(command==="yes"||/^(confirm|உறுதி)$/iu.test(text))){setApproved(true);return title;}
         if(!facts&&raw&&(command==="next"||command==="yes")){void analyse();return title;}
