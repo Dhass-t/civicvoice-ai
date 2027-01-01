@@ -40,6 +40,10 @@ jobs:
           node --experimental-strip-types evaluation/holdout.mjs test-results/unseen.json --unseen --check
       - name: Production build
         run: npm run build
+      - name: Offline export
+        env:
+          CIVICVOICE_STATIC_EXPORT: "1"
+        run: npm run build
       - name: Type check with generated Next.js types
         run: npm run typecheck
       - name: Check static routes, assets and local release archive

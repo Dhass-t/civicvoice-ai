@@ -2,7 +2,7 @@
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {VoiceGuide} from "./capture";
-import {emptyFacts,intake,issues,keys,labels,letter,missing,retrieve,suggestions,groundedParagraphs,information,type Facts,type Key} from "../lib/petition-assistant";
+import {emptyFacts,intake,issues,keys,labels,letter,missing,retrieve,suggestions,groundedParagraphs,type Facts,type Key} from "../lib/petition-assistant";
 import {petitionPdf} from "../lib/pdf-download";
 
 const tamilLabels:Record<Key,string>={name:"முழுப் பெயர்",address:"முழு அஞ்சல் முகவரி",phone:"தொடர்பு எண்",complaint:"புகார் விவரம்",street:"தெரு",landmark:"அடையாள இடம்",ward:"வார்டு",town:"ஊர்",localBody:"உள்ளாட்சி அமைப்பு",taluk:"வட்டம்",district:"மாவட்டம்",state:"மாநிலம்",pin:"அஞ்சல் எண்",duration:"கால அளவு",impact:"ஏற்பட்ட பாதிப்பு",actions:"கோரிக்கைகள்",previous:"முந்தைய மனு விவரம் அல்லது இல்லை",enclosures:"இணைப்புகள்"};
@@ -17,11 +17,11 @@ export function PetitionAssistant(){
   const [status,setStatus]=useState(""),[tokens,setTokens]=useState(0);
   const [warnings,setWarnings]=useState<string[]>([]);
   const controls=useRef<HTMLElement>(null);
+  const [hints,setHints]=useState<string[]>([]);
   const appendComplaint=useRef(false);
   const [durationChecked,setDurationChecked]=useState(false);
   const t=(en:string,tm:string)=>ta?tm:en;
   useEffect(()=>{
-    if(!["localhost","127.0.0.1"].includes(location.hostname))return;
     fetch("/api/petition/").then(r=>r.json()).then(v=>{if(["gemini","ollama","lmstudio"].includes(v.configured))setConfigured(v.configured);}).catch(()=>{});
   },[]);
   const recipient=facts&&retrieve(facts,asset,ta);
@@ -31,7 +31,7 @@ export function PetitionAssistant(){
   async function ask(stage:string,input:unknown){
     if(!consent||configured==="deterministic")return;
     try{
-      const r=await fetch("/api/petition/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({stage,input:JSON.stringify(input),transcript:raw,consent:true})});
+      const r=await fetch("/api/petition/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({stage,input:JSON.stringify(input),transcript:stage==="extract"?raw:"",consent:true})});
       const answer=await r.json();
       if(!answer.result){setStatus("Deterministic · "+(answer.reason||"unavailable"));return;}
       setTokens(n=>n+(answer.tokens||0));setStatus(answer.provider+" · "+answer.model);return answer.result;
@@ -41,7 +41,8 @@ export function PetitionAssistant(){
     if(!raw.trim()||busy)return;
     setBusy(true);
     try{
-      const base=intake(raw), proposed=await ask("extract",raw);
+      const base=intake(raw), proposed=await ask("extract",{text:raw,language:ta?"Tamil":"English"});
+      setHints([proposed?.normalized,proposed?.translation,proposed?.categories?.join(", "),proposed?.question].filter(Boolean));
       const detail=proposed?.fields?.complaint;
       const keepsIssues=typeof detail==="string" && issues(raw).every(c=>issues(detail).includes(c));
       const next={...base,...proposed?.fields,complaint:keepsIssues?detail:base.complaint};
@@ -49,17 +50,18 @@ export function PetitionAssistant(){
     }finally{setBusy(false);}
   }
   async function compose(){
-    if(!facts||!recipient||pending.length||!confirmed||durationQuestion||busy)return;
+    if(preview||!facts||!recipient||pending.length||!confirmed||durationQuestion||busy)return;
     setBusy(true);setWarnings([]);setApproved(false);
     try{
       const to=[recipient.office,recipient.address].filter(Boolean).join("\n");
       const date=new Intl.DateTimeFormat(ta?"ta-IN":"en-IN",{dateStyle:"long"}).format(new Date());
-      const data={language:ta?"Tamil":"English",...information(facts,confirmed,asset,ta),recipient,original:raw};
+      const shared={...facts,name:"",address:"",phone:"",pin:""};
+      const data={language:ta?"Tamil":"English",facts:shared,confirmed,asset,original:raw};
       const base=letter(facts,to,ta,date);
       const draft=await ask("draft",data);
       if(draft?.paragraphs){
         const candidate=letter(facts,to,ta,date,draft.paragraphs);
-        const review=await ask("review",{...data,candidate});
+        const review=await ask("review",{...data,paragraphs:draft.paragraphs});
         const grounded=groundedParagraphs(draft.paragraphs,facts,ta);
         if(review?.isValid&&grounded){
           setWarnings([...review.warnings,...review.suggestedCorrections]);setPreview(candidate);return;
@@ -76,11 +78,12 @@ export function PetitionAssistant(){
     <Link href="/">← CivicVoice AI</Link><h1>{title}</h1>
     <fieldset disabled={busy}><legend>{t("Petition language","மனு மொழி")}</legend>
     <select aria-label="Language" disabled={!!preview} value={ta?"ta":"en"} onChange={e=>{setTa(e.target.value==="ta");setConfirmed(false);}}><option value="en">English</option><option value="ta">தமிழ்</option></select>
-    {configured!=="deterministic"&&<label><input type="checkbox" checked={consent} disabled={!!facts} onChange={e=>setConsent(e.target.checked)}/> Send this transcript and confirmed personal details to {configured} for extraction, drafting and review.</label>}
+    {configured!=="deterministic"&&<label><input type="checkbox" checked={consent} disabled={!!facts} onChange={e=>setConsent(e.target.checked)}/> {t("Send this transcript and complaint details to "+configured+" for translation, drafting and review. Omit private details. Google may use free tier inputs for product improvement.","மொழிபெயர்ப்பு, மனு தயாரிப்பு மற்றும் சரிபார்ப்புக்கு புகாரை "+configured+" சேவைக்கு அனுப்ப ஒப்புக்கொள்கிறேன். தனிப்பட்ட தகவல்களைத் தவிர்க்கவும். இலவச சேவையில் Google தகவல்களைப் பயன்படுத்தலாம்.")}</label>}
     <p role="status">{status||"Deterministic"}{tokens>0&&" · "+tokens+" tokens"}</p>
     <label>{t("Original complaint","அசல் புகார்")}<textarea maxLength={6000} value={raw} readOnly={!!facts} onChange={e=>setRaw(e.target.value)}/></label>
     {!facts&&<button disabled={!raw.trim()} onClick={analyse}>{t("Review facts","விவரங்களைச் சரிபார்")}</button>}
     {facts&&<>
+      {hints.map((hint,i)=><p key={i}>{t("Suggestion","பரிந்துரை")} · {hint}</p>)}
       {suggestions(raw).map(s=><p key={s}>{t("Please check","சரிபார்க்கவும்")} · {s}</p>)}
       {durationQuestion&&<div><p>{t("Did you mean 45 years or 4–5 years?","45 ஆண்டுகளா அல்லது 4–5 ஆண்டுகளா?")}</p>
         {["45","4–5"].map(n=><button key={n} onClick={()=>{edit("duration",n+t(" years"," ஆண்டுகள்"));setDurationChecked(true);}}>{n}</button>)}</div>}

@@ -28,7 +28,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(Path(_
 
 def check_export(root):
     config = json.loads(Path("vercel.json").read_bytes())
-    assert config["outputDirectory"] == "out" and config["framework"] is None
+    assert "outputDirectory" not in config and config["framework"] == "nextjs"
     assert config["git"]["deploymentEnabled"] is False
     assert config["installCommand"] == "npm ci" and config["buildCommand"] == "npm run build"
     policies = {rule["source"]: header["value"] for rule in config["headers"]
