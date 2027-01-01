@@ -1,4 +1,4 @@
-﻿# CivicVoice AI · மக்கள் குரல்
+# CivicVoice AI · மக்கள் குரல்
 
 CivicVoice AI helps Greater Chennai residents prepare a civic petition in Tamil or English. Describe the issue, confirm the facts, and print or save an editable A4 petition. The app suggests a verified channel for drinking water, streetlights, roads, garbage collection or drainage when the available details support one.
 
@@ -59,3 +59,7 @@ Open `/voice/` to check device support using fictional details. At home choose *
 ## Government reply assistance
 
 Open **Understand a reply** to paste Tamil or English text or open a UTF-8 `.txt` file. The app flags supported rejection wording, appeal instructions, document requests and possible deadlines. Relative deadlines stay as written. Check each possible finding against the quoted wording and select the details to include in a follow-up draft. Read-back uses an on-device voice when available. Reply text is cleared when you leave the screen. For PDF, Word or scanned material, paste the readable text.
+
+## Local AI petition workflow
+
+Open **Open petition assistant** from the home page to review multiple issues, confirm a sourced recipient and prepare a bilingual petition. The static export uses deterministic processing. The optional Next.js server supports Gemini, Ollama and an installed LM Studio model. [Local setup and test commands](docs/STEP_29_LLM_INTEGRATION.md)

@@ -101,3 +101,6 @@ Read the repository's local Codex session records for the model and effort field
 | Publication request (30 Dec, 16:54 UTC) | `gpt-6.2-sol` | Medium |
 
 Earlier, unattributed turn records showed additional models and efforts. Those settings remain unmapped to milestones. No usage or cost totals were recovered.
+## Step 29
+
+The agent runtime identified the coding model as `gpt-6.2-astra`. Its configured reasoning effort was unavailable. The application used a separate local Qwen3.5 4B model through LM Studio. In the direct synthetic provider run, extraction reported 168 total tokens, drafting 330 and independent review 852. The reviewer rejected the candidate. These are application token counts for one run only.

@@ -1,6 +1,8 @@
 # Project state
 
-**Step 28 local candidate** · 232 Node tests passed. Chromium, Chrome and Edge passed 19 regression scenarios each. Thirty directly downloaded PDFs across Chromium and WebKit parsed and rendered. Genuine phone speech, native file opening and fluent Tamil acceptance remain open. Production uses the previous release. [Acceptance report](docs/real-world-acceptance.md)
+**Step 29 local development** adds an optional loopback LLM workflow, independent petition review, multi-issue intake and searchable PDF downloads. Step 28 commit `78dec7c` is the last verified Vercel deployment. [Local integration](docs/STEP_29_LLM_INTEGRATION.md) · [Validation and acceptance](docs/PETITION_VALIDATION_REPORT.md)
+
+**Step 28 baseline** · 232 Node tests passed. Chromium, Chrome and Edge passed 19 regression scenarios each. Thirty directly downloaded PDFs across Chromium and WebKit parsed and rendered. Genuine phone speech, native file opening and fluent Tamil acceptance remain open. [Acceptance report](docs/real-world-acceptance.md)
 
 **Publication status** · Released on Vercel Hobby on 31 December 2026.
 

@@ -102,3 +102,7 @@ Automated coverage included selected WCAG rules, keyboard and focus checks, Tami
 ## Release status and missing evidence
 
 The local judge route is `/demo/`. It uses fictional details, tab memory and a simulated receipt. Public HTTPS and hosted CI passed. Government filing and citizen interviews remain outside the verified results. Live Tamil and mixed speech, real phones, office acceptance, directory freshness and an independently labelled evaluation set remain open. Reply assistance is in Git from `3d55e16`. [Submission brief](SUBMISSION.md) · [Demo script](DEMO_SCRIPT.md) · [Deployment evidence](codex-evidence/07-deploy/record.md)
+
+## Step 29 local integration
+
+[Implementation and reproduction](docs/STEP_29_LLM_INTEGRATION.md) · [Architecture and sources](docs/AI_ARCHITECTURE.md) · [Validation, failures and repairs](docs/PETITION_VALIDATION_REPORT.md) · [Voice acceptance](docs/VOICE_TEST_RESULTS.md)
