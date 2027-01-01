@@ -27,13 +27,13 @@ export async function petitionPdf(text: string) {
   canvas.height = 1684;
   const ctx = canvas.getContext("2d");
   if (!ctx || !text.trim()) throw Error("Document unavailable");
-  const margin = 142, maxWidth = canvas.width - 2 * margin;
+  const margin = 116, maxWidth = canvas.width - 2 * margin;
   let y = margin;
   function clear() {
     ctx!.fillStyle = "white";
     ctx!.fillRect(0, 0, canvas.width, canvas.height);
     ctx!.fillStyle = "#171717";
-    ctx!.font = '24px "Noto Sans Tamil", Georgia, serif';
+
     y = margin;
   }
   async function flush() {
@@ -56,30 +56,40 @@ export async function petitionPdf(text: string) {
     rows.length=0;
     clear();
   }
-  async function line(value: string) {
-    if (y > canvas.height - margin) await flush();
-    if (value) {
-      rows.push({value,baseline:y});
-      ctx!.fillText(value, margin, y);
-    }
-    y += value ? 37 : 15;
-  }
   clear();
   const segments = new Intl.Segmenter(undefined, {granularity:"grapheme"});
   for (const paragraph of text.split(/\r?\n/)) {
-    ctx.font=(/^(Subject|பொருள்)/u.test(paragraph)?"bold ":"")+'24px "Noto Sans Tamil", Georgia, serif';
+    if (!paragraph.trim()) {
+      if (rows.length) y += 16;
+      continue;
+    }
+    const subject = /^(Subject|பொருள்)/iu.test(paragraph);
+    const heading = /^(From|To|அனுப்புநர்|பெறுநர்|Requested action|கோரிக்கைகள்)$/iu.test(paragraph);
+    const closing = /^(Thanking you|நன்றி)/iu.test(paragraph);
+    ctx.font=(subject || heading ? "bold " : "")+'24px "Noto Sans Tamil", Georgia, serif';
+    const lines: string[] = [];
     let buffer = "";
     for (const word of paragraph.split(/\s+/).filter(Boolean)) {
       const candidate = buffer ? buffer + " " + word : word;
       if (ctx.measureText(candidate).width <= maxWidth) { buffer = candidate; continue; }
-      if (buffer) await line(buffer);
+      if (buffer) lines.push(buffer);
       buffer = "";
       for (const {segment} of segments.segment(word)) {
-        if (buffer && ctx.measureText(buffer+segment).width > maxWidth) { await line(buffer); buffer = ""; }
+        if (buffer && ctx.measureText(buffer+segment).width > maxWidth) { lines.push(buffer); buffer = ""; }
         buffer += segment;
       }
     }
-    await line(buffer);
+    if (buffer) lines.push(buffer);
+    const reserve = closing ? 5 : heading || subject ? 1 : 0;
+    const needed = (lines.length - 1 + reserve) * 37;
+    if (rows.length && needed <= canvas.height - 2 * margin && y + needed > canvas.height - margin) await flush();
+    for (const value of lines) {
+      if (y > canvas.height - margin) await flush();
+      ctx.fillStyle = subject || heading ? "#183651" : "#171717";
+      ctx.fillText(value, margin, y);
+      rows.push({value,baseline:y});
+      y += 37;
+    }
   }
   await flush();
   const bytes = await pdf.save();

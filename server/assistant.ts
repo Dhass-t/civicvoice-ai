@@ -14,7 +14,7 @@ export function configured(env:Settings) {
 }
 const instructions:Record<Stage,string>={
   extract:"Extract facts from Indian English, Tanglish or Tamil speech. Return JSON {fields:{...}}. Only use these keys: "+keys.join(",")+". Copy verbatim supporting spans. Omit unknown facts. Never infer names, offices, numbers or corrections.",
-  draft:"Write formal introductory and complaint paragraphs only in the requested language. Use only the citizen-confirmed facts including all complaints and duration. Omit addresses, salutation, subject, actions and signature; the renderer supplies these. Return JSON {paragraphs:[string,...]}. No invented consequences.",
+  draft:"Write concise formal complaint paragraphs in the first person in the requested language. Use only the citizen-confirmed facts including every issue, the exact duration as supplied and any confirmed impact. Keep distinct issues clear. The affected location is printed separately. Omit addresses, salutation, subject, actions and signature; the renderer supplies these. Return JSON {paragraphs:[string,...]}. No invented consequences.",
   review:"Independently compare proposed paragraphs with transcript, corrections, confirmed facts and recipient. Check grammar, translation, authority, location, sender completeness, duration, secondary issues, actions, omissions and unsupported facts. Corrections supersede transcript. Return JSON with boolean isValid, requiresUserConfirmation and string arrays errors,warnings,missingFields,unsupportedClaims,suggestedCorrections.",
 };
 const stringList=(v:unknown):v is string[]=>Array.isArray(v)&&v.length<=20&&v.every(s=>typeof s==="string"&&s.trim()&&s.length<=2400);

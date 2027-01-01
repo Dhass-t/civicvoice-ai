@@ -102,13 +102,14 @@ export function letter(f:Facts, recipient:string, tamil:boolean, date:string, pr
   const subject=issues(f.complaint).map(c=>categoryNames[c]?.[Number(tamil)]).filter(Boolean).join(", ");
   const narrative=/^no street\s*lights?[, ]+(?:and )?no (?:proper )?roads?[.!]?$/i.test(f.complaint.trim())
     ?tamil?"இப்பகுதியில் தெருவிளக்குகளும் சாலை வசதியும் இல்லை.":"The affected area lacks street lighting and roads.":f.complaint.trim();
-  const body=prose || [tamil?"நான் "+f.name+". "+location+" பகுதியில் உள்ள பிரச்சினைகள் குறித்து இம்மனுவை அளிக்கிறேன்.":"I am "+f.name+". I am writing about conditions at "+location+".",
-    narrative, f.duration && (tamil?"இந்நிலை நீடித்த காலம் ":"This situation has persisted for ")+f.duration+".",f.impact];
+  const body=prose || [narrative, f.duration && (tamil?"இந்நிலை நீடித்த காலம் ":"This situation has persisted for ")+f.duration+".",f.impact];
   return [
     [tamil?"அனுப்புநர்":"From",f.name,f.address,f.phone].filter(Boolean).join("\n"),date,
     [tamil?"பெறுநர்":"To",recipient].join("\n"),(tamil?"பொருள் – ":"Subject – ")+subject+" · "+f.town,
+    location && (tamil?"பாதிக்கப்பட்ட இடம் – ":"Affected location – ")+location,
     !/^(no|none|இல்லை)[.!]?$/iu.test(f.previous.trim()) && f.previous && (tamil?"பார்வை – ":"Reference – ")+f.previous,
     tamil?"மதிப்பிற்குரிய ஐயா/அம்மா,":"Respected Sir/Madam,",...body,
+    f.actions.trim() && (tamil?"கோரிக்கைகள்":"Requested action"),
     f.actions.split(/\n/).filter(Boolean).map((a,i)=>(i+1)+". "+a).join("\n"),
     tamil?"நன்றி.\nதங்கள் உண்மையுள்ள,":"Thanking you.\nYours faithfully,",f.name+"\n"+(tamil?"இடம் – ":"Place – ")+f.town,
     f.enclosures && (tamil?"இணைப்புகள் – ":"Enclosures – ")+f.enclosures,

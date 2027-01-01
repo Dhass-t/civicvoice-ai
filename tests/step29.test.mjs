@@ -89,3 +89,12 @@ test("transcript duration conflict forces a correction before drafting",()=>{
   assert.ok(missing({...f,complaint:"No roads for 45 years",duration:"4–5 years"}).includes("complaint"));
 });
 
+test("reviewed prose keeps the confirmed site and requested action in both languages",()=>{
+  for(const tamil of [false,true]){
+    const body=tamil?"சாலை வசதி இல்லை.":"I report a lack of roads.";
+    const text=letter({...f,street:"Park Lane"},"Office",tamil,"2027",[body]);
+    assert.ok(text.includes((tamil?"பாதிக்கப்பட்ட இடம் – ":"Affected location – ")+"Park Lane, Melur, Madurai"));
+    assert.ok(text.includes(body));
+    assert.ok(text.includes((tamil?"கோரிக்கைகள்":"Requested action")+"\n\n1. "+f.actions));
+  }
+});
