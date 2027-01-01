@@ -223,6 +223,7 @@ export function CitizenJourney() {
                 <div className="hero-caption">
                   <h2>{t.panelTitle}</h2>
                   <p>{t.panelText}</p>
+                  <Link className="tour-link" href="/assistant/" prefetch={false}>{language === "ta-IN" ? "மனு உதவியாளர்" : "Open petition assistant"} →</Link>
                   <Link className="tour-link" href="/demo/" prefetch={false}>
                     {language === "ta-IN" ? "மாதிரி மனுவைப் பாருங்கள்" : "Try the guided demo"} →
                   </Link>

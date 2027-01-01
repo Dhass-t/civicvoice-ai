@@ -227,3 +227,15 @@ dd { white-space: pre-wrap; overflow-wrap: anywhere; }
   .mic-actions .secondary { width: auto; }
   .actions { display: grid; }
 }
+.assistant-page {max-width: 52rem; margin: auto; padding: 1.25rem;}
+.assistant-controls fieldset {display: grid; gap: 1rem;}
+.assistant-controls label {display: block;}
+.assistant-controls textarea {display:block; width:100%; border:1px solid #777; padding:.5rem;}
+.assistant-controls button {padding:.65rem; border:1px solid currentColor;}
+.assistant-controls button:disabled {opacity:.55;}
+.assistant-letter p {white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 1em; orphans:3; widows:3;}
+@page assistantLetter {size:A4 portrait; margin:25mm;}
+@media print {
+  .assistant-page {page:assistantLetter; max-width:none; padding:0; color:black; font-size:12pt;}
+  .assistant-controls,.assistant-letter[data-final="false"] {display:none!important;}
+}

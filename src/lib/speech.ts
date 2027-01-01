@@ -40,10 +40,10 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
   if (!Constructor) return null;
 
   return {
-    start(language: Language, notify: (event: RecognitionEvent) => void, timeoutMs = 45000) {
+    start(language: Language, notify: (event: RecognitionEvent) => void, timeoutMs = 45000, interim?: (text:string)=>void) {
       const recognition = new Constructor();
       recognition.lang = language;
-      recognition.interimResults = false;
+      recognition.interimResults = Boolean(interim);
       const release = claimAudio();
       let closed = false;
       let stopping = false;
@@ -71,7 +71,11 @@ export function recognitionProvider(browser: RecognitionBrowser = window as Wind
         if (!closed && !stopping) notify({ type: "recording" });
       };
       recognition.onresult = ({ results }) => {
-        if (Array.from(results).some(result => result.isFinal === false)) return;
+        if (closed) return;
+        if (Array.from(results).some(result => result.isFinal === false)) {
+          interim?.(Array.from(results,r=>r[0]?.transcript.trim()).filter(Boolean).join(" "));
+          return;
+        }
         const text = Array.from(results, (result) => result[0]?.transcript.trim()).filter(Boolean).join(" ");
         if (closed) return;
         // End capture before a command can trigger spoken feedback.

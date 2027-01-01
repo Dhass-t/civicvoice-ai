@@ -1,0 +1,72 @@
+[
+  {
+    "town": [
+      "Singampunari",
+      "சிங்கம்புணரி"
+    ],
+    "district": [
+      "Sivaganga",
+      "Sivagangai",
+      "சிவகங்கை"
+    ],
+    "aliases": [
+      "Town Panchayat",
+      "Singampunari Town Panchayat",
+      "பேரூராட்சி",
+      "சிங்கம்புணரி பேரூராட்சி"
+    ],
+    "office": [
+      "Executive Officer\nSingampunari Town Panchayat",
+      "செயல் அலுவலர்\nசிங்கம்புணரி பேரூராட்சி"
+    ],
+    "address": [
+      "",
+      ""
+    ],
+    "categories": [
+      "lights",
+      "roads",
+      "garbage",
+      "drainage",
+      "water"
+    ],
+    "source": "https://sivaganga.nic.in/directory/eo-singampunari-town-panchayat/",
+    "checkedAt": "2027-01-01",
+    "status": "verified",
+    "reviewDueAt": "2027-04-01"
+  },
+  {
+    "town": [
+      "Mylampatti",
+      "மயிலம்பட்டி"
+    ],
+    "district": [
+      "Coimbatore",
+      "கோயம்புத்தூர்"
+    ],
+    "aliases": [
+      "Village Panchayat",
+      "Mylampatti Village Panchayat",
+      "ஊராட்சி"
+    ],
+    "office": [
+      "Special Officer\nMylampatti Village Panchayat",
+      "தனி அலுவலர்\nமயிலம்பட்டி ஊராட்சி"
+    ],
+    "address": [
+      "Village Panchayat Office, Mylampatti, Sulur Block, Coimbatore",
+      "ஊராட்சி அலுவலகம், மயிலம்பட்டி, சூலூர் வட்டாரம், கோயம்புத்தூர்"
+    ],
+    "categories": [
+      "lights",
+      "roads",
+      "garbage",
+      "drainage",
+      "water"
+    ],
+    "source": "https://tntenders.gov.in/nicgep/app?component=%24DirectLink&page=FrontEndLatestActiveTenders&service=direct&sp=SaXUezlpneaQAAiOjAABvzA%3D%3D",
+    "checkedAt": "2027-01-01",
+    "status": "verified",
+    "reviewDueAt": "2027-04-01"
+  }
+]

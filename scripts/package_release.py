@@ -41,12 +41,12 @@ def check_export(root):
         if not path.is_file():
             continue
         name = path.relative_to(root).as_posix()
-        if not re.fullmatch(r"(?:(?:demo/|voice/|404/|_not-found/)?(?:index|404)\.html|"
-                            r"noto-tamil-license\.txt|(?:demo/|voice/|_not-found/)?(?:index|__next\.[\w./-]+)\.txt|"
+        if not re.fullmatch(r"(?:(?:assistant/|demo/|voice/|404/|_not-found/)?(?:index|404)\.html|"
+                            r"pdf-fonts/(?:latin\.woff|tamil\.woff|LICENSE\.txt)|noto-tamil-license\.txt|(?:assistant/|demo/|voice/|_not-found/)?(?:index|__next\.[\w./-]+)\.txt|"
                             r"_next/static/[\w./-]+\.(?:css|js|woff2?))", name):
             raise ValueError(f"Review unexpected export file {name}")
         files[name] = path.read_bytes()
-    for page in ("index.html", "demo/index.html", "voice/index.html", "404.html"):
+    for page in ("index.html", "assistant/index.html", "demo/index.html", "voice/index.html", "404.html"):
         for url in re.findall(r'(?:src|href)="(/_next/[^"?]+)', files[page].decode()):
             assert files[url[1:]], url
     for weight in ("400", "600"):

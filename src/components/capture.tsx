@@ -35,6 +35,7 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy }: {
   const active = audio === "waiting" || audio === "recording" || audio === "processing";
   const replay = useRef<(() => void) | null>(null);
   const [feedback, setFeedback] = useState("");
+  const [interim,setInterim] = useState("");
   const repeatTimer = useRef<number | undefined>(undefined);
   const [dictated, setDictated] = useState(false);
   const [commandMode, setCommandMode] = useState(false);
@@ -62,6 +63,7 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy }: {
   }
 
   function start(command = false) {
+    setInterim("");
     const provider = recognitionProvider();
     if (!provider) return fail("unavailable");
     if (session.current || playbackBusy) return;
@@ -88,7 +90,7 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy }: {
         update?.(event.text);
         setDictated(true);
         setAudio("ready");
-      });
+      },45000,setInterim);
       if (!completed) session.current = current;
     } catch (failure) {
       fail(failure instanceof DOMException && (failure.name === "NotAllowedError" || failure.name === "SecurityError")
@@ -129,6 +131,7 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy }: {
       {active && <button type="button" className="button secondary" onClick={cancel}>{t.cancel}</button>}
     </div>
     <p role="status">{audio ? t[audio] : feedback}</p>
+    {active && interim && <p>{interim}</p>}
     {issue && <p role="alert">{issue}</p>}
     <SpeechPlayback language={language} guideHint={readings[0]?.id === "review" ? t.reviewHelp : undefined} disabled={active} playRef={replay} onBusy={setPlaybackBusy}
       readings={readings.map((reading, index) => index ? reading : {

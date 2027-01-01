@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  output: "export",
+  output: process.env.CIVICVOICE_LOCAL_SERVER === "1" ? undefined : "export",
   trailingSlash: true,
 };
 
