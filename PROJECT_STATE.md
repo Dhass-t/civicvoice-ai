@@ -1,6 +1,6 @@
 # Project state
 
-**Manual recording** · Local capture now uses MediaRecorder independently of speech recognition where supported. Desktop Chrome synthetic audio survived 20-second pauses and three minutes of dictation. The public build still aborted after one final phrase during the read-only check. Deployment, physical Android, real speech and Gemini audio acceptance remain open. [Investigation and test report](codex-evidence/05-test/manual-recording.md)
+**Manual recording in production** · Published `7e1e5eb` on 2 January 2027. The [public assistant](https://civicvoice-ai.vercel.app/assistant/) recorded through a 20-second pause in a synthetic Chrome test. Physical Android, human speech and live Gemini audio acceptance remain open. [Production checks](codex-evidence/07-deploy/manual-recording.md) · [Investigation](codex-evidence/05-test/manual-recording.md)
 
 **Complaint dictation** · Continuous capture and resume for supported browsers, with editable text and explicit stop. Real microphone accuracy remains open. [Checks](codex-evidence/05-test/dictation.md)
 
