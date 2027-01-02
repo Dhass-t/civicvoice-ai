@@ -21,7 +21,7 @@ export function parseStatement(raw:string,ta:boolean,proposal?:Proposal):Review{
   const original=intake(text);
   const facts={...emptyFacts};
   const trace:Trace={};
-  const uncertain=new Set<Key>(proposal?.uncertainFields||[]);
+  const uncertain=new Set<Key>();
   function put(k:Key,value:string|undefined,source:Origin="spoken",evidence=value){
     if(!value?.trim() || facts[k])return;
     facts[k]=["actions","complaint","impact"].includes(k)?value.trim():clean(value);
@@ -80,6 +80,7 @@ export function parseStatement(raw:string,ta:boolean,proposal?:Proposal):Review{
     if(k==="address" && facts.homeStreet && postal(facts).split(", ").length>=3)continue;
     if(k==="complaint" && /private|railway|highway|தனியார்|நெடுஞ்சாலை/iu.test(narrative) && !/private|railway|highway|தனியார்|நெடுஞ்சாலை/iu.test(v))continue;
     put(k,k==="duration"?localDuration(v)||v:v,"model",v);
+    if(trace[k]?.source==="model" && proposal?.uncertainFields?.includes(k))uncertain.add(k);
   }
   if(!facts.homeStreet)put("address",personal.address||match(/(?:i (?:live|reside|am residing) at|home address:)\s+(.+)/iu,home));
   if(here && (!facts.town || !facts.homeTown || facts.town===facts.homeTown)){

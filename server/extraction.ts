@@ -41,6 +41,8 @@ export function unpack(value:unknown,transcript:string){
   }
   if(!Array.isArray(value.categories)||!value.categories.every(c=>["roads","lights","water","drainage","garbage"].includes(c)) ||
     !Array.isArray(value.uncertainFields)||!value.uncertainFields.every(k=>keys.includes(k))) throw Error("invalid category or uncertainty");
-  for(const k of value.uncertainFields) uncertain.add(k);
+  // Gemini sometimes marks every omitted field uncertain. Required omissions
+  // are handled by the form and optional blanks must not trigger questions.
+  for(const k of value.uncertainFields) if(fields[k as Key]) uncertain.add(k);
   return {fields,categories:value.categories,uncertainFields:[...uncertain]};
 }

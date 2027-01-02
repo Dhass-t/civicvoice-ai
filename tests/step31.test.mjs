@@ -57,11 +57,13 @@ test("full transcript requires explicit consent and nested values require spoken
   const data=blank(extractionSchema);
   data.applicant.fullName="Dhasarathan";
   data.applicant.houseNumber="987";
+  data.uncertainFields=["email","phone","previous","enclosures","street"];
   data.affectedLocation.street="North Street";
   data.complaint.requestedActions=["install streetlights","provide proper road facilities"];
   const result=unpack(data,text);
   assert.deepEqual(result.fields,{name:"Dhasarathan",street:"North Street",actions:"install streetlights\nprovide proper road facilities"});
-  assert.deepEqual(result.uncertainFields,["houseNumber"]);
+  assert.deepEqual(result.uncertainFields,["houseNumber","street"]);
+  assert.deepEqual(parseStatement(text,false,result).uncertain,["street"]);
   assert.throws(()=>unpack({...data,recipient:"Minister"},text));
   assert.throws(()=>unpack({...data,applicant:{}},text));
 });
