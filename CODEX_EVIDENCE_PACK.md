@@ -2,6 +2,8 @@
 
 # CivicVoice AI · Codex Evidence Pack
 
+**Step 31** · [Petition Assistant investigation, recording-to-PDF checks and limitations](codex-evidence/05-test/step31.md). The English test uses an offline provider fixture. Tamil and Tanglish test the local fallback. Live cloud probes are documented separately in that report.
+
 **Greater Chennai civic petition assistant · [Voice candidate `e681402`](codex-evidence/05-test/voice-validation.md) · [Correctness and reply assistance](codex-evidence/06-review/correctness.md)**
 
 Start with the [submission brief](SUBMISSION.md), [demo script](DEMO_SCRIPT.md) and [evidence index](codex-evidence/evidence-index.md). Older [judge results](codex-evidence/judge-review.md) describe earlier commits. The current branch includes the government reply feature, voice diagnostics and the local classifier.
