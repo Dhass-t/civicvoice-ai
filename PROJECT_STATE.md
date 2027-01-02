@@ -1,6 +1,6 @@
 # Project state
 
-**Step 31 production** · [Petition Assistant](https://civicvoice-ai.vercel.app/assistant/) released from `7e5e7da` and `7c72465`. Local production checks passed for English, Tamil and Tanglish. Live generic extraction, directory and mobile-emulated PDF passed on the first release. Vercel confirmed the final correction, but its public browser retest was blocked by automatic review usage limits. [Evidence and limitations](codex-evidence/05-test/step31.md)
+**Step 31 production** · [Petition Assistant](https://civicvoice-ai.vercel.app/assistant/) released from `7e5e7da` and `7c72465`. Local production checks passed for English, Tamil and Tanglish. Live generic extraction, directory and mobile-emulated PDF passed on the first release. The final public retest passed for directory lookup, replayed uncertainty handling and a mobile-emulated PDF. [Evidence and limitations](codex-evidence/05-test/step31.md)
 
 **Manual recording in production** · Published `7e1e5eb` on 2 January 2027. The [public assistant](https://civicvoice-ai.vercel.app/assistant/) recorded through a 20-second pause in a synthetic Chrome test. Physical Android, human speech and live Gemini audio acceptance remain open. [Production checks](codex-evidence/07-deploy/manual-recording.md) · [Investigation](codex-evidence/05-test/manual-recording.md)
 
