@@ -8,6 +8,8 @@ import { type Field, type Language } from "../lib/draft";
 import { messages } from "../lib/messages";
 import { recognitionProvider, type RecognitionEvent } from "../lib/speech";
 import { SpeechPlayback } from "./speech-playback";
+import {canRecord} from "../lib/recorder";
+import {ManualRecorder} from "./manual-recorder";
 
 type AudioState = "waiting" | "recording" | "processing" | "cancelled" | "ready";
 type AudioError = "unavailable" | Extract<RecognitionEvent, { type: "error" }>["reason"];
@@ -19,7 +21,9 @@ export function Microphone() {
 
 type Reading = {id: string; label: string; text: string; prompt?: Prompt};
 
-export function VoiceGuide({ language, readings, update, onCommand, onBusy, complaint }: {
+export function VoiceGuide({ language, readings, update, onCommand, onBusy, onCapture, complaint, maxLength=3000 }: {
+  onCapture?: (active:boolean)=>void;
+  maxLength?: number;
   complaint?: string;
   language: Language;
   readings: Reading[];
@@ -42,6 +46,8 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy, comp
   const repeatTimer = useRef<number | undefined>(undefined);
   const [dictated, setDictated] = useState(false);
   const [commandMode, setCommandMode] = useState(false);
+  const [manual,setManual]=useState(false);
+  const [capturing,setCapturing]=useState(false);
 
   useEffect(() => {
     const leave = () => {
@@ -50,7 +56,10 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy, comp
       if (session.current) cancel();
     };
     document.addEventListener("visibilitychange", leave);
-    const capability = window.setTimeout(() => setAvailable(window.isSecureContext && Boolean(recognitionProvider())), 0);
+    const capability = window.setTimeout(() => {
+      setManual(canRecord());
+      setAvailable(window.isSecureContext && Boolean(recognitionProvider()));
+    }, 0);
     return () => {
       document.removeEventListener("visibilitychange", leave);
       window.clearTimeout(capability);
@@ -117,17 +126,21 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy, comp
   }
 
 
-  useEffect(() => { onBusy?.(active || playbackBusy); }, [active, playbackBusy, onBusy]);
+  useEffect(() => { onBusy?.(active || playbackBusy || capturing); }, [active, playbackBusy, capturing, onBusy]);
+  useEffect(() => { onCapture?.(active || capturing); }, [active,capturing,onCapture]);
 
-  const issue = error ? t[error] : available === false ? t.unavailable : "";
-  const locked = !available || playbackBusy || audio === "waiting" || audio === "processing";
+  const issue = error ? t[error] : available === false && !manual ? t.unavailable : "";
+  const locked = capturing || !available || playbackBusy || audio === "waiting" || audio === "processing";
   return <section className="voice-panel" aria-label={t.listenInstructions}>
-    <p id="microphone-disclosure">{t.permission}</p>
-    {longAnswer && <p>{tamil
+    <p id="microphone-disclosure">{manual ? (onCommand && (tamil ? "குரல் கட்டளைகளை உலாவி பேச்சுச் சேவைக்கு அனுப்பலாம்." : "Voice commands may send audio to your browser’s speech service.")) : t.permission}</p>
+    {manual && update && <ManualRecorder language={language} existing={complaint} maxLength={maxLength}
+      recognition={!!available} disabled={active || playbackBusy} onBusy={setCapturing} update={update}/>}
+    {!manual && available && update && <p>{tamil?"ஒலிப்பதிவு வசதி இல்லை. நேரடி உரை மட்டும். பேச்சு இடைநிறுத்தத்தில் நிற்கலாம்.":"Audio recording unavailable. Live dictation only, which may stop during pauses."}</p>}
+    {!manual && longAnswer && <p>{tamil
       ? "தமிழில் பேசுங்கள். முடித்ததும் பதிவை நிறுத்தவும். புதிய பதிவு ஏற்கெனவே உள்ள உரையுடன் சேரும். மாற்ற வேண்டிய உரையை முதலில் நீக்கவும்."
       : "Speak in English. Tap Stop recording when finished. New speech adds to your text. Delete any words you want to replace first."}</p>}
     <div className="mic-actions">
-      {update && <button type="button" className="mic-button" aria-describedby="microphone-disclosure"
+      {!manual && update && <button type="button" className="mic-button" aria-describedby="microphone-disclosure"
         data-recording={active && !commandMode} disabled={locked || (active && commandMode)}
         onClick={() => active ? stop() : start()}>
         <span className="mic-disc">{active && !commandMode ? <span aria-hidden="true">■</span> : <Microphone />}</span>
@@ -143,7 +156,7 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy, comp
     <p role="status">{audio ? t[audio] : feedback}</p>
     {active && interim && <p>{interim}</p>}
     {issue && <p role="alert">{issue}</p>}
-    <SpeechPlayback language={language} guideHint={readings[0]?.id === "review" ? t.reviewHelp : undefined} disabled={active} playRef={replay} onBusy={setPlaybackBusy}
+    <SpeechPlayback language={language} guideHint={readings[0]?.id === "review" ? t.reviewHelp : undefined} disabled={active || capturing} playRef={replay} onBusy={setPlaybackBusy}
       readings={readings.map((reading, index) => index ? reading : {
         ...reading, text: [issue, feedback, reading.text].filter(Boolean).join(". "),
       })} />

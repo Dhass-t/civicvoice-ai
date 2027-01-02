@@ -102,7 +102,7 @@ export function PetitionAssistant(){
     {!facts && !ta && <p>Speaking Tamil? Select தமிழ் under Petition language before recording.</p>}
     {!facts && ta && <p>ஆங்கிலத்தில் பேச விரும்பினால் மனு மொழியில் English என்பதைத் தேர்ந்தெடுக்கவும்.</p>}
     <VoiceGuide language={ta?"ta-IN":"en-IN"} readings={(preview?[preview,...preview.split("\n\n")]:[facts?(ta?tamilLabels[field]:labels[field]):title]).map((text,i)=>({text,id:String(i),label:i?String(i):title}))}
-      onBusy={setVoiceBusy} complaint={!facts ? raw : !preview && field==="complaint" ? facts.complaint : undefined}
+      onBusy={setVoiceBusy} maxLength={facts?2400:6000} complaint={!facts ? raw : !preview && field==="complaint" ? facts.complaint : undefined}
       update={preview?undefined:facts?v=>{
         edit(field,v);setField(missing({...facts,[field]:v})[0]||field);
       }:setRaw} onCommand={(command,text)=>{
@@ -122,7 +122,7 @@ export function PetitionAssistant(){
     {preview&&<><label><input type="checkbox" disabled={!recipient?.address} checked={approved} onChange={e=>setApproved(e.target.checked)}/>{t("I reviewed the complete petition and approve this copy.","முழு மனுவையும் சரிபார்த்து ஒப்புக்கொள்கிறேன்.")}</label>
       <button disabled={!approved} onClick={download}>{t("Download PDF","PDF பதிவிறக்கு")}</button>
       <button disabled={!approved} onClick={()=>window.print()}>{t("Print / Save searchable PDF","அச்சிடு / தேடக்கூடிய PDF சேமி")}</button></>}
-    {facts&&<button onClick={()=>location.reload()}>{t("Start again","மீண்டும் தொடங்கு")}</button>}
+    {facts&&<button disabled={voiceBusy} onClick={()=>location.reload()}>{t("Start again","மீண்டும் தொடங்கு")}</button>}
     </fieldset></section>
     {preview&&<article data-final={approved} className="assistant-letter">{preview.split("\n\n").map((p,i)=><p key={i}>{/^(Subject|பொருள்)/.test(p)?<strong>{p}</strong>:p}</p>)}</article>}
     </main>;

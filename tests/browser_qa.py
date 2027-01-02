@@ -146,7 +146,7 @@ def tamil_zero_typing(browser, url):
     page = local_page(browser, url, 390)
     try:
         page.add_init_script("""
-            window.SpeechRecognition = class {
+            window.MediaRecorder = undefined; /* recognition-only fallback */ window.SpeechRecognition = class {
                 start() {
                     if (this.lang !== 'ta-IN') throw Error('Unexpected locale');
                     this.onstart?.();
@@ -202,7 +202,7 @@ def voice_diagnostics(browser, url):
     page = local_page(browser, url)
     try:
         page.add_init_script("""
-            window.SpeechRecognition = undefined;
+            window.MediaRecorder = undefined; /* recognition-only fallback */ window.SpeechRecognition = undefined;
             window.webkitSpeechRecognition = undefined;
             window.voices = [{lang: 'en-IN', localService: true}];
             speechSynthesis.getVoices = () => window.voices;
@@ -239,7 +239,7 @@ def voice_commands(browser, url):
     try:
         page.add_init_script("""
             window.calls = [];
-            window.SpeechRecognition = class {
+            window.MediaRecorder = undefined; /* recognition-only fallback */ window.SpeechRecognition = class {
                 start() {
                     if (this.lang !== 'ta-IN') throw Error('Wrong language');
                     window.liveMic = this;
@@ -312,7 +312,7 @@ def microphone_error(browser, url):
     page = local_page(browser, url)
     try:
         page.add_init_script("""
-            window.SpeechRecognition = class {
+            window.MediaRecorder = undefined; /* recognition-only fallback */ window.SpeechRecognition = class {
                 start() { setTimeout(() => this.onerror?.({error: 'not-allowed'}), 10); }
                 abort() {}
             };
@@ -517,7 +517,7 @@ def insecure_microphone_fallback(browser, url):
     try:
         page.add_init_script("""
             Object.defineProperty(window, 'isSecureContext', { value: false });
-            window.SpeechRecognition = class {};
+            window.MediaRecorder = undefined; /* recognition-only fallback */ window.SpeechRecognition = class {};
         """)
         start(page, url)
         expect(button(page, "Start recording")).to_be_disabled()

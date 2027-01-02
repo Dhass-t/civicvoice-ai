@@ -17,7 +17,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(StaticHandler, directory="out
     browser = pw.chromium.launch()
     for index, complaint in enumerate(cases):
         page = browser.new_page(viewport={"width":390,"height":844})
-        page.add_init_script("""window.SpeechRecognition = class {
+        page.add_init_script("""window.MediaRecorder = undefined; /* recognition-only fallback */ window.SpeechRecognition = class {
             continuous = false;
             start() { window.mic = this; this.onstart(); }
             stop() { this.onend(); }

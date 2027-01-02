@@ -10,6 +10,7 @@ import { messages } from "../../src/lib/messages";
 export default function VoiceDiagnostics() {
   const [language, setLanguage] = useState<Language>("ta-IN");
   const [transcript, setTranscript] = useState("");
+  const [busy,setBusy]=useState(false);
   const [info, setInfo] = useState<Record<string, string>>({});
   const tamil = language === "ta-IN";
   const t = messages[language];
@@ -63,7 +64,7 @@ export default function VoiceDiagnostics() {
     <p>Use fictional details only. Device detection does not prove speech works.</p>
     <div className="actions">
       {(["ta-IN", "en-IN"] as const).map(locale => <button className="button secondary" key={locale}
-        aria-pressed={locale === language} lang={locale} onClick={() => {
+        disabled={busy} aria-pressed={locale === language} lang={locale} onClick={() => {
           setLanguage(locale);
           setTranscript("");
         }}>{locale === "ta-IN" ? "தமிழ்" : "English"}</button>)}
@@ -74,14 +75,14 @@ export default function VoiceDiagnostics() {
     </dl>
     <section lang={language}>
       <p>{tamil ? "சோதனைக்கு மாதிரி விவரங்களை மட்டும் சொல்லுங்கள்." : "Say a sample sentence."}</p>
-      <VoiceGuide key={language} language={language} update={setTranscript} readings={[
+      <VoiceGuide key={language} language={language} onCapture={setBusy} complaint={transcript} update={setTranscript} readings={[
         {id: "test", label: tamil ? "ஒலியைச் சோதிக்கவும்" : "Test playback",
           text: tamil ? "மாதிரி தெருவில் தெருவிளக்கு எரியவில்லை." : "A streetlight is out on Sample Street."},
         {id: "answer", label: t.listenTranscript, text: transcript},
       ]}/>
       <h2>{tamil ? "பேச்சு உரை" : "Transcript"}</h2>
       <p role="status" className="voice-transcript">{transcript || "—"}</p>
-      <button type="button" className="button secondary" onClick={() => setTranscript("")}>{tamil ? "உரையை நீக்கவும்" : "Clear transcript"}</button>
+      <button type="button" disabled={busy} className="button secondary" onClick={() => setTranscript("")}>{tamil ? "உரையை நீக்கவும்" : "Clear transcript"}</button>
     </section>
   </main>;
 }

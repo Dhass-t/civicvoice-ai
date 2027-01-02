@@ -2,7 +2,7 @@ import type { Language } from "./draft";
 
 // A single owner per tab. Paused playback also owns the audio channel.
 let occupied = false;
-function claimAudio() {
+export function claimAudio() {
   if (occupied) throw new Error("Speech already active");
   occupied = true;
   let released = false;
@@ -13,7 +13,7 @@ function claimAudio() {
   };
 }
 
-interface Recognition {
+export interface Recognition {
   continuous?: boolean;
   lang: string;
   interimResults: boolean;
@@ -21,12 +21,12 @@ interface Recognition {
   onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }> & {isFinal?: boolean}> }) => void) | null;
   onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
-  start(): void;
+  start(track?: MediaStreamTrack): void;
   stop(): void;
   abort(): void;
 }
 
-type RecognitionBrowser = {
+export type RecognitionBrowser = {
   SpeechRecognition?: new () => Recognition;
   webkitSpeechRecognition?: new () => Recognition;
 };

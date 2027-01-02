@@ -17,7 +17,7 @@ def exercise(browser, url, tamil, issue, index, folder):
                             is_mobile=tamil, has_touch=tamil, device_scale_factor=2 if tamil else 1, accept_downloads=True)
     page.clock.set_fixed_time(datetime(2026,12,31,12,tzinfo=timezone.utc))
     page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(url) else r.abort())
-    page.add_init_script("""window.SpeechRecognition=class {start(){this.onstart?.();
+    page.add_init_script("""window.MediaRecorder = undefined; /* recognition-only fallback */ window.SpeechRecognition =class {start(){this.onstart?.();
         this.onresult?.({results:[Object.assign([{transcript:window.answer}],{isFinal:true})]})} abort(){}}""")
     page.add_init_script("""const create = URL.createObjectURL.bind(URL); window.blobTypes = new Map();
         URL.createObjectURL = blob => {const url = create(blob); window.blobTypes.set(url,blob.type); return url};""")

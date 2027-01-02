@@ -1,5 +1,7 @@
 # Project state
 
+**Manual recording** · Local capture now uses MediaRecorder independently of speech recognition where supported. Desktop Chrome synthetic audio survived 20-second pauses and three minutes of dictation. The public build still aborted after one final phrase during the read-only check. Deployment, physical Android, real speech and Gemini audio acceptance remain open. [Investigation and test report](codex-evidence/05-test/manual-recording.md)
+
 **Complaint dictation** · Continuous capture and resume for supported browsers, with editable text and explicit stop. Real microphone accuracy remains open. [Checks](codex-evidence/05-test/dictation.md)
 
 **Step 29 PDF follow-up** · Local assistant letters now show the confirmed site and requested action independently of generated prose. Shared downloads use clearer headings and paragraph pagination. [Checks](codex-evidence/05-test/pdf-followup.md)
