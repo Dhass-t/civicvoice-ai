@@ -13,12 +13,12 @@ export function redact(text:string) {
 export function prepare(stage:string,input:string){
   const data=JSON.parse(input);
   const language=data.language==="Tamil"?"Tamil":"English";
-  if(stage==="extract" && typeof data.text==="string" && data.text.trim() && data.text.length<=6000)
-    return {language,text:redact(data.text)};
+  if(stage==="extract" && typeof data.text==="string" && data.text.trim() && data.text.length<=16000)
+    return {language,text:data.fullTranscriptConsent===true?data.text:redact(data.text)};
   if(!data.facts || data.asset!==true || data.confirmed!==true) throw Error("confirmation");
   const facts={...emptyFacts};
   for(const k of keys){
-    if(["name","address","phone","pin","previous","enclosures"].includes(k))continue;
+    if(["name","address","phone","pin","previous","reference","enclosures","houseNumber","email","homeStreet","homeLandmark","homeTown","homeTaluk","homeDistrict","homePin","homeState"].includes(k))continue;
     const value=data.facts[k];
     if(typeof value!=="string" || value.length>6000)throw Error("field");
     facts[k]=redact(value);

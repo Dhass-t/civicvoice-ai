@@ -5,11 +5,12 @@ import directory from "./directory.json" with { type: "json" };
 import offices from "./assistant-offices.json" with {type:"json"};
 
 export const labels = {
+  houseNumber:"House number",homeStreet:"Home street",homeLandmark:"Home landmark",homeTown:"Home village or town",homeTaluk:"Home taluk",homeDistrict:"Home district",homeState:"Home state",homePin:"Home PIN code",email:"Email (optional)",reference:"Previous complaint reference",bodyType:"Local body type",
   name:"Applicant full name", address:"Complete postal address", phone:"Contact number (optional)",
   complaint:"Detailed complaint", street:"Affected street", landmark:"Landmark", ward:"Ward",
   town:"Village or town", localBody:"Local body", taluk:"Taluk", district:"District", state:"State",
   pin:"PIN code", duration:"Duration", impact:"Impact you experienced", actions:"Requested actions",
-  previous:"Previous complaint details, or No", enclosures:"Enclosures",
+  previous:"Previous complaint details, or No", enclosures:"Evidence mentioned (not attached)",
 };
 export type Key = keyof typeof labels;
 export type Facts = Record<Key,string>;
@@ -26,6 +27,8 @@ export function issues(text:string) {
   const result = new Set(classify(text).matches);
   if (/\bno (?:proper )?roads?\b/i.test(text)) result.add("roads");
   if (/\b(?:no |broken )?street\s*lights?\b/i.test(text)) result.add("lights");
+  if (/theru vilakku|street lighting|streetlight|தெரு\s*விளக்கு/iu.test(text)) result.add("lights");
+  if (/\b(?:roads|saalai|salai|road facilities)\b|சாலை/iu.test(text)) result.add("roads");
   return [...result];
 }
 export function intake(text:string):Facts {
@@ -70,7 +73,7 @@ export function retrieve(f:Facts, localAsset:boolean, tamil=false, today=new Dat
   }
 }
 export function missing(f:Facts) {
-  const required:Key[]=["name","address","complaint","town","district","actions","previous"];
+  const required:Key[]=["name","address","complaint","town","district","actions"];
   const result=required.filter(k=>!f[k].trim());
   if (!validLocation(f.street || f.landmark) && !f.ward.trim()) result.push("street");
   if (f.ward && !/^\d{1,3}$/.test(f.ward.trim())) result.push("ward");
@@ -81,7 +84,8 @@ export function missing(f:Facts) {
   if (f.actions && /\bSMS possible\b/i.test(f.actions)) result.push("actions");
   if (/don't panchayat|SMS possible|\bnot street\b/i.test(f.complaint)) result.push("complaint");
   if (durationFact(f.complaint) && durationFact(f.complaint)!==durationFact(f.duration)) result.push("complaint");
-  return result;
+  if(f.homePin && !/^[1-9]\d{5}$/.test(f.homePin.trim())) result.push("homePin");
+  return [...new Set(result)];
 }
 export function information(f:Facts,approved:boolean,localAsset:boolean,tamil=false){
   return {facts:f,categories:issues(f.complaint),duration:durationParts(f.duration),authority:retrieve(f,localAsset,tamil),
@@ -96,23 +100,27 @@ export function groundedParagraphs(paragraphs:string[],facts:Facts,tamil:boolean
     issues(facts.complaint).every(c=>issues(prose).includes(c)) && (!facts.duration||prose.includes(facts.duration)) &&
     !/\b(?:undefined|null|incomplete draft|missing field)\b/i.test(prose);
 }
-export function letter(f:Facts, recipient:string, tamil:boolean, date:string, prose?:string[]) {
-  const location=[f.street,f.landmark,f.ward,f.town,f.district].filter(Boolean).join(", ");
+export function letter(f:Facts, recipient:string, tamil:boolean, date:string, prose?:string[],attachments:string[] = []) {
+  const location=[f.street,f.landmark,f.ward && (tamil?"வார்டு ":"Ward ")+f.ward,f.town,f.district,f.pin].filter(Boolean).join(", ");
   const categoryNames:Record<string,string[]>={lights:["street lighting","தெருவிளக்கு"],roads:["roads","சாலை"],water:["water supply","குடிநீர்"],drainage:["drainage","வடிகால்"],garbage:["waste collection","குப்பை அகற்றுதல்"]};
   const subject=issues(f.complaint).map(c=>categoryNames[c]?.[Number(tamil)]).filter(Boolean).join(", ");
   const narrative=/^no street\s*lights?[, ]+(?:and )?no (?:proper )?roads?[.!]?$/i.test(f.complaint.trim())
     ?tamil?"இப்பகுதியில் தெருவிளக்குகளும் சாலை வசதியும் இல்லை.":"The affected area lacks street lighting and roads.":f.complaint.trim();
-  const body=prose || [narrative, f.duration && (tamil?"இந்நிலை நீடித்த காலம் ":"This situation has persisted for ")+f.duration+".",f.impact];
+  const body=prose ? [...prose] : [narrative];
+  if(f.duration && !body.join(" ").includes(f.duration)){
+    body.push((tamil?"இந்நிலை நீடித்த காலம் ":"This situation has persisted for ")+f.duration+".");
+  }
+  if(f.impact && !body.join(" ").includes(f.impact))body.push(f.impact);
   return [
-    [tamil?"அனுப்புநர்":"From",f.name,f.address,f.phone].filter(Boolean).join("\n"),date,
+    [tamil?"அனுப்புநர்":"From",f.name,f.address,f.phone,f.email].filter(Boolean).join("\n"),date,
     [tamil?"பெறுநர்":"To",recipient].join("\n"),(tamil?"பொருள் – ":"Subject – ")+subject+" · "+f.town,
     location && (tamil?"பாதிக்கப்பட்ட இடம் – ":"Affected location – ")+location,
-    !/^(no|none|இல்லை)[.!]?$/iu.test(f.previous.trim()) && f.previous && (tamil?"பார்வை – ":"Reference – ")+f.previous,
+    !/^(no|none|இல்லை)[.!]?$/iu.test(f.previous.trim()) && (f.previous || f.reference) && (tamil?"பார்வை – ":"Reference – ")+[f.previous,f.reference].filter(Boolean).join(" · "),
     tamil?"மதிப்பிற்குரிய ஐயா/அம்மா,":"Respected Sir/Madam,",...body,
     f.actions.trim() && (tamil?"கோரிக்கைகள்":"Requested action"),
     f.actions.split(/\n/).filter(Boolean).map((a,i)=>(i+1)+". "+a).join("\n"),
-    tamil?"நன்றி.\nதங்கள் உண்மையுள்ள,":"Thanking you.\nYours faithfully,",f.name+"\n"+(tamil?"இடம் – ":"Place – ")+f.town,
-    f.enclosures && (tamil?"இணைப்புகள் – ":"Enclosures – ")+f.enclosures,
+    tamil?"நன்றி.\nதங்கள் உண்மையுள்ள,":"Thanking you.\nYours faithfully,",(tamil?"கையொப்பம்":"Signature")+" ____________________\n"+f.name+"\n"+(tamil?"இடம் – ":"Place – ")+f.town,
+    attachments.length ? (tamil?"இணைப்புகள் – ":"Enclosures – ")+attachments.join(", ") : "",
   ].filter(Boolean).join("\n\n");
 }
 

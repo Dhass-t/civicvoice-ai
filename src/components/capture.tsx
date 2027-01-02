@@ -21,7 +21,8 @@ export function Microphone() {
 
 type Reading = {id: string; label: string; text: string; prompt?: Prompt};
 
-export function VoiceGuide({ language, readings, update, onCommand, onBusy, onCapture, complaint, maxLength=3000 }: {
+export function VoiceGuide({ language, readings, update, onCommand, onBusy, onCapture, onRecorded, complaint, maxLength=3000 }: {
+  onRecorded?: (text:string)=>void;
   onCapture?: (active:boolean)=>void;
   maxLength?: number;
   complaint?: string;
@@ -134,7 +135,7 @@ export function VoiceGuide({ language, readings, update, onCommand, onBusy, onCa
   return <section className="voice-panel" aria-label={t.listenInstructions}>
     <p id="microphone-disclosure">{manual ? (onCommand && (tamil ? "குரல் கட்டளைகளை உலாவி பேச்சுச் சேவைக்கு அனுப்பலாம்." : "Voice commands may send audio to your browser’s speech service.")) : t.permission}</p>
     {manual && update && <ManualRecorder language={language} existing={complaint} maxLength={maxLength}
-      recognition={!!available} disabled={active || playbackBusy} onBusy={setCapturing} update={update}/>}
+      recognition={!!available} disabled={active || playbackBusy} onBusy={setCapturing} update={onRecorded ?? update}/>}
     {!manual && available && update && <p>{tamil?"ஒலிப்பதிவு வசதி இல்லை. நேரடி உரை மட்டும். பேச்சு இடைநிறுத்தத்தில் நிற்கலாம்.":"Audio recording unavailable. Live dictation only, which may stop during pauses."}</p>}
     {!manual && longAnswer && <p>{tamil
       ? "தமிழில் பேசுங்கள். முடித்ததும் பதிவை நிறுத்தவும். புதிய பதிவு ஏற்கெனவே உள்ள உரையுடன் சேரும். மாற்ற வேண்டிய உரையை முதலில் நீக்கவும்."

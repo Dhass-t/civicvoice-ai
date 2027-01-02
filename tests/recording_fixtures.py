@@ -46,3 +46,8 @@ mixed = speak("ta", "எங்கள் தெருவில்") + speak("en",
 for name, sample in [("english", en), ("tamil", ta), ("mixed", mixed)]:
     write(name, sample)
 write("pauses", b"".join((sample + bytes(2*rate*gap)) for sample, gap in [(en, 5), (ta, 10), (mixed, 20)]) + en*3)
+
+if "--step31" in sys.argv:
+    import json
+    example = json.loads(Path("tests/step31.json").read_text(encoding="utf-8"))["en"]
+    write("step31", speak("en", example))

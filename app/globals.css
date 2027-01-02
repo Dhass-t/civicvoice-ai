@@ -233,6 +233,20 @@ dd { white-space: pre-wrap; overflow-wrap: anywhere; }
 .assistant-controls textarea {display:block; width:100%; border:1px solid #777; padding:.5rem;}
 .assistant-controls button {padding:.65rem; border:1px solid currentColor;}
 .assistant-controls button:disabled {opacity:.55;}
+.assistant-controls fieldset, .assistant-controls .fact-grid > div {min-width:0; overflow-wrap:anywhere;}
+.assistant-controls input[type="file"] {max-width:100%;}
+.assistant-controls textarea {min-width:0; font:inherit; resize:vertical;}
+.assistant-controls label:has(input[type="checkbox"]) {padding:.65rem; border:1px solid currentColor; border-radius:.5rem; cursor:pointer;}
+.assistant-controls input[type="checkbox"] {width:1.25rem; height:1.25rem; vertical-align:middle;}
+.assistant-controls .fact-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:.8rem;}
+.fact-grid .wide {grid-column:1/-1;}
+.fact-grid > div {border-inline-start:3px solid transparent; padding-inline-start:.5rem;}
+.fact-grid [data-source] {border-color:#268376;}
+.fact-grid [data-uncertain=true] {border-color:#b35900;}
+.fact-grid summary {font-size:.88rem; cursor:pointer;}
+.assistant-controls .clarify, .assistant-controls #reasons {display:flex; flex-wrap:wrap; align-items:center; gap:.55rem;}
+.assistant-controls .clarify {padding:.85rem; border:1px solid currentColor; border-radius:.5rem;}
+.assistant-controls #reasons:empty {display:none;}
 .assistant-letter p {white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 1em; orphans:3; widows:3;}
 @page assistantLetter {size:A4 portrait; margin:25mm;}
 @media print {

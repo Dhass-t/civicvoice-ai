@@ -128,7 +128,7 @@ export function ManualRecorder({language,disabled,recognition,existing,maxLength
     {!busy && <p>{l("For automatic text, turn on live transcription if available. Otherwise you can type or use cloud transcription after recording if configured.","நேரடி உரை வசதி இருந்தால் அதை இயக்கலாம். இல்லையெனில் பதிவுக்குப் பின் தட்டச்சு செய்யலாம் அல்லது இணைய உரை மாற்றம் இருந்தால் பயன்படுத்தலாம்.")}</p>}
     {!busy && recognition && <label><input type="checkbox" checked={live} disabled={disabled} onChange={e=>setLive(e.target.checked)}/>
       {l("Live transcript (your browser may send audio to its speech service)","நேரடி உரை (உலாவி ஒலியைப் பேச்சுச் சேவைக்கு அனுப்பலாம்)")}</label>}
-    <p role="status">{phase && statuses[phase]} {upload && t.processing}</p>
+    <p role="status">{phase && statuses[phase]} {upload && l("Converting speech to text…","பேச்சை உரையாக மாற்றுகிறோம்…")}</p>
     {busy && <div><span role="timer">{time}</span> · {(stats.bytes/1e6).toFixed(2)} MB{" "}
       {!review && <meter aria-label={l("Microphone activity","ஒலிவாங்கி அளவு")} min="0" max="1" value={stats.level}/>}</div>}
     {stats.bytes>=3_500_000 && busy && <p>{stats.bytes>=14_000_000?l("Near the recording limit. Stop soon.","பதிவு வரம்பு நெருங்குகிறது. விரைவில் நிறுத்தவும்."):l("Cloud limit 4 MB. Longer recordings can still be played and saved.","இணைய வரம்பு 4 MB. நீண்ட பதிவுகளைக் கேட்கவும் சேமிக்கவும் முடியும்.")}</p>}
@@ -142,6 +142,7 @@ export function ManualRecorder({language,disabled,recognition,existing,maxLength
       {(phase==="recording" || phase==="paused") && <button type="button" className="mic-button" data-recording={phase==="recording"} onClick={()=>session.current?.stop()}>{t.stop}</button>}
     </div>
     {interrupted && review && <p role="alert">{l("Capture ended early. Check the partial audio before continuing.","பதிவு முன்கூட்டியே முடிந்தது. மீதமுள்ள ஒலியைச் சரிபார்க்கவும்.")}</p>}
+    {review && live && audio && <p>{l("Live captions may miss words. Listen to the whole recording or transcribe the saved audio before confirming.","நேரடி உரையில் சொற்கள் விடுபடலாம். முழுப் பதிவைக் கேளுங்கள் அல்லது பதிவை உரையாக மாற்றவும்.")}</p>}
     {failure && <p role="alert">{failure}</p>}
     {review && <>
       {audio && <>

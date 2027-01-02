@@ -1,7 +1,7 @@
 import type {NextApiRequest,NextApiResponse} from "next";
 import {configured,generate} from "../../server/assistant";
 import {allowCloud,prepare} from "../../server/cloud";
-export const config={api:{bodyParser:{sizeLimit:"32kb"}},maxDuration:30};
+export const config={api:{bodyParser:{sizeLimit:"128kb"}},maxDuration:30};
 const calls=new Map<string,{start:number,count:number}>();
 export default async function petition(req:NextApiRequest,res:NextApiResponse){
   res.setHeader("Cache-Control","no-store");
@@ -18,7 +18,7 @@ export default async function petition(req:NextApiRequest,res:NextApiResponse){
   if(req.method==="GET") return res.json({configured:ready?provider:"deterministic",available:ready,liveVerified:false});
   if(req.method!=="POST" || !allowed || req.headers["sec-fetch-site"]==="cross-site" || !req.headers["content-type"]?.startsWith("application/json")) return res.status(403).end();
   const {stage,input,transcript,consent}=req.body||{};
-  if(!["extract","draft","review","authority"].includes(stage)||typeof input!=="string"||typeof transcript!=="string"||input.length>24000||transcript.length>6000||consent!==true) return res.status(400).end();
+  if(!["extract","draft","review","authority"].includes(stage)||typeof input!=="string"||typeof transcript!=="string"||input.length>48000||transcript.length>16000||consent!==true) return res.status(400).end();
   if(!ready && stage!=="authority")return res.json({provider:"deterministic",reason:"unconfigured"});
   let data;
   try{data=prepare(stage,input);}catch{return res.status(400).json({reason:"invalid-input"});}
